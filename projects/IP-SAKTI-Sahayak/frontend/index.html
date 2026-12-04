@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e6">
+  <meta name="description" content="IP-SAKTI Sahayak is a RAG-powered research assistant for Ayurveda intellectual property and regulatory references.">
+  <title>IP-SAKTI Sahayak — Ayurveda IP Research Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <span class="brand-symbol">✺</span>
+        <span>IP-SAKTI <i>SAHAYAK</i></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="#workspace-section">Research Chat</a>
+        <a href="#upload-section">Upload PDF</a>
+        <a href="#sources-section">Source Library</a>
+        <a href="/docs" target="_blank" rel="noreferrer">API Docs ↗</a>
+      </nav>
+      <div class="top-right">
+        <span class="top-status" id="health-dot"></span>
+        <span id="health-label">CHECKING INDEX</span>
+        <span class="top-tag">SIH 26045</span>
+      </div>
+    </header>
+
+    <main id="top" class="layout">
+      <section class="main-content">
+        <div class="hero-label">
+          <span>AYURVEDA · INTELLECTUAL PROPERTY · REGULATORY RESEARCH</span>
+          <span class="hero-rule"></span>
+        </div>
+
+        <div class="hero-copy">
+          <div>
+            <h1>Knowledge deserves<br><em>clear provenance.</em></h1>
+            <p>Explore Ayurveda IP and regulatory documents with semantic retrieval, page-level citations, and transparent sample-data boundaries.</p>
+          </div>
+          <div class="mandala" aria-hidden="true"><span>✺</span><i>✧</i><b>✦</b></div>
+        </div>
+
+        <div class="topic-strip">
+          <span>01 / PATENTS</span>
+          <span>02 / TRADEMARKS</span>
+          <span>03 / TRADITIONAL KNOWLEDGE</span>
+          <span>04 / ABS</span>
+          <span>05 / REGULATORY</span>
+        </div>
+
+        <section class="kb-status-bar" aria-label="Knowledge-base status">
+          <div class="kb-stat">
+            <span class="kb-stat-label">INDEXED SOURCES</span>
+            <strong id="kb-sources-total">—</strong>
+          </div>
+          <div class="kb-stat">
+            <span class="kb-stat-label">VECTOR CHUNKS</span>
+            <strong id="kb-chunks-total">—</strong>
+          </div>
+          <div class="kb-stat">
+            <span class="kb-stat-label">EMBEDDING MODEL</span>
+            <strong id="kb-embed-model">all-MiniLM-L6-v2</strong>
+          </div>
+          <div class="kb-stat">
+            <span class="kb-stat-label">SYNTHESIS MODE</span>
+            <strong id="kb-llm-mode">Checking…</strong>
+          </div>
+        </section>
+
+        <section id="workspace-section" class="workspace">
+          <div class="workspace-head">
+            <div>
+              <div class="section-overline">RESEARCH WORKSPACE</div>
+              <h2>Ask the knowledge base</h2>
+            </div>
+            <div id="mode-pill" class="mode-pill">RETRIEVAL READY</div>
+          </div>
+
+          <div class="notice">
+            <span class="notice-icon">!</span>
+            <p>
+              <strong>Sample Practice Data &amp; Legal Disclaimer:</strong> The 6 initial knowledge-base entries are
+              <em>sample practice data</em> for demonstration, not official legal or regulatory documents.
+              Upload your own verified PDFs below for domain research. Answers are educational only and do not constitute formal legal advice.
+            </p>
+          </div>
+
+          <div id="chat-error" class="error-banner" role="alert" hidden></div>
+
+          <div id="chat-stream" class="chat-stream" aria-live="polite">
+            <article class="chat-row bot-row">
+              <div class="bot-avatar">✺</div>
+              <div class="chat-bubble">
+                <div class="bubble-label">IP-SAKTI SAHAYAK <span>· DOCUMENT ASSISTANT</span></div>
+                <p>Welcome. Ask a question about Ayurveda intellectual property or regulation. I will search the ChromaDB vector index and display retrieved source cards with exact source and page references.</p>
+                <div class="example-chips">
+                  <button type="button" data-question="What IP categories may be relevant to an Ayurveda innovation?">IP categories</button>
+                  <button type="button" data-question="What role can traditional knowledge records play in prior-art review?">Traditional knowledge</button>
+                  <button type="button" data-question="How are product regulation and IP protection different?">IP vs regulation</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <form id="chat-form" class="composer">
+            <textarea id="question" rows="2" maxlength="1600" placeholder="Ask a source-grounded question… (Enter to send)" aria-label="Ask IP-SAKTI"></textarea>
+            <button id="ask-button" type="submit"><span>Search &amp; ask</span><b>↗</b></button>
+          </form>
+          <div class="composer-foot">
+            <span>Answers are grounded in indexed chunks only</span>
+            <span>SHIFT + ENTER FOR NEW LINE</span>
+          </div>
+        </section>
+      </section>
+
+      <aside class="right-rail">
+        <section id="upload-section" class="rail-card upload-card">
+          <div class="rail-overline">BUILD YOUR OWN KNOWLEDGE BASE</div>
+          <h2>Bring the<br><em>source material.</em></h2>
+          <p>Drag &amp; drop or choose a text-based PDF (max 15 MB). Pages are extracted, chunked, embedded with <code>all-MiniLM-L6-v2</code>, and persisted in ChromaDB.</p>
+          <form id="upload-form">
+            <label id="drop-zone" for="pdf-file" class="drop-zone">
+              <span class="upload-icon">↑</span>
+              <strong id="drop-title">Drop a PDF here or click to browse</strong>
+              <small id="drop-subtitle">Maximum 15 MB · selectable text PDFs only</small>
+              <input id="pdf-file" name="file" type="file" accept="application/pdf,.pdf">
+            </label>
+            <button id="upload-button" class="upload-button" type="submit">Index selected document <span>↗</span></button>
+          </form>
+          <div id="upload-status" class="upload-status" aria-live="polite"></div>
+          <div class="upload-foot">Uploaded PDFs are user-supplied. Verify publication date, authenticity, and jurisdiction before relying on retrieved excerpts.</div>
+        </section>
+
+        <section id="sources-section" class="rail-card sources-card">
+          <div class="sources-head">
+            <div>
+              <div class="rail-overline">INDEXED MATERIAL</div>
+              <h2>Source library</h2>
+            </div>
+            <span id="source-count" class="source-count">—</span>
+          </div>
+          <div id="source-list" class="source-list">
+            <div class="source-loading">Loading indexed sources…</div>
+          </div>
+          <div class="library-foot">
+            <span class="library-dot"></span>
+            <span>Persistent ChromaDB cosine index · Sample entries clearly marked</span>
+          </div>
+        </section>
+
+        <section class="rail-card method-card">
+          <div class="rail-overline">HOW IT WORKS</div>
+          <div class="method-step">
+            <span>01</span>
+            <div>
+              <strong>Ingest</strong>
+              <p>PDF pages are extracted with pypdf and split into overlapping chunks with page metadata.</p>
+            </div>
+          </div>
+          <div class="method-step">
+            <span>02</span>
+            <div>
+              <strong>Embed &amp; index</strong>
+              <p>MiniLM embeddings are persisted in ChromaDB using cosine similarity.</p>
+            </div>
+          </div>
+          <div class="method-step">
+            <span>03</span>
+            <div>
+              <strong>Retrieve &amp; cite</strong>
+              <p>Groq tool calling (or retrieval-only fallback) returns source-cited answers with evidence cards.</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>IP-SAKTI SAHAYAK <b>·</b> SMART INDIA HACKATHON 2026 · EDUCATIONAL PROTOTYPE</span>
+      <span>FastAPI · ChromaDB · Sentence Transformers (all-MiniLM-L6-v2) · Groq</span>
+    </footer>
+  </div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

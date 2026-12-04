@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite3
+projects/IP-SAKTI-Sahayak/data/
+.DS_Store
+Thumbs.db
