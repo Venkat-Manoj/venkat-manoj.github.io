@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="WeatherGPT turns live Open-Meteo forecast data into understandable, location-aware weather context.">
+  <title>WeatherGPT — AI-Powered Weather Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="WeatherGPT home">
+        <span class="brand-mark">W</span>
+        <span>weather<span class="brand-accent">gpt</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Dashboard navigation">
+        <a href="#current-card">Current</a>
+        <a href="#hourly-section">Hourly</a>
+        <a href="#forecast-section">5-Day</a>
+        <a href="#signals-section">Signals</a>
+        <a href="/docs" target="_blank" rel="noreferrer">API Docs ↗</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="live-dot" id="service-dot"></span>
+        <span id="service-status-label">LIVE FORECAST</span>
+        <span class="top-divider"></span>
+        <span class="provider-label">Open-Meteo data</span>
+      </div>
+    </header>
+
+    <main id="top" class="main-grid">
+      <section class="weather-column">
+        <div class="eyebrow"><span class="eyebrow-line"></span> WEATHER INTELLIGENCE <span class="eyebrow-line"></span></div>
+        <div class="headline-row">
+          <div>
+            <h1>Weather,<br><em>with context.</em></h1>
+            <p class="hero-copy">Live conditions, hourly curves, and a five-day forecast you can plan around.</p>
+          </div>
+          <div class="sun-art" aria-hidden="true">
+            <div class="sun-core"></div>
+            <div class="sun-orbit orbit-one"></div>
+            <div class="sun-orbit orbit-two"></div>
+            <span class="sun-spark spark-a">✦</span>
+            <span class="sun-spark spark-b">✧</span>
+          </div>
+        </div>
+
+        <form id="search-form" class="search-form">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="city-input" value="Hyderabad" aria-label="Search city" placeholder="Search a city, region or place" autocomplete="off">
+          <button id="search-btn" type="submit">Explore <span>↗</span></button>
+        </form>
+
+        <div class="city-presets" aria-label="Quick city presets">
+          <span class="presets-label">Quick cities:</span>
+          <button type="button" class="city-chip" data-city="Hyderabad">Hyderabad</button>
+          <button type="button" class="city-chip" data-city="Bengaluru">Bengaluru</button>
+          <button type="button" class="city-chip" data-city="Mumbai">Mumbai</button>
+          <button type="button" class="city-chip" data-city="New Delhi">New Delhi</button>
+          <button type="button" class="city-chip" data-city="Chennai">Chennai</button>
+          <button type="button" class="city-chip" data-city="London">London</button>
+        </div>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+        <section id="current-card" class="current-card loading-card" aria-live="polite">
+          <div class="current-top">
+            <div>
+              <div class="section-kicker">RIGHT NOW</div>
+              <h2 id="location-name">Loading location…</h2>
+              <p id="weather-time" class="muted">Fetching live forecast</p>
+            </div>
+            <div id="current-icon" class="weather-symbol" aria-hidden="true">◌</div>
+          </div>
+          <div class="current-main">
+            <div>
+              <span id="current-temp" class="temperature">—°</span>
+              <div id="current-condition" class="condition">Loading conditions</div>
+            </div>
+            <div class="current-meta">
+              <div><span class="meta-icon">◌</span><span class="meta-label">FEELS LIKE</span><strong id="feels-like">—°</strong></div>
+              <div><span class="meta-icon">◉</span><span class="meta-label">HUMIDITY</span><strong id="humidity">—%</strong></div>
+              <div><span class="meta-icon">↗</span><span class="meta-label">WIND</span><strong id="wind">— km/h</strong></div>
+              <div><span class="meta-icon">☁</span><span class="meta-label">CLOUD COVER</span><strong id="cloud-cover">—%</strong></div>
+              <div><span class="meta-icon">☂</span><span class="meta-label">PRECIPITATION</span><strong id="precipitation">— mm</strong></div>
+              <div><span class="meta-icon">☀</span><span class="meta-label">SUNRISE / SET</span><strong id="sun-times">—</strong></div>
+            </div>
+          </div>
+          <div class="current-footer">
+            <span id="coordinates">—</span>
+            <span class="data-source">LIVE DATA · <b>OPEN-METEO</b></span>
+          </div>
+        </section>
+
+        <section id="hourly-section" class="section-block">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">NEXT 24 HOURS</div>
+              <h2>Hourly temperature &amp; rain outlook</h2>
+            </div>
+            <span class="section-note">HOURLY VISUALIZATION</span>
+          </div>
+          <div id="hourly-chart-wrap" class="chart-card">
+            <div class="forecast-placeholder">Rendering 24-hour forecast chart…</div>
+          </div>
+          <div id="hourly-strip" class="hourly-strip" aria-label="Hourly weather breakdown"></div>
+        </section>
+
+        <section id="forecast-section" class="section-block">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">THE NEXT FIVE DAYS</div>
+              <h2>Forecast outlook</h2>
+            </div>
+            <span class="section-note">LOCAL TIME</span>
+          </div>
+          <div id="forecast-grid" class="forecast-grid">
+            <div class="forecast-placeholder">Loading forecast…</div>
+          </div>
+        </section>
+
+        <section id="signals-section" class="section-block signals-section">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">FORECAST-DERIVED HEURISTICS</div>
+              <h2>Conditions to watch</h2>
+            </div>
+            <span class="section-note">HEURISTIC SIGNALS · NOT OFFICIAL ALERTS</span>
+          </div>
+          <div id="signals-list" class="signals-list">
+            <div class="forecast-placeholder">Checking forecast signals…</div>
+          </div>
+          <p class="disclaimer">
+            <strong>Notice:</strong> These are simple forecast-derived heads-up signals computed from Open-Meteo model values,
+            <em>not</em> official IMD warnings or emergency alerts. Always follow local meteorological authorities during severe weather.
+          </p>
+        </section>
+
+        <div class="source-line">
+          Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> ·
+          API data shown with attribution under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.
+        </div>
+      </section>
+
+      <aside class="assistant-panel">
+        <div class="assistant-head">
+          <div class="assistant-avatar">✳</div>
+          <div>
+            <div class="assistant-title">WeatherGPT assistant</div>
+            <div class="assistant-sub"><span class="live-dot"></span> <span id="llm-provider-status">Checking backend mode…</span></div>
+          </div>
+          <span class="assist-tag" id="assist-tag">AI</span>
+        </div>
+        <div class="assistant-intro">
+          <span class="intro-icon">✦</span>
+          <h2>Make the forecast<br>work for you.</h2>
+          <p>Ask about rain, heat, wind or whether the next few hours suit your plans.</p>
+        </div>
+        <div class="suggestions">
+          <button type="button" class="suggestion" data-prompt="Will it rain today?">Will it rain today? <span>↗</span></button>
+          <button type="button" class="suggestion" data-prompt="Is this afternoon suitable for outdoor plans?">Outdoor plans this afternoon <span>↗</span></button>
+          <button type="button" class="suggestion" data-prompt="Summarise the next five days for me.">Summarise the week <span>↗</span></button>
+        </div>
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <div class="message assistant-message">
+            <div class="message-avatar">✳</div>
+            <div class="message-content">
+              <div class="message-label">WEATHERGPT</div>
+              <p>Hi! I can explain the live forecast for <strong>Hyderabad</strong>. Search another place or ask me a weather question.</p>
+            </div>
+          </div>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <textarea id="chat-input" rows="2" placeholder="Ask about the weather… (Enter to send)" aria-label="Ask WeatherGPT"></textarea>
+          <button id="chat-submit" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <div class="assistant-foot">
+          <span>↳ Forecast values are retrieved, not generated.</span>
+          <span id="assistant-mode">READY</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>WEATHERGPT <span class="footer-dot">●</span> SIH 2026 · LIVE-DATA WEATHER INTELLIGENCE DEMO</span>
+      <span>Built with FastAPI · Open-Meteo · Optional Groq tool calling</span>
+    </footer>
+  </div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -351,9 +351,12 @@ p { margin: 0; }
 }
 .status-badge--concept { color: var(--accent); border-color: rgba(108, 142, 255, 0.4); }
 .status-badge--progress { color: var(--accent-2); border-color: rgba(61, 217, 180, 0.4); }
+.status-badge--live { color: var(--accent-2); border-color: rgba(61, 217, 180, 0.45); background: var(--accent-2-soft); }
 
+.project-card__summary { color: var(--text) !important; font-size: 0.96rem; font-weight: 500; }
 .project-card p { color: var(--text-muted); font-size: 0.95rem; }
 .project-card p strong { color: var(--text); font-weight: 600; }
+.project-card code { font-family: var(--font-mono); font-size: 0.84em; color: var(--accent-2); }
 
 .project-card__tech {
   display: flex;
@@ -370,8 +373,11 @@ p { margin: 0; }
   border-radius: 5px;
 }
 
-.project-card__link { margin-top: auto; font-size: 0.88rem; }
+.project-card__link { margin-top: auto; padding-top: 6px; font-size: 0.88rem; }
+.project-card__link a { color: var(--accent); font-weight: 500; transition: color 0.15s ease; }
+.project-card__link a:hover { color: var(--accent-2); text-decoration: underline; }
 .project-card__link--muted { color: var(--text-faint); font-style: italic; }
+.project-card__link--muted a { font-style: normal; }
 
 /* ===== Education ===== */
 .education-card {

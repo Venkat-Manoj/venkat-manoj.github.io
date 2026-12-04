@@ -586,9 +586,224 @@
 
       <div class="projects__grid">
 
+        <!-- WEATHERGPT -->
+        <article class="project-card project-card--featured">
+
+          <div class="project-card__top">
+
+            <h3 class="project-card__title">
+              WeatherGPT
+            </h3>
+
+            <span class="status-badge status-badge--live">
+              Working Demo &middot; GitHub
+            </span>
+
+          </div>
+
+          <p class="project-card__summary">
+            AI-powered weather intelligence dashboard and early-warning
+            assistant grounded in live meteorological forecasts.
+          </p>
+
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Raw forecast metrics are hard to translate into outdoor
+            planning decisions, while ungrounded LLMs hallucinate weather
+            readings and alerts.
+          </p>
+
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Built a FastAPI backend integrating Open-Meteo geocoding and
+            forecasts, an SVG 24-hour temperature/rain chart, 5-day cards,
+            forecast-derived heuristic heads-up signals, and Groq tool
+            calling with deterministic zero-key fallback.
+          </p>
+
+          <ul class="project-card__tech">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>Open-Meteo API</li>
+            <li>Groq Tool Calling</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+
+          <p class="project-card__link">
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/main/projects/WeatherGPT"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View WeatherGPT on GitHub &rarr;
+            </a>
+          </p>
+
+        </article>
+
+
+        <!-- IP-SAKTI SAHAYAK -->
+        <article class="project-card project-card--featured">
+
+          <div class="project-card__top">
+
+            <h3 class="project-card__title">
+              IP-SAKTI Sahayak
+            </h3>
+
+            <span class="status-badge status-badge--live">
+              Working Demo &middot; GitHub
+            </span>
+
+          </div>
+
+          <p class="project-card__summary">
+            RAG-powered Ayurveda intellectual property and regulatory
+            research assistant with page-level provenance and PDF ingestion.
+          </p>
+
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Navigating Ayurveda patents, TKDL prior-art checks, and ABS
+            rules is error-prone when generic chatbots fabricate legal
+            citations or statutory guidance.
+          </p>
+
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Implemented a FastAPI RAG pipeline with <code>all-MiniLM-L6-v2</code>
+            embeddings, persistent ChromaDB cosine search, PDF upload and
+            page chunking via <code>pypdf</code>, retrieved source cards,
+            sample-data labeling, and Groq/retrieval-only modes.
+          </p>
+
+          <ul class="project-card__tech">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>ChromaDB</li>
+            <li>Sentence Transformers</li>
+            <li>pypdf / Groq</li>
+          </ul>
+
+          <p class="project-card__link">
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/main/projects/IP-SAKTI-Sahayak"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View IP-SAKTI Sahayak on GitHub &rarr;
+            </a>
+          </p>
+
+        </article>
+
+
+        <!-- ZEPTO DATA & AI PLATFORM -->
+        <article class="project-card">
+
+          <div class="project-card__top">
+
+            <h3 class="project-card__title">
+              Zepto Data &amp; AI Platform
+            </h3>
+
+            <span class="status-badge status-badge--live">
+              Capstone &middot; GitHub
+            </span>
+
+          </div>
+
+          <p class="project-card__summary">
+            Three-module AI/ML capstone combining automated web scraping,
+            predictive modeling, and a RAG policy support API.
+          </p>
+
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Connecting fragmented commerce workflows — uncleaned catalog
+            scraping, imbalanced classification data, and unstructured
+            policy documents — into reproducible pipelines.
+          </p>
+
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Built a SQLite/pandas ETL pipeline, leakage-free scikit-learn
+            and SMOTE modeling with <code>GridSearchCV</code>, and a
+            LangGraph + ChromaDB + FastAPI/Docker support assistant.
+          </p>
+
+          <ul class="project-card__tech">
+            <li>Python</li>
+            <li>SQLite / Pandas</li>
+            <li>Scikit-learn</li>
+            <li>LangGraph / ChromaDB</li>
+            <li>FastAPI / Docker</li>
+          </ul>
+
+          <p class="project-card__link">
+            <a
+              href="https://github.com/Venkat-Manoj/zepto-capstone"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View zepto-capstone on GitHub &rarr;
+            </a>
+          </p>
+
+        </article>
+
+
+        <!-- NOVA -->
+        <article class="project-card">
+
+          <div class="project-card__top">
+
+            <h3 class="project-card__title">
+              NOVA
+            </h3>
+
+            <span class="status-badge status-badge--progress">
+              Local Alpha &middot; Private
+            </span>
+
+          </div>
+
+          <p class="project-card__summary">
+            Local-first AI assistant uniting CLI and PySide6 desktop GUI
+            with model routing, approval gates, and 86 registered tools.
+          </p>
+
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Desktop AI assistants often lack strict permission boundaries,
+            auditability, and safe local execution across files, apps, and
+            cloud fallbacks.
+          </p>
+
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Engineered a structured tool-calling protocol supporting Ollama,
+            Groq, and Gemini routing, risk-tiered approvals, SHA-256 guarded
+            workspace operations, SQLite memory, and Playwright browser tools.
+          </p>
+
+          <ul class="project-card__tech">
+            <li>Python</li>
+            <li>Ollama / Groq / Gemini</li>
+            <li>PySide6</li>
+            <li>Playwright</li>
+            <li>SQLite</li>
+          </ul>
+
+          <p class="project-card__link project-card__link--muted">
+            Local desktop repository (private) &mdash; <a href="https://github.com/Venkat-Manoj" target="_blank" rel="noopener noreferrer">GitHub profile &rarr;</a>
+          </p>
+
+        </article>
+
 
         <!-- THERMOGRID AI -->
-        <article class="project-card project-card--featured">
+        <article class="project-card">
 
           <div class="project-card__top">
 
@@ -597,150 +812,42 @@
             </h3>
 
             <span class="status-badge status-badge--concept">
-              Concept &middot; Private
+              Concept &amp; Prototype &middot; Private
             </span>
 
           </div>
 
+          <p class="project-card__summary">
+            Predictive thermal orchestration concept and simulation console
+            for routing AI data-center waste heat.
+          </p>
 
           <p class="project-card__problem">
-
             <strong>Problem.</strong>
-
-            AI data centers generate enormous, mostly-wasted heat,
-            and workload scheduling is rarely designed with thermal
-            output in mind.
-
+            AI data centers generate massive waste heat while compute
+            workload scheduling rarely accounts for thermal output or
+            heat-reuse routing.
           </p>
-
-
-          <p class="project-card__solution">
-
-            <strong>Solution.</strong>
-
-            A predictive thermal orchestration concept that schedules
-            compute workloads with heat generation in mind — forecasting,
-            storing, and routing useful heat rather than just dumping it
-            as waste.
-
-          </p>
-
 
           <p class="project-card__contribution">
-
-            <strong>My role.</strong>
-
-            Sole author of the concept and pitch. Presented as Team
-            Nexora at Eureka 2026 (E-Cell / NewGen IEDC, CVRCE) —
-            participated in the event and pitched the concept.
-
+            <strong>Technical contribution.</strong>
+            Sole author of the architecture, pitch (Team Nexora, Eureka 2026
+            at CVRCE), and interactive operations console prototype modeling
+            compute-thermal scheduling and freshwater savings.
           </p>
 
-
           <ul class="project-card__tech">
-
-            <li>
-              Predictive modeling
-            </li>
-
-            <li>
-              Workload scheduling
-            </li>
-
-            <li>
-              Systems design
-            </li>
-
+            <li>Predictive modeling</li>
+            <li>Workload scheduling</li>
+            <li>Systems design</li>
+            <li>Simulation UI</li>
           </ul>
 
-
           <p class="project-card__link project-card__link--muted">
-
-            Code and pitch deck are private — not yet public.
-
+            Concept &amp; prototype repository is private &mdash; <a href="https://github.com/Venkat-Manoj" target="_blank" rel="noopener noreferrer">GitHub profile &rarr;</a>
           </p>
 
         </article>
-
-
-
-        <!-- HOTEL BOOKING DEMAND -->
-        <article class="project-card">
-
-          <div class="project-card__top">
-
-            <h3 class="project-card__title">
-              Hotel Booking Demand
-            </h3>
-
-            <span class="status-badge status-badge--progress">
-              In progress &middot; Local
-            </span>
-
-          </div>
-
-
-          <p class="project-card__problem">
-
-            <strong>Problem.</strong>
-
-            Raw hotel booking data is messy and full of the kind of
-            real-world noise that breaks naive analysis: missing values,
-            inconsistent formats, outliers.
-
-          </p>
-
-
-          <p class="project-card__solution">
-
-            <strong>Solution.</strong>
-
-            An end-to-end pipeline covering data cleaning, exploratory
-            data analysis, and feature engineering, built as preparation
-            for machine learning modeling on booking demand.
-
-          </p>
-
-
-          <p class="project-card__contribution">
-
-            <strong>My role.</strong>
-
-            Built solo, end to end, as a hands-on way to practice the
-            full data-science workflow before modeling.
-
-          </p>
-
-
-          <ul class="project-card__tech">
-
-            <li>
-              Python
-            </li>
-
-            <li>
-              Pandas
-            </li>
-
-            <li>
-              NumPy
-            </li>
-
-            <li>
-              Matplotlib / Seaborn
-            </li>
-
-          </ul>
-
-
-          <p class="project-card__link project-card__link--muted">
-
-            Currently local — not yet pushed to GitHub.
-
-          </p>
-
-        </article>
-
 
       </div>
 
