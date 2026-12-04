@@ -1,5 +1,7 @@
 # WeatherGPT — AI-Powered Weather Intelligence & Early-Warning Assistant
 
+[![CI — WeatherGPT](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-weathergpt.yml/badge.svg?branch=major-project-quality-upgrade)](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-weathergpt.yml)
+
 **Smart India Hackathon 2026 · Problem Statement 26068**  
 **Status:** Local full-stack weather intelligence application with Open-Meteo live forecasts, TTL caching, exponential-backoff retries, in-memory rate limiting, post-generation numeric grounding validation, and an optional historical rainfall ML experiment. *(Not a publicly hosted production service or official IMD warning system.)*
 
