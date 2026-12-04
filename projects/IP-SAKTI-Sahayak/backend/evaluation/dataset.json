@@ -1,0 +1,362 @@
+[
+  {
+    "id": "Q01",
+    "question": "Which intellectual property categories may apply to an Ayurveda innovation?",
+    "expected_doc_ids": ["demo_ayurveda_ip"],
+    "expected_sources": ["Ayurveda IP Practice Guide"],
+    "expected_pages": [1],
+    "expected_passage": "Potential categories include patents, trademarks, geographical indications, copyrights, industrial designs and trade secrets.",
+    "category": "patent",
+    "answerable": true
+  },
+  {
+    "id": "Q02",
+    "question": "Does Ayurveda IP protection depend on the nature of the innovation?",
+    "expected_doc_ids": ["demo_ayurveda_ip"],
+    "expected_sources": ["Ayurveda IP Practice Guide"],
+    "expected_pages": [1],
+    "expected_passage": "Intellectual Property protection for Ayurveda innovations can involve different IP categories depending on the nature of the innovation.",
+    "category": "patent",
+    "answerable": true
+  },
+  {
+    "id": "Q03",
+    "question": "What should an applicant evaluate first before seeking a patent on an Ayurveda formulation technology?",
+    "expected_doc_ids": ["demo_patent_guidance"],
+    "expected_sources": ["Patent Guidance Practice Document"],
+    "expected_pages": [2],
+    "expected_passage": "the applicant should first evaluate the applicable patent requirements and exclusions.",
+    "category": "patent",
+    "answerable": true
+  },
+  {
+    "id": "Q04",
+    "question": "When might an Ayurveda innovation involve potentially patentable subject matter?",
+    "expected_doc_ids": ["demo_patent_guidance"],
+    "expected_sources": ["Patent Guidance Practice Document"],
+    "expected_pages": [2],
+    "expected_passage": "When an Ayurveda-related innovation involves a new technical process, formulation-related technology or other potentially patentable subject matter",
+    "category": "patent",
+    "answerable": true
+  },
+  {
+    "id": "Q05",
+    "question": "What basic condition must an invention satisfy to qualify for a patent?",
+    "expected_doc_ids": ["demo_patent_guidance"],
+    "expected_sources": ["Patent Guidance Practice Document"],
+    "expected_pages": [2],
+    "expected_passage": "A patent generally concerns an invention that satisfies the applicable legal requirements for patentability.",
+    "category": "patent",
+    "answerable": true
+  },
+  {
+    "id": "Q06",
+    "question": "What role can traditional knowledge documentation play in patent prior-art research?",
+    "expected_doc_ids": ["demo_traditional_knowledge"],
+    "expected_sources": ["Traditional Knowledge Practice Guide"],
+    "expected_pages": [3],
+    "expected_passage": "existing traditional knowledge may affect novelty and prior-art analysis. Traditional Knowledge Digital Library (TKDL) information can be relevant when investigating whether Ayurveda knowledge has already been documented.",
+    "category": "traditional_knowledge_tkdl",
+    "answerable": true
+  },
+  {
+    "id": "Q07",
+    "question": "How is TKDL relevant when checking if Ayurveda knowledge is already documented?",
+    "expected_doc_ids": ["demo_traditional_knowledge"],
+    "expected_sources": ["Traditional Knowledge Practice Guide"],
+    "expected_pages": [3],
+    "expected_passage": "Traditional Knowledge Digital Library (TKDL) information can be relevant when investigating whether Ayurveda knowledge has already been documented.",
+    "category": "traditional_knowledge_tkdl",
+    "answerable": true
+  },
+  {
+    "id": "Q08",
+    "question": "Why can existing traditional knowledge create challenges for intellectual property protection?",
+    "expected_doc_ids": ["demo_traditional_knowledge"],
+    "expected_sources": ["Traditional Knowledge Practice Guide"],
+    "expected_pages": [3],
+    "expected_passage": "Traditional knowledge can create challenges for intellectual property protection because existing traditional knowledge may affect novelty and prior-art analysis.",
+    "category": "traditional_knowledge_tkdl",
+    "answerable": true
+  },
+  {
+    "id": "Q09",
+    "question": "Which two aspects of patent examination can existing traditional knowledge affect?",
+    "expected_doc_ids": ["demo_traditional_knowledge"],
+    "expected_sources": ["Traditional Knowledge Practice Guide"],
+    "expected_pages": [3],
+    "expected_passage": "existing traditional knowledge may affect novelty and prior-art analysis.",
+    "category": "traditional_knowledge_tkdl",
+    "answerable": true
+  },
+  {
+    "id": "Q10",
+    "question": "What does the acronym TKDL stand for in the indexed Ayurveda IP guide?",
+    "expected_doc_ids": ["demo_traditional_knowledge"],
+    "expected_sources": ["Traditional Knowledge Practice Guide"],
+    "expected_pages": [3],
+    "expected_passage": "Traditional Knowledge Digital Library (TKDL)",
+    "category": "traditional_knowledge_tkdl",
+    "answerable": true
+  },
+  {
+    "id": "Q11",
+    "question": "What is trademark protection generally concerned with?",
+    "expected_doc_ids": ["demo_trademark_guidance"],
+    "expected_sources": ["Trademark Practice Guide"],
+    "expected_pages": [5],
+    "expected_passage": "Trademark protection is generally concerned with signs that distinguish the goods or services of one entity from those of others.",
+    "category": "trademark",
+    "answerable": true
+  },
+  {
+    "id": "Q12",
+    "question": "What assets might an Ayurveda business protect using a trademark?",
+    "expected_doc_ids": ["demo_trademark_guidance"],
+    "expected_sources": ["Trademark Practice Guide"],
+    "expected_pages": [5],
+    "expected_passage": "An Ayurveda business may consider trademark protection for a brand name, logo or other distinctive identifier, subject to applicable law.",
+    "category": "trademark",
+    "answerable": true
+  },
+  {
+    "id": "Q13",
+    "question": "How can an Ayurveda company distinguish its goods or services from competitors?",
+    "expected_doc_ids": ["demo_trademark_guidance"],
+    "expected_sources": ["Trademark Practice Guide"],
+    "expected_pages": [5],
+    "expected_passage": "Trademark protection is generally concerned with signs that distinguish the goods or services of one entity from those of others.",
+    "category": "trademark",
+    "answerable": true
+  },
+  {
+    "id": "Q14",
+    "question": "Is trademark protection for a brand logo unconditional or subject to law?",
+    "expected_doc_ids": ["demo_trademark_guidance"],
+    "expected_sources": ["Trademark Practice Guide"],
+    "expected_pages": [5],
+    "expected_passage": "An Ayurveda business may consider trademark protection for a brand name, logo or other distinctive identifier, subject to applicable law.",
+    "category": "trademark",
+    "answerable": true
+  },
+  {
+    "id": "Q15",
+    "question": "When does Access and Benefit Sharing (ABS) become relevant?",
+    "expected_doc_ids": ["demo_abs_guidance"],
+    "expected_sources": ["ABS Practice Guide"],
+    "expected_pages": [4],
+    "expected_passage": "Access and Benefit Sharing (ABS) may become relevant when biological resources or associated traditional knowledge are accessed.",
+    "category": "abs",
+    "answerable": true
+  },
+  {
+    "id": "Q16",
+    "question": "What factors determine compliance requirements under ABS?",
+    "expected_doc_ids": ["demo_abs_guidance"],
+    "expected_sources": ["ABS Practice Guide"],
+    "expected_pages": [4],
+    "expected_passage": "Compliance requirements depend on the applicable legal framework, the nature of the resource, and the purpose of access or commercialisation.",
+    "category": "abs",
+    "answerable": true
+  },
+  {
+    "id": "Q17",
+    "question": "Does Access and Benefit Sharing apply when biological resources are accessed for commercialisation?",
+    "expected_doc_ids": ["demo_abs_guidance"],
+    "expected_sources": ["ABS Practice Guide"],
+    "expected_pages": [4],
+    "expected_passage": "Compliance requirements depend on the applicable legal framework, the nature of the resource, and the purpose of access or commercialisation.",
+    "category": "abs",
+    "answerable": true
+  },
+  {
+    "id": "Q18",
+    "question": "What does ABS stand for in the context of biological resources and traditional knowledge?",
+    "expected_doc_ids": ["demo_abs_guidance"],
+    "expected_sources": ["ABS Practice Guide"],
+    "expected_pages": [4],
+    "expected_passage": "Access and Benefit Sharing (ABS) may become relevant when biological resources or associated traditional knowledge are accessed.",
+    "category": "abs",
+    "answerable": true
+  },
+  {
+    "id": "Q19",
+    "question": "Should regulatory classification of an Ayurveda product be treated as an intellectual property question?",
+    "expected_doc_ids": ["demo_regulatory_guidance"],
+    "expected_sources": ["Ayurveda Regulatory Practice Guide"],
+    "expected_pages": [6],
+    "expected_passage": "Regulatory classification of an Ayurveda product should not automatically be treated as an intellectual property question.",
+    "category": "regulatory",
+    "answerable": true
+  },
+  {
+    "id": "Q20",
+    "question": "How are product licensing, manufacturing rules, and IP protection related?",
+    "expected_doc_ids": ["demo_regulatory_guidance"],
+    "expected_sources": ["Ayurveda Regulatory Practice Guide"],
+    "expected_pages": [6],
+    "expected_passage": "Product classification, licensing, manufacturing requirements and IP protection are separate but potentially connected regulatory considerations.",
+    "category": "regulatory",
+    "answerable": true
+  },
+  {
+    "id": "Q21",
+    "question": "Are manufacturing requirements part of intellectual property protection or separate regulatory considerations?",
+    "expected_doc_ids": ["demo_regulatory_guidance"],
+    "expected_sources": ["Ayurveda Regulatory Practice Guide"],
+    "expected_pages": [6],
+    "expected_passage": "Product classification, licensing, manufacturing requirements and IP protection are separate but potentially connected regulatory considerations.",
+    "category": "regulatory",
+    "answerable": true
+  },
+  {
+    "id": "Q22",
+    "question": "Why should a startup separate product classification from intellectual property strategy?",
+    "expected_doc_ids": ["demo_regulatory_guidance"],
+    "expected_sources": ["Ayurveda Regulatory Practice Guide"],
+    "expected_pages": [6],
+    "expected_passage": "Regulatory classification of an Ayurveda product should not automatically be treated as an intellectual property question.",
+    "category": "regulatory",
+    "answerable": true
+  },
+  {
+    "id": "Q23",
+    "question": "If an Ayurveda company develops both a new formulation process and a brand logo, what protections should it consider?",
+    "expected_doc_ids": ["demo_patent_guidance", "demo_trademark_guidance"],
+    "expected_sources": ["Patent Guidance Practice Document", "Trademark Practice Guide"],
+    "expected_pages": [2, 5],
+    "expected_passage": "formulation-related technology ... patent requirements and exclusions; trademark protection for a brand name, logo or other distinctive identifier",
+    "category": "multi_passage",
+    "answerable": true
+  },
+  {
+    "id": "Q24",
+    "question": "When commercialising an Ayurveda product derived from biological resources and traditional knowledge, what patent and ABS checks apply?",
+    "expected_doc_ids": ["demo_traditional_knowledge", "demo_abs_guidance"],
+    "expected_sources": ["Traditional Knowledge Practice Guide", "ABS Practice Guide"],
+    "expected_pages": [3, 4],
+    "expected_passage": "novelty and prior-art analysis / TKDL; Access and Benefit Sharing (ABS) compliance requirements",
+    "category": "multi_passage",
+    "answerable": true
+  },
+  {
+    "id": "Q25",
+    "question": "Compare the IP categories listed for Ayurveda innovations with how IP relates to product licensing and manufacturing.",
+    "expected_doc_ids": ["demo_ayurveda_ip", "demo_regulatory_guidance"],
+    "expected_sources": ["Ayurveda IP Practice Guide", "Ayurveda Regulatory Practice Guide"],
+    "expected_pages": [1, 6],
+    "expected_passage": "patents, trademarks, geographical indications, copyrights, industrial designs and trade secrets; separate but potentially connected regulatory considerations",
+    "category": "multi_passage",
+    "answerable": true
+  },
+  {
+    "id": "Q26",
+    "question": "How do patentability requirements, exclusions, and TKDL prior-art checks interact for an Ayurveda process invention?",
+    "expected_doc_ids": ["demo_patent_guidance", "demo_traditional_knowledge"],
+    "expected_sources": ["Patent Guidance Practice Document", "Traditional Knowledge Practice Guide"],
+    "expected_pages": [2, 3],
+    "expected_passage": "evaluate the applicable patent requirements and exclusions; existing traditional knowledge may affect novelty and prior-art analysis",
+    "category": "multi_passage",
+    "answerable": true
+  },
+  {
+    "id": "Q27",
+    "question": "Beside patents and trademarks, which other IP categories apply to Ayurveda innovations, and are they distinct from regulatory classification?",
+    "expected_doc_ids": ["demo_ayurveda_ip", "demo_regulatory_guidance"],
+    "expected_sources": ["Ayurveda IP Practice Guide", "Ayurveda Regulatory Practice Guide"],
+    "expected_pages": [1, 6],
+    "expected_passage": "geographical indications, copyrights, industrial designs and trade secrets; Regulatory classification ... should not automatically be treated as an intellectual property question",
+    "category": "multi_passage",
+    "answerable": true
+  },
+  {
+    "id": "Q28",
+    "question": "How do I configure Kubernetes Horizontal Pod Autoscaler for NVIDIA A100 GPU nodes?",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "Q29",
+    "question": "What are the capital gains tax brackets for Bitcoin trading in Germany?",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "Q30",
+    "question": "What is the current monsoon rainfall forecast for Hyderabad tomorrow?",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "Q31",
+    "question": "Explain how Python asyncio event loops schedule coroutines across threads.",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "Q32",
+    "question": "What year did NASA's Perseverance rover land in Jezero Crater on Mars?",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "Q33",
+    "question": "What is the exact statutory patent filing fee in INR for an Ayurveda startup under Indian Patent Rules?",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "insufficient_evidence",
+    "answerable": false
+  },
+  {
+    "id": "Q34",
+    "question": "What is the maximum imprisonment penalty under the Biological Diversity Act for ABS non-compliance?",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "insufficient_evidence",
+    "answerable": false
+  },
+  {
+    "id": "Q35",
+    "question": "Which exact AYUSH Form number must be submitted to apply for a new Ayurvedic GMP manufacturing license?",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "insufficient_evidence",
+    "answerable": false
+  },
+  {
+    "id": "Q36",
+    "question": "How many total Ayurveda formulations are currently catalogued inside the TKDL database?",
+    "expected_doc_ids": [],
+    "expected_sources": [],
+    "expected_pages": [],
+    "expected_passage": "",
+    "category": "insufficient_evidence",
+    "answerable": false
+  }
+]
