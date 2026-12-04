@@ -10,7 +10,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
-load_dotenv()
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+load_dotenv(BACKEND_DIR / ".env", override=True)
 
 from .knowledge import chunk_text, ingest_chunks, list_sources, search_knowledge, seed_demo_knowledge
 from .agent import run_ip_sakti_agent
@@ -40,7 +41,8 @@ def health():
     return {
         "status": "ok",
         "service": "IP-SAKTI Sahayak",
-        "groq_enabled": bool(os.getenv("GROQ_API_KEY")),
+        "groq_enabled": bool(os.getenv("GROQ_API_KEY", "").strip()),
+        "groq_model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip(),
         "embedding_model": os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"),
         "vector_store": "ChromaDB",
         "disclaimer": "Educational document retrieval, not legal advice.",

@@ -10,7 +10,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
-load_dotenv()
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+load_dotenv(BACKEND_DIR / ".env", override=True)
 import requests
 
 from .weather_service import get_weather
@@ -37,7 +38,13 @@ class ChatRequest(BaseModel):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "service": "WeatherGPT", "weather_provider": "Open-Meteo", "groq_enabled": bool(os.getenv("GROQ_API_KEY"))}
+    return {
+        "status": "ok",
+        "service": "WeatherGPT",
+        "weather_provider": "Open-Meteo",
+        "groq_enabled": bool(os.getenv("GROQ_API_KEY", "").strip()),
+        "groq_model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip(),
+    }
 
 @app.get("/api/weather")
 def weather(city: str = Query(default="Hyderabad", min_length=2, max_length=100)):
