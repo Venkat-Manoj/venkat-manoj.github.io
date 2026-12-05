@@ -186,7 +186,7 @@ pip install -r ../ml/requirements.txt pytest httpx
 pytest -v
 ```
 
-Latest verified offline suite outcome: **25 passed, 1 skipped** (`test_groq_integration.py` skipped when `RUN_LIVE_GROQ_TESTS != 1`). Covers TTL cache expiry, exponential backoff + `Retry-After`, invalid payloads/timeouts, rate-limit `429`, city-selection precedence, numeric/date/unit grounding validation, mocked Groq hallucination rejection, ML causal features, and chronological split anti-leakage checks.
+Latest verified offline suite outcome: **28 passed, 0 failed**; the optional live-provider test file was excluded to guarantee no cloud calls. Covers TTL cache expiry, exponential backoff + `Retry-After`, invalid payloads/timeouts, rate-limit `429`, city-selection precedence, numeric/date/unit grounding validation, mocked Groq hallucination rejection, ML causal features, chronological split anti-leakage, and multi-seed temporal-bootstrap helpers.
 
 ---
 
@@ -214,7 +214,7 @@ Evaluated on real **Open-Meteo Historical Weather Archive** hourly observations 
 | Logistic Regression | 0.350 | 0.7067 | 0.8748 | 0.7818 | 0.8588 | 0.1105 | 0.0552 |
 | HistGradientBoostingClassifier | 0.300 | 0.7089 | 0.8932 | 0.7905 | 0.8720 | 0.1002 | 0.0257 |
 
-A separate **sequence-aligned** comparison uses the 3,913 examples for which both the 24-hour LSTM windows and tabular baselines have valid inputs. On this same held-out set, HistGradientBoosting scored F1 `0.7901`, ROC-AUC `0.9339`, PR-AUC `0.8730`, Brier `0.0993`, and ECE `0.0259`; the PyTorch LSTM scored F1 `0.7982`, ROC-AUC `0.9362`, PR-AUC `0.8739`, Brier `0.1184`, and ECE `0.1705`. The LSTM improves F1 slightly but its raw probabilities are less calibrated; it is an offline experiment and does not drive live forecasts. See [`ml/README.md`](ml/README.md).
+A separate **sequence-aligned** comparison uses the 3,913 examples for which both the 24-hour LSTM windows and tabular baselines have valid inputs. On this same held-out set, HistGradientBoosting scored F1 `0.7901`, ROC-AUC `0.9339`, PR-AUC `0.8730`, Brier `0.0993`, and ECE `0.0259`; the PyTorch LSTM scored F1 `0.7982`, ROC-AUC `0.9362`, PR-AUC `0.8739`, Brier `0.1184`, and ECE `0.1705`. A separate five-seed study found mean F1 `0.7928 ± 0.0045` for HistGradientBoosting and `0.7966 ± 0.0066` for LSTM; their temporal block-bootstrap F1 intervals overlap. This pilot does not establish a clear winner or cross-year reliability. Raw probabilities from the LSTM remain less calibrated; this is an offline experiment and does not drive live forecasts. See [`ml/README.md`](ml/README.md) and [the detailed multi-seed report](ml/reports/multiseed_robustness.md).
 
 ---
 
