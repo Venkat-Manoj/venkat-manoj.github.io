@@ -22,8 +22,8 @@
 
 ## Zepto Data & AI Platform
 
-- **Repository:** [Zepto integration branch](https://github.com/Venkat-Manoj/zepto-capstone/tree/integration/resume-zepto-2026-12).
-- **Branch and commits:** `integration/resume-zepto-2026-12`; upstream unique PCA/K-Means commit cherry-picked with provenance as `a9f754b`; analytics-scope documentation commit `479a14283aa1661bd0d42e78902a4bc7165444ae`.
+- **Repository:** [Zepto main branch](https://github.com/Venkat-Manoj/zepto-capstone/tree/main).
+- **Merged into main:** Zepto PR #2, merge commit `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. The PCA/K-Means source commit was cherry-picked with provenance as `a9f754b`.
 - **Contribution:** Existing data pipeline and Titanic EDA/supervised modeling retained, including stratified 80/20 split, train-only preprocessing, 5-fold `GridSearchCV` with 12 parameter combinations and MLflow tracking; added PCA + K-Means exploratory analysis and tracking.
 - **Verified results:** Best grid-search CV F1 `0.7436`, OOB `0.8301`, held-out test F1 `0.7069`, ROC-AUC `0.8465`. Catalogue experiment: 69 Books to Scrape demo items, three PCA components retain `92.80%` variance, `k=6` silhouette `0.3852`; five MLflow runs are recorded in the verification report.
 - **Checks run:** Analytics pytest: **4 passed**; Python compilation passed.
@@ -38,4 +38,4 @@
 
 ## Portfolio status
 
-The portfolio website adds ModelGate, points WeatherGPT/IP-SAKTI/Zepto links to the integration branches, updates evidence-backed skills and descriptions, and records the verified NodeGrid AI runner-up achievement. JARVIS remains private and ongoing; ThermoGrid AI remains a concept/prototype. The integration branches are reviewable; neither repository's `main` branch has been changed or merged.
+The portfolio website adds ModelGate, points WeatherGPT/IP-SAKTI links at their intended post-merge `main` paths, updates evidence-backed skills and descriptions, and records the verified NodeGrid AI runner-up achievement. Zepto is merged into `main` through PR #2. The Portfolio integration remains under open PR #1 at head `a35e5c780ce266753de14d9ff0430043354cff4c`; it has not been merged or deployed. JARVIS remains private and ongoing; ThermoGrid AI remains a concept/prototype.

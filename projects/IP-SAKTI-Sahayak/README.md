@@ -1,6 +1,6 @@
 # IP-SAKTI Sahayak — RAG-Powered Indian IP & Ayurveda Regulatory Research Assistant
 
-[![CI — IP-SAKTI Sahayak](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-ip-sakti.yml/badge.svg?branch=major-project-quality-upgrade)](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-ip-sakti.yml)
+[![CI — IP-SAKTI Sahayak](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-ip-sakti.yml/badge.svg?branch=main)](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-ip-sakti.yml)
 
 **Smart India Hackathon 2026 · Problem Statement 26045 · Flagship Applied AI / RAG Project**  
 **Status:** Local full-stack Retrieval-Augmented Generation (RAG) system grounded in **9 official Indian statutory/regulatory PDFs (`1,069` indexed chunks)** with hybrid retrieval (Dense + BM25 RRF), real `CrossEncoder` reranking, val-calibrated cosine-distance refusal, strict claim-level `[E#]` citation verification, and SHA-256 document lifecycle management. *(Educational research tool; not a hosted legal service or legal advice.)*

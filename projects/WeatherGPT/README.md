@@ -1,6 +1,6 @@
 # WeatherGPT — AI-Powered Weather Intelligence & Early-Warning Assistant
 
-[![CI — WeatherGPT](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-weathergpt.yml/badge.svg?branch=major-project-quality-upgrade)](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-weathergpt.yml)
+[![CI — WeatherGPT](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-weathergpt.yml/badge.svg?branch=main)](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/workflows/ci-weathergpt.yml)
 
 **Smart India Hackathon 2026 · Problem Statement 26068**  
 **Status:** Local full-stack weather intelligence application with Open-Meteo live forecasts, TTL caching, exponential-backoff retries, in-memory rate limiting, post-generation numeric grounding validation, and an optional historical rainfall ML experiment. *(Not a publicly hosted production service or official IMD warning system.)*
@@ -186,7 +186,7 @@ pip install -r ../ml/requirements.txt pytest httpx
 pytest -v
 ```
 
-Latest verified offline suite outcome: **20 passed, 1 skipped** (`test_groq_integration.py` skipped when `RUN_LIVE_GROQ_TESTS != 1`). Covers TTL cache expiry, exponential backoff + `Retry-After`, invalid payloads/timeouts, rate-limit `429`, city-selection precedence, numeric/date/unit grounding validation, mocked Groq hallucination rejection, ML causal features, and chronological split anti-leakage checks.
+Latest verified offline suite outcome: **25 passed, 1 skipped** (`test_groq_integration.py` skipped when `RUN_LIVE_GROQ_TESTS != 1`). Covers TTL cache expiry, exponential backoff + `Retry-After`, invalid payloads/timeouts, rate-limit `429`, city-selection precedence, numeric/date/unit grounding validation, mocked Groq hallucination rejection, ML causal features, and chronological split anti-leakage checks.
 
 ---
 
