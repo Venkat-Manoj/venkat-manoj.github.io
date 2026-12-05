@@ -13,8 +13,8 @@ Phase A engineering changes are complete in reviewable feature branches. Phase B
 |---|---|---|---|
 | ModelGate | `feature/modelgate-production-readiness`, `eae99512ec4324b186cd96695e01b9b56aaf5040` | 33 tests passed; compile, YAML, diff checks passed. Mock-provider load study: 200 requests at each concurrency 1/5/20; zero errors. | Feature branch pushed. Deployment not performed; Docker was unavailable. Mock load data is not real-provider performance. |
 | IP-SAKTI Sahayak | `feature/ip-sakti-evaluation-ablation`, `d5773951e308f9c926af2597f694a37aabf57507` | Evaluation tests: 16 passed, 1 skipped. Full offline suite: 27 passed, 1 skipped. Page Recall@3 reporting and benchmark checks added. | Feature branch pushed. 78 queries retain `dev=14`, `val=24`, held-out `test=40`. The original official PDFs needed for a fresh retrieval rerun were absent; no fine-tuning was justified or performed. |
-| WeatherGPT | `feature/weathergpt-multiseed-robustness`, `e596bff615f76feb6cef14e92362cb286aa59445` | 28 offline tests passed; two warnings. Five-seed evaluation and temporal 168-hour block bootstrap completed. | Feature branch pushed. HGB mean F1 `0.7928 ± 0.0045`; LSTM `0.7966 ± 0.0066`; temporal intervals overlap. One location and period do not establish generalization. |
-| Zepto | `feature/zepto-capstone-correction`, `7ba2ae9329b56c6a36128bd424d7ac8b6f286f32` | Analytics: 6 passed; project verification, compile and diff checks passed. | Feature branch pushed; PR #2 is merged into `main` at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. Coursework and demo catalogue are labeled accurately. |
+| WeatherGPT | Portfolio branch `feature/portfolio-ledgerforge-miniserve` (current WeatherGPT changes are uncommitted within the portfolio tree) | Existing backend suite previously passed 28 tests with 2 warnings; 3 new search/lock tests passed. Six-candidate validation-only LSTM search and a separate locked one-time held-out evaluation completed. | Selected 96-hidden, 2-layer LSTM; validation F1 `0.6925`, one-time held-out F1 `0.8018` (3,913 sequences). The same test period was already used by prior baseline/multi-seed runs; this is not an independent fresh holdout. See the report files under `projects/WeatherGPT/ml/reports/`. |
+| Zepto | `feature/zepto-ci-validation`, `b58b969d75a230d6ba1311bce2df887086255fae` | Analytics suite: 6 passed; verifier and compile checks passed. GitHub Actions run [#47549344674](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47549344674) passed. | Branch pushed; PR #2 is merged into `main` at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. No new PR was created; the GitHub integration returned 403 when requested. |
 | JARVIS | `feature/jarvis-security-review`, `e7edf0a5d10e77efd8d10b18676ce9087732331a` | Isolated full suite: 351 passed, 0 failed, 0 errors, 2 skipped. Focused tool security tests: 115 passed, 2 skipped. | No source changes in this roadmap batch. No credentials, protected `.nova` data or cloud providers were accessed. Python cannot safely terminate a synchronous tool thread that never returns; this remains a known limitation. |
 
 ### ModelGate mock-load snapshot
@@ -34,12 +34,12 @@ Each concurrency run sent 200 mock-provider requests. Results: concurrency 1 —
 
 ### MiniServe
 
-- Local branch: `feature/miniserve-initial`; final commit `49376ba2a91c0e6c0292afca0fc40192236a02db` (initial implementation `8d1aa69dc63fedd6a7676c546797254394d7286a`).
+- Local branch: `feature/miniserve-initial`; current commit `dc82cba628b23ef76eea5ae8b94327d6b47043b7` (initial implementation `8d1aa69dc63fedd6a7676c546797254394d7286a`).
 - Project `.venv`: Python 3.13.13, PyTorch `2.15.0+cu132`, CUDA 13.2 build, Transformers 4.57.6. Local model: `Qwen/Qwen3-0.6B`, revision `c1899de289a04d12100db370d81485cdf75e47ca`; model license is Apache-2.0. The model cache is ignored and not committed.
-- Unit suite: 7 passed. `compileall` and `pip check` passed. The real ASGI API returned HTTP 200 for readiness and generation on CUDA. One 24-token request took 20.55 seconds.
+- Unit suite: **9 passed** in the project `.venv`. Editable package installation (`pip install -e . --no-deps`), `compileall`, and `git diff --check` passed. The real ASGI API returned HTTP 200 for readiness, generation, and one SSE generation request on CUDA. That streamed request's first non-empty text event arrived at **5.94 s** and completion at **12.79 s**; it is one observed event latency, not token-level TTFT statistics. The earlier 24-token generation request took 20.55 seconds.
 - Offline smoke sweep: 2 requests per mode/concurrency, 12-token output cap; all four sweeps had zero errors. Per-request throughput 0.273 req/s at concurrency 1 and 0.654 at 2; static batch 0.585 and 1.358 req/s respectively, with batch size 2 in the concurrent static sweep. First decoded text chunk: 537 ms (not token-level TTFT). Peak CUDA allocated memory: 1,236,872,704 bytes. These small samples are descriptive only.
 - The larger 96-request sweep was stopped after a prolonged run without output. It produced no report and is not counted as a completed benchmark. The harness now supports explicit bounded request/token/concurrency settings and prints progress.
-- Continuous batching, streaming HTTP responses, CPU-mode study, vLLM comparison and quality comparison remain unimplemented.
+- Streaming HTTP SSE is now implemented in `per_request` mode only; static-batch streaming is rejected with HTTP 409. CI run [#47549848603](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47549848603) initially failed because setuptools package discovery included `artifacts/`; package discovery was constrained and run [#47550271835](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47550271835) passed. The local streaming harness's server exited and its exact temporary log directory was removed. Continuous batching, CPU-mode study, vLLM comparison and quality comparison remain unimplemented.
 - Public repository: https://github.com/Venkat-Manoj/MiniServe. Branch `feature/miniserve-initial` is pushed at the commit above.
 
 ## Phase C — Portfolio and resume
@@ -61,8 +61,7 @@ Each concurrency run sent 200 mock-provider requests. Results: concurrency 1 —
 
 ## Remaining blockers
 
-1. Complete Portfolio PR review and verify Actions and Pages deployment before claiming the updated site is live.
+1. Complete Portfolio PR #2 review and verify Pages deployment before claiming the updated cards/resume are live.
 2. Run LedgerForge’s 6 integration tests with Docker and perform the local Compose/Kafka recovery and k6 checks before making performance or correctness claims about the full stack.
 3. Run a larger, bounded MiniServe benchmark after the smoke study; capture first-token latency via a streaming API before calling any result TTFT. Compare against vLLM only on compatible hardware/runtime.
 4. Render the DOCX using the approved bundled LibreOffice workflow, then inspect every page and confirm pagination and links.
-5. Review the open Portfolio PR and verify the resulting Pages deployment after merge before claiming the updated site is live.

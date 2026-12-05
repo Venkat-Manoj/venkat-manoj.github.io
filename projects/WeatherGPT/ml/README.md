@@ -54,7 +54,16 @@ python train.py
 python lstm_train.py
 python mlflow_tracking.py
 python evaluate_multiseed.py --seeds 7 21 42 87 133
+python search_lstm_hyperparameters.py
+# Run only after reviewing and freezing the validation-selected configuration:
+python evaluate_selected_config_once.py
 ```
+
+The six-candidate LSTM search varies hidden size, layer count, dropout, learning rate and batch size. It selects by validation F1, with ties resolved by higher validation PR-AUC, fewer trainable parameters, then canonical configuration JSON. Thresholds and scaling are fitted from training/validation only. The script does not score or report held-out test samples. See `reports/lstm_hyperparameter_search.md` for all candidates and `reports/lstm_hyperparameter_search.json` for full provenance.
+
+After the configuration was frozen, the separate held-out evaluator ran once with the validation-selected threshold. The selected configuration was hidden size 96, two layers, dropout 0.2, learning rate 0.001, batch size 64; validation F1 was 0.6925. The single held-out run returned F1 0.8018, PR-AUC 0.8625, Brier 0.1173, ECE 0.1377 over 3,913 sequences (1,342 positives). A lock file prevents accidental second scoring from the same output path. This period was already used in earlier baseline and multi-seed experiments, so this is a post-tuning pilot result, not a fresh independent holdout or a generalization guarantee. Results and confusion matrix are in `reports/lstm_selected_config_test_once.md` and `.json`.
+
+Run the focused search/one-time guard checks with `python -m pytest tests -v` from the `ml` directory. The study data was fetched from the [Open-Meteo Historical Weather Archive](https://open-meteo.com/en/docs/historical-weather-api), whose API data is available under [CC BY 4.0](https://open-meteo.com/en/license); the raw CSV used for this run was kept in a temporary directory and removed after evaluation.
 
 ### Run Automated Tests
 

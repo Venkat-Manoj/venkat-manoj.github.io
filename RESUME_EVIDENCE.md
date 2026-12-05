@@ -9,6 +9,8 @@
 - **Contribution:** FastAPI weather application with Open-Meteo forecast integration, TTL caching, retries, rate limiting and response-grounding validation; separate historical rainfall modeling pipeline with causal tabular features, a 24-hour PyTorch LSTM and MLflow tracking.
 - **Verified held-out results:** Sequence-aligned comparison (`n=3,913`, positives `1,342`): HistGradientBoosting F1 `0.7901`, ROC-AUC `0.9339`, PR-AUC `0.8730`, Brier `0.0993`, ECE `0.0259`; LSTM F1 `0.7982`, ROC-AUC `0.9362`, PR-AUC `0.8739`, Brier `0.1184`, ECE `0.1705`. Three MLflow runs are recorded as `FINISHED` in the committed verification report.
 - **Checks run:** Backend offline pytest: **25 passed, 1 skipped**; Python compilation passed; frontend JavaScript syntax passed. The skip was the disabled optional live Groq test.
+- **Additional model-selection study:** A six-candidate LSTM parameter search used training/validation data only. It selected hidden size 96, two layers, dropout 0.2, learning rate 0.001 and batch size 64; validation F1 was 0.6925. A separate one-time evaluation reported F1 0.8018, PR-AUC 0.8625, Brier 0.1173 and ECE 0.1377 on 3,913 sequences (1,342 positives), at threshold 0.60. Three focused selection and one-time-lock tests passed. Full candidate results: [`search report`](projects/WeatherGPT/ml/reports/lstm_hyperparameter_search.md); post-tuning test details: [`one-time evaluation`](projects/WeatherGPT/ml/reports/lstm_selected_config_test_once.md).
+- **Limits:** The test period was already used in prior baseline and multi-seed reports, so it is not a fresh independent holdout. This single-city period does not establish generalization. The raw archive data was removed after the study; reports record its checksum and source.
 - **Limits:** LSTM raw probabilities are less calibrated than HGB; this historical single-city experiment does not power live forecasts. The live app and historical ML experiment are separate.
 
 ## IP-SAKTI Sahayak
@@ -26,7 +28,7 @@
 - **Merged into main:** Zepto PR #2, merge commit `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. The PCA/K-Means source commit was cherry-picked with provenance as `a9f754b`.
 - **Contribution:** Existing data pipeline and Titanic EDA/supervised modeling retained, including stratified 80/20 split, train-only preprocessing, 5-fold `GridSearchCV` with 12 parameter combinations and MLflow tracking; added PCA + K-Means exploratory analysis and tracking.
 - **Verified results:** Best grid-search CV F1 `0.7436`, OOB `0.8301`, held-out test F1 `0.7069`, ROC-AUC `0.8465`. Catalogue experiment: 69 Books to Scrape demo items, three PCA components retain `92.80%` variance, `k=6` silhouette `0.3852`; five MLflow runs are recorded in the verification report.
-- **Checks run:** Analytics pytest: **4 passed**; Python compilation passed.
+- **Checks run:** Analytics pytest: **6 passed**; project verification, Python compilation, and diff checks passed. GitHub Actions run [#47549344674](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47549344674) passed on `feature/zepto-ci-validation`.
 - **Limits:** Books to Scrape is a small demonstration catalogue whose prices and ratings are randomly assigned. Clusters are exploratory, not commercial segmentation.
 
 ## ModelGate
@@ -45,12 +47,13 @@
 
 ## MiniServe
 
-- **Repository:** [MiniServe](https://github.com/Venkat-Manoj/MiniServe), public; branch `feature/miniserve-initial`, commit `49376ba2a91c0e6c0292afca0fc40192236a02db`.
-- **Contribution:** Experimental local FastAPI/PyTorch inference service with bounded asynchronous scheduling, serial and static micro-batch modes, Prometheus metrics and a deterministic fake backend for tests.
+- **Repository:** [MiniServe](https://github.com/Venkat-Manoj/MiniServe), public; branch `feature/miniserve-initial`, commit `dc82cba628b23ef76eea5ae8b94327d6b47043b7`.
+- **Contribution:** Experimental local FastAPI/PyTorch inference service with bounded asynchronous scheduling, serial and static micro-batch modes, Server-Sent Events in per-request mode, Prometheus metrics and a deterministic fake backend for tests.
 - **Verified model run:** `Qwen/Qwen3-0.6B` pinned at `c1899de289a04d12100db370d81485cdf75e47ca`; PyTorch `2.15.0+cu132`, Transformers `4.57.6`, CUDA on an NVIDIA RTX 5050. The actual ASGI readiness and generation routes returned HTTP 200; one 24-token request took **20.55 seconds**.
 - **Smoke study:** Two requests per mode/concurrency, 12-token cap; 4/4 sweeps succeeded with no errors. Static concurrency 2 observed batch size 2. First decoded text chunk was `537 ms` (not token-level TTFT); peak allocated CUDA memory `1,236,872,704 bytes`. The sample is too small for performance conclusions.
-- **Checks run:** **7 passed**; `compileall` and `pip check` passed.
-- **Limits:** Continuous batching, streaming HTTP, vLLM comparison and quality comparison are not implemented. A longer benchmark was stopped before producing results; do not present the smoke values as a representative benchmark.
+- **Streamed API check:** One offline HTTP request returned 200 on the pinned model and CUDA device. The first non-empty text event arrived in **5.94 seconds**, and the final event in **12.79 seconds**. This is one event-latency observation, not a token-level TTFT distribution.
+- **Checks run:** **9 passed** in the project `.venv`; editable installation, `compileall`, and diff checks passed. The initial CI run failed at editable package discovery; after the packaging fix, Actions run [#47550271835](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47550271835) passed.
+- **Limits:** Continuous batching, vLLM comparison and quality comparison are not implemented. Static-batch streaming is rejected. A longer benchmark was stopped before producing results; do not present the smoke values as a representative benchmark.
 
 ## JARVIS
 

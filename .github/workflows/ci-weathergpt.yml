@@ -53,3 +53,6 @@ jobs:
       - name: Run offline unit tests (no Groq key or internet)
         working-directory: projects/WeatherGPT/backend
         run: pytest -v
+
+      - name: Run offline ML search and evaluation-lock tests
+        run: pytest -v projects/WeatherGPT/ml/tests

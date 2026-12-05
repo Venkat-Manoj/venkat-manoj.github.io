@@ -9,7 +9,7 @@ Portfolio source and project evidence for applied AI/ML, backend engineering, ti
 - **Zepto Data & AI Platform** — ETL, Titanic supervised analytics, and exploratory PCA/K-Means on a small demonstration catalogue; merged into `main` through PR #2.
 - **ModelGate** — public local engineering MVP for an OpenAI-style API gateway; Docker and production deployment are not verified.
 - **[LedgerForge](https://github.com/Venkat-Manoj/LedgerForge)** — public educational Spring Boot ledger with transactional outbox and container-backed integration tests; Docker-backed tests remain unverified locally.
-- **[MiniServe](https://github.com/Venkat-Manoj/MiniServe)** — public experimental inference service with a small offline Qwen3-0.6B smoke study; results are not a production benchmark.
+- **[MiniServe](https://github.com/Venkat-Manoj/MiniServe)** — public experimental inference service with bounded static batching and an SSE generation endpoint; nine tests and a small offline Qwen3-0.6B smoke study passed. Results are not a production benchmark.
 - **JARVIS** and **ThermoGrid AI** remain private ongoing work and a concept/prototype respectively.
 
 ## Release status

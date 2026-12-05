@@ -1,0 +1,151 @@
+{
+  "study": "predeclared LSTM hyperparameter selection using train and validation only",
+  "selection_rule": "maximize validation F1 at each candidate's validation-selected threshold; ties: higher validation PR-AUC, fewer trainable parameters, then ascending canonical JSON config",
+  "data": {
+    "filename": "hyderabad_hourly.csv",
+    "sha256": "12c50ebb951a54171f1e476e130b5422a6690574889bfba7e91a2e9dc10b7feb",
+    "source": "Open-Meteo Historical Weather Archive API",
+    "license": "CC BY 4.0",
+    "raw_rows": 26304,
+    "preprocessing": {
+      "initial_rows": 26304,
+      "rows_after_cleaning": 26298,
+      "dropped_rows": 6,
+      "missing_cells_before_causal_ffill": 0,
+      "horizon_hours": 6,
+      "rain_threshold_mm": 0.1,
+      "positive_rate": 0.2562
+    },
+    "train_rows": 18392,
+    "validation_rows": 3935,
+    "train_sequences": 18369,
+    "validation_sequences": 3912
+  },
+  "settings": {
+    "seed": 42,
+    "max_epochs": 12,
+    "patience": 3,
+    "torch_threads": 1,
+    "device": "cpu"
+  },
+  "candidates": [
+    {
+      "config": {
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dropout": 0.1,
+        "lr": 0.001,
+        "batch_size": 128
+      },
+      "parameter_count": 8065,
+      "validation_threshold": 0.6,
+      "validation_f1": 0.6747,
+      "validation_pr_auc": 0.671,
+      "validation_brier_score": 0.1264,
+      "validation_loss_best_epoch": 1,
+      "epochs_executed": 4,
+      "training_seconds": 47.224
+    },
+    {
+      "config": {
+        "hidden_size": 32,
+        "num_layers": 2,
+        "dropout": 0.3,
+        "lr": 0.001,
+        "batch_size": 128
+      },
+      "parameter_count": 16513,
+      "validation_threshold": 0.6,
+      "validation_f1": 0.6589,
+      "validation_pr_auc": 0.6467,
+      "validation_brier_score": 0.124,
+      "validation_loss_best_epoch": 1,
+      "epochs_executed": 4,
+      "training_seconds": 67.054
+    },
+    {
+      "config": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0005,
+        "batch_size": 128
+      },
+      "parameter_count": 24257,
+      "validation_threshold": 0.65,
+      "validation_f1": 0.6709,
+      "validation_pr_auc": 0.6809,
+      "validation_brier_score": 0.1271,
+      "validation_loss_best_epoch": 1,
+      "epochs_executed": 4,
+      "training_seconds": 68.48
+    },
+    {
+      "config": {
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.3,
+        "lr": 0.001,
+        "batch_size": 128
+      },
+      "parameter_count": 57537,
+      "validation_threshold": 0.6,
+      "validation_f1": 0.667,
+      "validation_pr_auc": 0.7064,
+      "validation_brier_score": 0.1379,
+      "validation_loss_best_epoch": 3,
+      "epochs_executed": 6,
+      "training_seconds": 208.49
+    },
+    {
+      "config": {
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.3,
+        "lr": 0.0005,
+        "batch_size": 64
+      },
+      "parameter_count": 57537,
+      "validation_threshold": 0.65,
+      "validation_f1": 0.6537,
+      "validation_pr_auc": 0.6725,
+      "validation_brier_score": 0.1239,
+      "validation_loss_best_epoch": 1,
+      "epochs_executed": 4,
+      "training_seconds": 160.095
+    },
+    {
+      "config": {
+        "hidden_size": 96,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "batch_size": 64
+      },
+      "parameter_count": 123137,
+      "validation_threshold": 0.6,
+      "validation_f1": 0.6925,
+      "validation_pr_auc": 0.7278,
+      "validation_brier_score": 0.123,
+      "validation_loss_best_epoch": 2,
+      "epochs_executed": 5,
+      "training_seconds": 305.743
+    }
+  ],
+  "selected_config": {
+    "hidden_size": 96,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "batch_size": 64
+  },
+  "selected_validation_metrics": {
+    "validation_threshold": 0.6,
+    "validation_f1": 0.6925,
+    "validation_pr_auc": 0.7278,
+    "validation_brier_score": 0.123
+  },
+  "limitations": "Exploratory selection on one fixed temporal validation window; validation performance is not an unbiased estimate of generalization. A separate frozen model and protocol are required before one-time held-out evaluation.",
+  "held_out_data_used_for_selection": false,
+  "held_out_test_scored": false
+}
