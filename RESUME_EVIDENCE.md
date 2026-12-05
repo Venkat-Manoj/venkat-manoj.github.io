@@ -38,14 +38,14 @@
 
 ## LedgerForge
 
-- **Source status:** Local repository, branch `feature/ledgerforge-initial`, commit `1cc87e282b81690c15c0a9fabd39c132a3417456`. Public GitHub repository is not yet available.
+- **Repository:** [LedgerForge](https://github.com/Venkat-Manoj/LedgerForge), public; branch `feature/ledgerforge-initial`, commit `1cc87e282b81690c15c0a9fabd39c132a3417456`.
 - **Contribution:** Educational Spring Boot ledger service with PostgreSQL transactions, sorted account row locks, idempotency keys, database-enforced nonnegative balances, append-only ledger entries, transactional outbox, and idempotent event consumer.
 - **Checks run:** `mvn -B verify` completed with `BUILD SUCCESS`; API safety tests **3 passed**. All **6** Testcontainers PostgreSQL integration tests were skipped because Docker is unavailable.
 - **Limits:** Full database correctness, Kafka recovery, Docker Compose and k6 performance have not been verified locally. No performance numbers are claimed; this is not a payment processor.
 
 ## MiniServe
 
-- **Source status:** Local repository, branch `feature/miniserve-initial`, final commit `49376ba2a91c0e6c0292afca0fc40192236a02db`. Public GitHub repository is not yet available.
+- **Repository:** [MiniServe](https://github.com/Venkat-Manoj/MiniServe), public; branch `feature/miniserve-initial`, commit `49376ba2a91c0e6c0292afca0fc40192236a02db`.
 - **Contribution:** Experimental local FastAPI/PyTorch inference service with bounded asynchronous scheduling, serial and static micro-batch modes, Prometheus metrics and a deterministic fake backend for tests.
 - **Verified model run:** `Qwen/Qwen3-0.6B` pinned at `c1899de289a04d12100db370d81485cdf75e47ca`; PyTorch `2.15.0+cu132`, Transformers `4.57.6`, CUDA on an NVIDIA RTX 5050. The actual ASGI readiness and generation routes returned HTTP 200; one 24-token request took **20.55 seconds**.
 - **Smoke study:** Two requests per mode/concurrency, 12-token cap; 4/4 sweeps succeeded with no errors. Static concurrency 2 observed batch size 2. First decoded text chunk was `537 ms` (not token-level TTFT); peak allocated CUDA memory `1,236,872,704 bytes`. The sample is too small for performance conclusions.
@@ -60,4 +60,4 @@
 
 ## Portfolio status
 
-Portfolio PR #1 is merged into `main` at `8a311dbb2c626d18622b9898b83e7e3798916822`; its latest checked workflow run #47518036828 succeeded with one Node.js deprecation warning. Zepto PR #2 is merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. The current local portfolio additions are on `feature/portfolio-ledgerforge-miniserve` and are not published. The public site responded HTTP 200, but the new cards/resume are not yet in its served content. JARVIS remains private and ongoing; ThermoGrid AI remains a concept/prototype.
+Portfolio PR #1 is merged into `main` at `8a311dbb2c626d18622b9898b83e7e3798916822`; its latest checked workflow run #47518036828 succeeded with one Node.js deprecation warning. Zepto PR #2 is merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. The LedgerForge and MiniServe repositories are public. Portfolio updates are on `feature/portfolio-ledgerforge-miniserve` and await PR review; the public site responded HTTP 200, but the new cards/resume are not yet in its served content. JARVIS remains private and ongoing; ThermoGrid AI remains a concept/prototype.

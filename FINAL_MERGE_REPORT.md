@@ -15,7 +15,7 @@
 - **Merge commit:** `8a311dbb2c626d18622b9898b83e7e3798916822`.
 - **Merged head:** `0f2f3047c0b9906ad345ea816180930cac9307ff`.
 - **Actions:** [Run #47518036828](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/runs/47518036828), test job succeeded in 2m07s; one Node.js deprecation warning.
-- **Deployment:** Existing site responds at `https://venkat-manoj.github.io/`. The new local LedgerForge/MiniServe cards and resume update have not been published.
+- **Deployment:** Existing site responds at `https://venkat-manoj.github.io/`. The LedgerForge and MiniServe source repositories are public. The new cards and resume update are on the Portfolio feature branch and have not been merged or deployed.
 
 ## Zepto — `Venkat-Manoj/zepto-capstone`
 
@@ -25,4 +25,4 @@
 
 ## Current local portfolio branch
 
-The new Phase C changes are on `feature/portfolio-ledgerforge-miniserve`; no merge was made by this work. The site additions identify LedgerForge and MiniServe as local/unpublished. The full phase status, evidence and blockers are in `MASTER_VERIFICATION_REPORT.md`.
+The new Phase C changes are on `feature/portfolio-ledgerforge-miniserve`; no merge was made by this work. The site additions link to the public LedgerForge and MiniServe repositories. LedgerForge is public at https://github.com/Venkat-Manoj/LedgerForge (branch `feature/ledgerforge-initial`, commit `1cc87e282b81690c15c0a9fabd39c132a3417456`). MiniServe is public at https://github.com/Venkat-Manoj/MiniServe (branch `feature/miniserve-initial`, commit `49376ba2a91c0e6c0292afca0fc40192236a02db`). The current portfolio feature branch is prepared for PR review; no merge or new deployment was made. Full evidence and limits are in `MASTER_VERIFICATION_REPORT.md`.
