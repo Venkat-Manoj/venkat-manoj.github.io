@@ -1,33 +1,28 @@
 # IP-SAKTI Sahayak — RAG Evaluation Framework
 
-This directory implements a reproducible, deterministic RAG evaluation suite for IP-SAKTI Sahayak.
+This directory implements a reproducible, anti-leakage RAG evaluation suite grounded in official Indian statutory/regulatory PDFs (`docs/corpus_manifest.json`) alongside the legacy 36-query starter practice benchmark.
 
 ## Components
 
-- `dataset.json`: Curated evaluation dataset of **36 queries** traceable to the indexed starter corpus (`DEMO_KNOWLEDGE`) plus out-of-scope and insufficient-evidence queries:
-  - `patent` (5), `traditional_knowledge_tkdl` (5), `trademark` (4), `abs` (4), `regulatory` (4), `multi_passage` (5), `out_of_scope` (5), `insufficient_evidence` (4).
-  - **Dataset coverage note:** Because the starter bundle contains 6 short practice-example passages (~250–350 characters each), the dataset is scoped to 36 genuine, non-repetitive questions rather than padding to 50–100 with synthetic duplicates. Expanding to 50–100+ queries requires ingesting verified official multi-page PDFs following [`../../docs/CORPUS_SOURCES.md`](../../docs/CORPUS_SOURCES.md).
-- `baselines.py`: Defines retrieval and chunking configurations (`Dense`, `BM25`, `Hybrid RRF` at `1100/160` and `220/40`, plus optional `CrossEncoder` reranking).
-- `metrics.py`: Deterministic metric implementations (`Recall@1`, `Recall@3`, `Recall@5`, `MRR`, `nDCG@5`, `Citation Precision`, `Citation Recall`, `Refusal Accuracy`, and `Lexical Grounding Overlap`).
-- `evaluate_retrieval.py`: Runs retrieval comparisons in isolated temporary ChromaDB collections, sweeps cosine-distance thresholds, and writes `reports/retrieval_report.json` and `reports/retrieval_report.md`.
-- `evaluate_answers.py`: Evaluates end-to-end citation precision/recall, programmatic citation validation, refusal accuracy, and lexical grounding (offline deterministic mode by default; optional `--live-groq` flag).
-
-## Deterministic vs. Model-Assisted Metrics
-
-- **Deterministic retrieval & citation metrics** (`Recall@K`, `MRR`, `nDCG@5`, `Citation Precision`, `Citation Recall`, `Refusal Accuracy`) compare actual retrieved/cited document IDs against `dataset.json` gold labels without any LLM judge.
-- **Lexical grounding overlap** is a surface token-overlap heuristic, **not** an LLM-as-judge or proof of legal accuracy.
+- `dataset_official.json`: **78 curated queries** traceable to **9 official Indian statutory/regulatory PDFs** (`docs/corpus_manifest.json`), split strictly with zero `(doc_id, page)` or `passage_group` overlap (`dev=14`, `val=24`, held-out `test=40`: `28` answerable across 7 statutory/query categories, `6` `out_of_scope`, `6` `insufficient_evidence`).
+- `dataset.json`: Legacy 36-query starter benchmark over the 6 short `DEMO_KNOWLEDGE` practice-example strings (retained for reference and regression checks).
+- `baselines.py`: Retrieval and chunking configurations (`OFFICIAL_BASELINE_CONFIGS`: Dense `1100/160`, BM25 `1100/160`, Hybrid RRF `1100/160`, Hybrid RRF `600/100`, Hybrid RRF + `cross-encoder/ms-marco-MiniLM-L-6-v2` `1100/160`).
+- `metrics.py`: Deterministic retrieval (`Recall@K`, `MRR`, `nDCG@5` at both document and `(doc_id, page)` levels), `refusal_confusion_metrics` (`TP/FP/TN/FN`, `balanced_accuracy`, OOS vs. insufficient-evidence refusal rates), `verify_split_integrity`, `citation_precision_recall`, and `lexical_grounding_overlap` (explicitly a surface token-overlap heuristic, **not** factual faithfulness).
+- `evaluate_retrieval.py`: Calibrates cosine-distance thresholds **strictly on `val`**, freezes the selected threshold, evaluates all five configurations on held-out `test`, verifies `reranker_actually_used`, and writes `reports/official_retrieval_report.json` and `reports/official_retrieval_report.md`.
+- `evaluate_answers.py`: Runs end-to-end citation integrity (`strict_claim_pairing`), refusal breakdown, and lexical grounding overlap on held-out `test`, writing `reports/official_answer_report.json` and `reports/official_answer_report.md` (offline by default; `--live-groq` optionally uses local `backend/.env`).
+- `claim_audit.json` & `reports/claim_audit_report.md`: Manual claim-level review of **32 factual claims** from live Groq (`openai/gpt-oss-20b`) responses audited against verbatim extracted PDF pages (`supported`, `partially_supported`, `unsupported`).
 
 ## Reproduce Evaluation
 
-From `projects/IP-SAKTI-Sahayak/backend`:
+From `projects/IP-SAKTI-Sahayak/backend` (after `python scripts/acquire_and_ingest_corpus.py`):
 
 ```bash
-python evaluation/evaluate_retrieval.py
-python evaluation/evaluate_answers.py
+python evaluation/evaluate_retrieval.py --corpus official
+python evaluation/evaluate_answers.py --corpus official --use-reranker
 ```
 
 Optional live Groq evaluation (requires local `.env` with `GROQ_API_KEY`):
 
 ```bash
-python evaluation/evaluate_answers.py --live-groq
+python evaluation/evaluate_answers.py --corpus official --live-groq --use-reranker
 ```

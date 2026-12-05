@@ -10,6 +10,26 @@ from typing import Any
 
 TOKEN_RE = re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")
 DEFAULT_RRF_K = 60
+DEFAULT_RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+
+def get_reranker_model_name(model_name: str | None = None) -> str:
+    """Resolve configured Cross-Encoder model identifier."""
+    return (model_name or os.getenv("RERANKER_MODEL", DEFAULT_RERANKER_MODEL)).strip()
+
+
+def get_reranker_metadata(model_name: str | None = None) -> dict[str, Any]:
+    """Return runtime package version and configured Cross-Encoder model name."""
+    st_version = None
+    try:
+        import sentence_transformers
+        st_version = getattr(sentence_transformers, "__version__", None)
+    except Exception:
+        st_version = None
+    return {
+        "model": get_reranker_model_name(model_name),
+        "sentence_transformers_version": st_version,
+    }
 
 
 def tokenize(text: str) -> list[str]:
@@ -89,11 +109,11 @@ def rerank_with_cross_encoder(
     """Optionally rerank candidates with a CrossEncoder; safely fall back if unavailable."""
     if not candidates:
         return candidates, False
-    name = model_name or os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+    name = get_reranker_model_name(model_name)
     try:
         encoder = _load_cross_encoder(name)
         pairs = [(query, item.get("text", "")) for item in candidates]
-        scores = encoder.predict(pairs)
+        scores = encoder.predict(pairs, batch_size=32)
         rescored = []
         for item, score in zip(candidates, scores):
             rescored.append({**item, "rerank_score": round(float(score), 4)})

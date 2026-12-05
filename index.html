@@ -689,12 +689,15 @@
 
           <p class="project-card__contribution">
             <strong>Technical contribution.</strong>
-            Implemented Dense (<code>all-MiniLM-L6-v2</code>) + BM25 + Hybrid
-            RRF retrieval (<code>0.9568</code> MRR, <code>1.0000</code> Recall@5
-            on 36 curated queries vs. <code>0.9148</code> dense MRR),
-            calibrated distance threshold (<code>0.55</code>), programmatic
-            <code>[E#]</code> citation verification, SHA-256 PDF deduplication,
-            and targeted ChromaDB deletion.
+            Indexed <strong>9 authoritative Indian statutes &amp; rules</strong>
+            (<code>1,069</code> chunks) with SHA-256 deduplication and anti-leakage
+            <code>dev/val/test</code> splits (78 queries). Benchmarked Hybrid RRF
+            (<code>0.8810</code> Doc MRR, <code>0.9643</code> Doc Recall@5 vs.
+            <code>0.7976</code> dense MRR), real <code>CrossEncoder</code> reranking
+            (<code>Page R@1: 0.3333 &rarr; 0.4643</code>, <code>Page R@5: 0.7976</code>),
+            val-calibrated refusal (<code>0.8988</code> test balanced accuracy),
+            claim-level <code>[E#]</code> citation verification (<code>0.9750</code>
+            integrity), and a 32-claim human audit.
           </p>
 
           <ul class="project-card__tech">
@@ -707,7 +710,7 @@
 
           <p class="project-card__link">
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/main/projects/IP-SAKTI-Sahayak"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -723,7 +726,7 @@
             </a>
             &nbsp;&middot;&nbsp;
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak/backend/evaluation/reports/retrieval_report.md"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak/backend/evaluation/reports/official_retrieval_report.md"
               target="_blank"
               rel="noopener noreferrer"
             >

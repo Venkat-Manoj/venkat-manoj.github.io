@@ -14,14 +14,19 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 from typing import Any
 
-from .retrieval import BM25Index, reciprocal_rank_fusion, rerank_with_cross_encoder
+from .retrieval import (
+    BM25Index,
+    get_reranker_model_name,
+    reciprocal_rank_fusion,
+    rerank_with_cross_encoder,
+)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = Path(os.getenv("IP_SAKTI_DATA_DIR", str(BASE_DIR / "data")))
 CHROMA_DIR = DATA_DIR / "chroma"
 COLLECTION_NAME = "ip_sakti_knowledge"
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
-DEFAULT_RELEVANCE_THRESHOLD = 0.55
+DEFAULT_RELEVANCE_THRESHOLD = 0.45
 
 DEMO_KNOWLEDGE = [
     {
@@ -141,8 +146,16 @@ def get_collection():
 
 
 def _embed(texts: list[str]) -> list[list[float]]:
-    vectors = get_embedding_model().encode(texts, normalize_embeddings=True)
+    vectors = get_embedding_model().encode(texts, batch_size=64, normalize_embeddings=True)
     return vectors.tolist()
+
+
+_COLLECTION_SNAPSHOTS: dict[int, dict[str, Any]] = {}
+
+
+def _invalidate_snapshot(col) -> None:
+    if col is not None:
+        _COLLECTION_SNAPSHOTS.pop(id(col), None)
 
 
 def get_relevance_threshold() -> float:
@@ -189,6 +202,7 @@ def delete_source(doc_id: str, collection=None) -> int:
     if not ids:
         raise LookupError(f"No indexed document found with ID '{doc_id}'.")
     col.delete(where={"doc_id": doc_id})
+    _invalidate_snapshot(col)
     return len(ids)
 
 
@@ -217,6 +231,7 @@ def ingest_chunks(
         chunk_idx = int(meta.get("chunk") or index)
         ids.append(make_chunk_id(resolved_doc_id, page, chunk_idx))
     col.upsert(ids=ids, documents=chunks, embeddings=_embed(chunks), metadatas=metadatas)
+    _invalidate_snapshot(col)
     return len(chunks)
 
 
@@ -244,6 +259,7 @@ def seed_demo_knowledge(collection=None, *, chunk_size: int = 1100, overlap: int
             })
             ids.append(make_chunk_id(item["doc_id"], int(item["page"]), chunk_idx))
     col.upsert(ids=ids, documents=documents, embeddings=_embed(documents), metadatas=metadatas)
+    _invalidate_snapshot(col)
     return len(documents)
 
 
@@ -266,12 +282,74 @@ def _format_record(
     }
 
 
-def _all_records_with_query_distances(query: str, col) -> tuple[list[dict[str, Any]], dict[str, float]]:
+def _get_or_build_snapshot(col) -> dict[str, Any] | None:
+    """Cache normalized embeddings and BM25 index per untouched Chroma collection."""
+    count = col.count()
+    if count == 0:
+        _invalidate_snapshot(col)
+        return None
+    col_key = id(col)
+    col_name = getattr(col, "name", str(col_key))
+    cached = _COLLECTION_SNAPSHOTS.get(col_key)
+    if cached and cached["count"] == count and cached["name"] == col_name:
+        return cached
+
+    got = col.get(include=["documents", "metadatas", "embeddings"])
+    embeddings = got.get("embeddings")
+    if embeddings is None or len(embeddings) == 0:
+        return None
+
+    import numpy as np
+
+    ids = got.get("ids") or []
+    docs = got.get("documents") or []
+    metas = got.get("metadatas") or []
+    mat = np.asarray(embeddings, dtype=np.float32)
+    norms = np.linalg.norm(mat, axis=1, keepdims=True)
+    norms = np.where(norms == 0.0, 1.0, norms)
+    unit_mat = mat / norms
+    base_records = [_format_record(cid, text, meta or {}, None) for cid, text, meta in zip(ids, docs, metas)]
+    bm25 = BM25Index(base_records)
+    snap = {
+        "name": col_name,
+        "count": count,
+        "unit_mat": unit_mat,
+        "base_records": base_records,
+        "bm25": bm25,
+    }
+    _COLLECTION_SNAPSHOTS[col_key] = snap
+    return snap
+
+
+def _all_records_with_query_distances(
+    query: str,
+    col,
+) -> tuple[list[dict[str, Any]], dict[str, float], BM25Index | None]:
     """Fetch all indexed records and compute exact cosine distances for the query."""
     count = col.count()
     if count == 0:
-        return [], {}
+        return [], {}, None
     query_vec = _embed([query])
+    records: list[dict[str, Any]] = []
+    dist_map: dict[str, float] = {}
+
+    snap = _get_or_build_snapshot(col)
+    if snap is not None:
+        import numpy as np
+
+        q = np.asarray(query_vec[0], dtype=np.float32)
+        q_norm = float(np.linalg.norm(q)) or 1.0
+        q_unit = q / q_norm
+        sims = np.clip(snap["unit_mat"] @ q_unit, -1.0, 1.0)
+        dists = 1.0 - sims
+        for base, dist in zip(snap["base_records"], dists):
+            d_val = round(float(dist), 4)
+            dist_map[base["chunk_id"]] = d_val
+            records.append({**base, "distance": d_val})
+        records.sort(key=lambda item: item["distance"] if item.get("distance") is not None else 2.0)
+        return records, dist_map, snap["bm25"]
+
+    # Fallback for test mock collections that only implement .query()
     res = col.query(
         query_embeddings=query_vec,
         n_results=count,
@@ -281,14 +359,12 @@ def _all_records_with_query_distances(query: str, col) -> tuple[list[dict[str, A
     docs = (res.get("documents") or [[]])[0]
     metas = (res.get("metadatas") or [[]])[0]
     dists = (res.get("distances") or [[]])[0]
-    records: list[dict[str, Any]] = []
-    dist_map: dict[str, float] = {}
     for cid, text, meta, dist in zip(ids, docs, metas, dists):
         d_val = round(float(dist), 4) if dist is not None else None
         if d_val is not None:
             dist_map[cid] = d_val
-        records.append(_format_record(cid, text, meta, d_val))
-    return records, dist_map
+        records.append(_format_record(cid, text, meta or {}, d_val))
+    return records, dist_map, None
 
 
 def retrieve_with_relevance(
@@ -319,6 +395,7 @@ def retrieve_with_relevance(
             "threshold": threshold,
             "retrieval_mode": resolved_mode,
             "reranked": False,
+            "reranker_model": None,
             "filtered_out_count": 0,
         }
 
@@ -335,38 +412,49 @@ def retrieve_with_relevance(
             "threshold": threshold,
             "retrieval_mode": resolved_mode,
             "reranked": False,
+            "reranker_model": None,
             "filtered_out_count": 0,
         }
 
-    top_k = max(1, min(int(n_results), count, 8))
-    dense_records, dist_map = _all_records_with_query_distances(query, col)
-    dense_top = dense_records[:max(top_k, min(count, 8))]
+    top_k = max(1, min(int(n_results), count, 20))
+    pool_k = min(count, max(top_k * 2, 12)) if (rerank_enabled or resolved_mode == "hybrid") else top_k
+    dense_records, dist_map, cached_bm25 = _all_records_with_query_distances(query, col)
+    dense_top = dense_records[:pool_k]
 
     if resolved_mode == "dense":
-        candidates = dense_top[:top_k]
+        candidates = dense_top
     elif resolved_mode == "bm25":
-        bm25 = BM25Index(dense_records)
-        bm25_hits = bm25.search(query, top_k=top_k)
+        bm25 = cached_bm25 or BM25Index(dense_records)
+        bm25_hits = bm25.search(query, top_k=pool_k)
         # Keep exact dense cosine distance attached for uniform threshold checking.
         candidates = [
             {**hit, "distance": dist_map.get(hit["chunk_id"], hit.get("distance"))}
             for hit in bm25_hits
         ]
     else:
-        bm25 = BM25Index(dense_records)
-        bm25_hits = bm25.search(query, top_k=max(top_k, min(count, 8)))
-        candidates = reciprocal_rank_fusion(dense_top, bm25_hits, top_n=top_k)
+        bm25 = cached_bm25 or BM25Index(dense_records)
+        bm25_hits = [
+            {**hit, "distance": dist_map.get(hit["chunk_id"], hit.get("distance"))}
+            for hit in bm25.search(query, top_k=pool_k)
+        ]
+        candidates = reciprocal_rank_fusion(dense_top, bm25_hits, top_n=pool_k)
 
     reranked = False
+    reranker_model = None
     if rerank_enabled and candidates:
         candidates, reranked = rerank_with_cross_encoder(query, candidates)
+        if reranked:
+            reranker_model = get_reranker_model_name()
+
+    candidates = candidates[:top_k]
 
     distances = [c["distance"] for c in candidates if isinstance(c.get("distance"), (int, float))]
     best_distance = min(distances) if distances else None
 
     qualified = [
         item for item in candidates
-        if item.get("distance") is None or float(item["distance"]) <= threshold
+        if (item.get("distance") is not None and float(item["distance"]) <= threshold)
+        or (item.get("distance") is None and not dist_map)
     ]
     filtered_out = len(candidates) - len(qualified)
     return {
@@ -377,6 +465,7 @@ def retrieve_with_relevance(
         "threshold": threshold,
         "retrieval_mode": resolved_mode,
         "reranked": reranked,
+        "reranker_model": reranker_model,
         "filtered_out_count": filtered_out,
     }
 

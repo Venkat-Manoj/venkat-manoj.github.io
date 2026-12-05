@@ -1,51 +1,43 @@
-# IP-SAKTI Sahayak — Corpus Provenance & Verified Source Ingestion Guide
+# IP-SAKTI Sahayak — Corpus Provenance & Verified Official Sources
 
-## 1. Starter Bundle Transparency (Sample Practice Data)
+## 1. Verified Official Primary Corpus (`docs/corpus_manifest.json`)
 
-The six initial entries seeded into ChromaDB on first startup (`DEMO_KNOWLEDGE` in `backend/app/knowledge.py`) are **practice-example passages** carried over from the original project prototype:
+The RAG evaluation and verified knowledge base use **9 primary statutory and regulatory PDFs** acquired directly from official Government of India / statutory authority portals (`.gov.in` / `.nic.in`), separated cleanly into:
 
-| Doc ID | Source Label | Page | Classification |
-|---|---|---:|---|
-| `demo_ayurveda_ip` | `Ayurveda IP Practice Guide` | 1 | `practice-example` (`is_demo: true`) |
-| `demo_patent_guidance` | `Patent Guidance Practice Document` | 2 | `practice-example` (`is_demo: true`) |
-| `demo_traditional_knowledge` | `Traditional Knowledge Practice Guide` | 3 | `practice-example` (`is_demo: true`) |
-| `demo_abs_guidance` | `ABS Practice Guide` | 4 | `practice-example` (`is_demo: true`) |
-| `demo_trademark_guidance` | `Trademark Practice Guide` | 5 | `practice-example` (`is_demo: true`) |
-| `demo_regulatory_guidance` | `Ayurveda Regulatory Practice Guide` | 6 | `practice-example` (`is_demo: true`) |
+- **Original PDFs:** `data/official_pdfs/` *(gitignored; reproducible via `backend/scripts/acquire_and_ingest_corpus.py`)*
+- **Extracted Page Text:** `data/extracted_text/<doc_id>.jsonl` *(gitignored; preserves exact original PDF page numbers)*
+- **Indexed Chunks:** `data/chroma/` *(gitignored; deterministic `doc_id` and `{doc_id}_p{page}_c{chunk}` IDs)*
+- **Provenance Metadata:** [`docs/corpus_manifest.json`](corpus_manifest.json) *(committed)*
 
-These six entries **are not official statutes, rules, notifications, or legal advice**. They exist solely to demonstrate retrieval, page citation, and evaluation mechanics out of the box.
+| Doc ID | Title | Issuing Authority | Edition / Amendments | Pages (Indexed) |
+|---|---|---|---|---:|
+| `doc_d57084888c69d70b` | *The Patents Act, 1970* | CGPDTM / IP India | Consolidated till `01-08-2024` | 69 (1–69) |
+| `doc_51af3749e334fea6` | *The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E))* | DPIIT / IP India | Gazetted `2024-03-16` | 9 (6–9 English) |
+| `doc_2bab3cef1b08c071` | *Guidelines for Examination of Ayush Related Inventions, 2025* | CGPDTM / IP India | 2025 Edition | 20 (1–20) |
+| `doc_6e4945840b00a79f` | *Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012* | CGPDTM / IP India | 2012 Edition *(note BD Act 2023 updates)* | 10 (2–10) |
+| `doc_07aa58f3262a4d76` | *The Trade Marks Act, 1999 (Act No. 47 of 1999)* | Parliament / IP India | Enactment 1999 *(read with 2010/2021/2023 amendments)* | 51 (3–51) |
+| `doc_9c5c10609b24eee3` | *The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)* | Parliament / IP India | Enacted `2010-09-21` | 7 (1–7) |
+| `doc_ed72d976e3a338a9` | *The Biological Diversity Act, 2002 (As amended by 2023 Act) + BD Rules 2024/2025 + ABS Regulations, 2025* | National Biodiversity Authority (NBA) | Consolidated through `2025-05-06` | 150 (1–150) |
+| `doc_d87ebe95ae9917e8` | *Model Procedures for Section 7 Prior Intimation by SBBs* | National Biodiversity Authority (NBA) | NBA Model Guidelines | 19 (1–19) |
+| `doc_62bc0d8fd5f9d0c6` | *The Drugs and Cosmetics Act, 1940 & Rules, 1945* (ASU Chapter IVA, Rules Part XVI–XIX, Schedule T/TA GMP) | CDSCO / MoHFW | 2016 consolidated edition *(verify post-2016 AYUSH GSRs)* | 635 (pp. 26–33, 177–195, 553–574) |
 
----
-
-## 2. Authoritative Indian IP & Regulatory Sources (Recommended Ingestion Targets)
-
-Before using IP-SAKTI Sahayak for domain research, replace or augment the starter corpus by downloading official PDFs directly from authoritative issuing bodies and uploading them via `/api/documents/upload`:
-
-| Authority | Domain Scope | Official Portal |
-|---|---|---|
-| **India Code** (Legislative Dept., Ministry of Law & Justice) | Consolidated Central Acts (e.g., *The Patents Act, 1970*, *The Trade Marks Act, 1999*, *The Biological Diversity Act, 2002*, *The Geographical Indications of Goods Act, 1999*, *The Drugs and Cosmetics Act, 1940*) | https://www.indiacode.nic.in/ |
-| **CGPDTM / IP India** (Office of the Controller General of Patents, Designs & Trade Marks) | Patent Examination Guidelines (including Traditional Knowledge / Biotechnology), Trade Marks Manual, GI Registry | https://ipindia.gov.in/ |
-| **Ministry of AYUSH** | Ayurveda drug licensing, ASU pharmacopoeia references, regulatory notifications, GMP guidelines | https://ayush.gov.in/ |
-| **National Biodiversity Authority (NBA)** | Access and Benefit Sharing (ABS) guidelines, Biological Diversity Rules, ABS forms & notifications | http://nbaindia.org/ |
-| **CSIR — TKDL** (Traditional Knowledge Digital Library) | Official documentation on TKDL prior-art database scope and defensive protection | https://www.tkdl.res.in/ |
+> [!IMPORTANT]
+> **Restricted TKDL Database Notice:** The proprietary Traditional Knowledge Digital Library (TKDL) formulation database itself is access-controlled by CSIR / Ministry of AYUSH for authorized patent offices. IP-SAKTI Sahayak does **not** claim to index restricted TKDL formulation records; it indexes only publicly published IP India / NBA / CDSCO legal & examination documents describing TKDL's prior-art role.
 
 ---
 
-## 3. Source Verification Checklist (Required Before Indexing)
+## 2. Starter Bundle Transparency (Non-Authoritative Practice Data)
 
-Do **not** treat a cached, third-party blog, or older PDF as current law. Before indexing any official document, record and verify:
-
-1. **Exact Document Title & Issuing Authority:** Confirm the PDF originates from the official `.gov.in` / `.nic.in` / `.res.in` domain.
-2. **Official URL:** Store the canonical download URL in your provenance log.
-3. **Publication & Effective Date / Amendments:** Check India Code or Gazette notifications for subsequent amendments (for example, *Biological Diversity (Amendment) Act, 2023* or updated *Patents (Amendment) Rules*).
-4. **Jurisdiction:** Confirm applicability (e.g., Union of India central statute vs. State Biodiversity Board rules).
-5. **Document Version & SHA-256 Fingerprint:** IP-SAKTI automatically computes the uploaded PDF's SHA-256 digest (`doc_hash`), assigns deterministic `doc_id = doc_<sha256[:16]>`, and prevents silent duplicate indexing.
-6. **Retrieval Date & Page Provenance:** Preserve exact PDF page numbers (`page`) across chunks so every answer citation maps back to the original page.
+The six short entries in `DEMO_KNOWLEDGE` (`backend/app/knowledge.py`) are **practice-example strings** retained strictly for zero-download unit tests and out-of-the-box UI demonstration (`is_demo: true`). They are **not** official law and are clearly marked as `SAMPLE DATA` in both the UI and API responses.
 
 ---
 
-## 4. Document Lifecycle Controls
+## 3. Reproducing Official Corpus Acquisition & Ingestion
 
-- **Duplicate Prevention:** Uploading a PDF with a matching SHA-256 returns `status: "duplicate"` without creating duplicate chunks.
-- **Explicit Re-index:** Pass `?reindex=true` to `/api/documents/upload` to replace an existing document's chunks cleanly.
-- **Targeted Deletion:** `DELETE /api/sources/{doc_id}` deletes only the chunks belonging to `doc_id` without modifying any other indexed documents.
+From `projects/IP-SAKTI-Sahayak/backend`:
+
+```bash
+python scripts/acquire_and_ingest_corpus.py
+```
+
+This verifies SHA-256 checksums against `docs/corpus_manifest.json`, extracts page-level text to `data/extracted_text/`, and indexes deterministic chunks into `data/chroma/`.
