@@ -41,6 +41,7 @@ function addChat(role, text, citations = [], metaInfo = null) {
       : `IP-SAKTI SAHAYAK · SOURCE-GROUNDED RESPONSE${verificationBadge}`;
 
   const paragraph = document.createElement("p");
+  paragraph.style.whiteSpace = "pre-line";
   paragraph.textContent = text;
   bubble.append(label, paragraph);
 
@@ -67,7 +68,11 @@ function addChat(role, text, citations = [], metaInfo = null) {
       const eidPrefix = item.evidence_id ? `[${item.evidence_id}] ` : "";
       const pageLabel =
         item.page !== null && item.page !== undefined ? `Page ${item.page}` : "Page N/A";
-      const badgeLabel = item.is_demo ? "SAMPLE PRACTICE DATA" : "USER-UPLOADED PDF";
+      const badgeLabel = item.is_demo
+        ? "SAMPLE PRACTICE DATA"
+        : item.source_type === "official-government-pdf"
+          ? "OFFICIAL STATUTE"
+          : "USER-UPLOADED PDF";
       // ChromaDB cosine distance is a distance metric (lower = closer), never displayed as confidence %.
       const distanceLabel =
         typeof item.distance === "number" ? `Cosine dist: ${item.distance.toFixed(3)}` : "";
@@ -167,7 +172,11 @@ async function loadSources() {
             </div>
             <div class="source-actions">
               <span class="source-badge ${source.is_demo ? "" : "uploaded"}">${
-                source.is_demo ? "SAMPLE DATA" : "UPLOADED PDF"
+                source.is_demo
+                  ? "SAMPLE DATA"
+                  : source.source_type === "official-government-pdf"
+                    ? "OFFICIAL STATUTE"
+                    : "UPLOADED PDF"
               }</span>
               ${
                 !source.is_demo && source.doc_id
