@@ -47,12 +47,12 @@
 
 ## MiniServe
 
-- **Repository:** [MiniServe](https://github.com/Venkat-Manoj/MiniServe), public; branch `feature/miniserve-initial`, commit `dc82cba628b23ef76eea5ae8b94327d6b47043b7`.
+- **Repository:** [MiniServe](https://github.com/Venkat-Manoj/MiniServe), public; branch `feature/miniserve-initial`, commit `f0f03058887c5abd797cc2e12ce23e97fd3e6484`.
 - **Contribution:** Experimental local FastAPI/PyTorch inference service with bounded asynchronous scheduling, serial and static micro-batch modes, Server-Sent Events in per-request mode, Prometheus metrics and a deterministic fake backend for tests.
 - **Verified model run:** `Qwen/Qwen3-0.6B` pinned at `c1899de289a04d12100db370d81485cdf75e47ca`; PyTorch `2.15.0+cu132`, Transformers `4.57.6`, CUDA on an NVIDIA RTX 5050. The actual ASGI readiness and generation routes returned HTTP 200; one 24-token request took **20.55 seconds**.
 - **Smoke study:** Two requests per mode/concurrency, 12-token cap; 4/4 sweeps succeeded with no errors. Static concurrency 2 observed batch size 2. First decoded text chunk was `537 ms` (not token-level TTFT); peak allocated CUDA memory `1,236,872,704 bytes`. The sample is too small for performance conclusions.
 - **Streamed API check:** One offline HTTP request returned 200 on the pinned model and CUDA device. The first non-empty text event arrived in **5.94 seconds**, and the final event in **12.79 seconds**. This is one event-latency observation, not a token-level TTFT distribution.
-- **Checks run:** **9 passed** in the project `.venv`; editable installation, `compileall`, and diff checks passed. The initial CI run failed at editable package discovery; after the packaging fix, Actions run [#47550271835](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47550271835) passed.
+- **Checks run:** **9 passed** in the project `.venv`; editable installation, `compileall`, and diff checks passed. The initial CI run failed at editable package discovery; after the packaging fix, Actions runs [#47550271835](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47550271835) and [#47552219308](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47552219308) passed.
 - **Limits:** Continuous batching, vLLM comparison and quality comparison are not implemented. Static-batch streaming is rejected. A longer benchmark was stopped before producing results; do not present the smoke values as a representative benchmark.
 
 ## JARVIS
@@ -63,4 +63,4 @@
 
 ## Portfolio status
 
-Portfolio PR #1 is merged into `main` at `8a311dbb2c626d18622b9898b83e7e3798916822`; its latest checked workflow run #47518036828 succeeded with one Node.js deprecation warning. Zepto PR #2 is merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. The LedgerForge and MiniServe repositories are public. Portfolio updates are in [PR #2](https://github.com/Venkat-Manoj/venkat-manoj.github.io/pull/2) from `feature/portfolio-ledgerforge-miniserve`, head `987e3ba779cab4ea0b1d72e96d3e75ce9e31d5af`; the PR is open and unmerged. WeatherGPT CI run [#47551656229](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/runs/47551656229) passed. The public site responded HTTP 200, but the new cards/resume are not yet in its served content. JARVIS remains private and ongoing; ThermoGrid AI remains a concept/prototype.
+Portfolio PR #1 is merged into `main` at `8a311dbb2c626d18622b9898b83e7e3798916822`; its latest checked workflow run #47518036828 succeeded with one Node.js deprecation warning. Zepto PR #2 is merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. The LedgerForge and MiniServe repositories are public. Portfolio updates are in [PR #2](https://github.com/Venkat-Manoj/venkat-manoj.github.io/pull/2) from `feature/portfolio-ledgerforge-miniserve`; the PR is open and unmerged. WeatherGPT CI passed for implementation commit `987e3ba779cab4ea0b1d72e96d3e75ce9e31d5af` in run [#47551656229](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/runs/47551656229) passed. The public site responded HTTP 200, but the new cards/resume are not yet in its served content. JARVIS remains private and ongoing; ThermoGrid AI remains a concept/prototype.
