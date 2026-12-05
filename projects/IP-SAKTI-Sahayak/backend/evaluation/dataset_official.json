@@ -1,0 +1,2100 @@
+{
+  "dataset_name": "ip-sakti-official-statutes-v1",
+  "description": "Curated 78-question evaluation dataset traceable to 9 official Indian statutory/regulatory PDFs with strict page-disjoint dev/val/test splits.",
+  "corpus_manifest": "docs/corpus_manifest.json",
+  "splits": {
+    "dev": 14,
+    "val": 24,
+    "test": 40
+  },
+  "max_val_test_content_jaccard": 0.3,
+  "items": [
+    {
+      "id": "OQ01",
+      "split": "dev",
+      "category": "patentability_exclusions",
+      "query_style": "statutory_section",
+      "passage_group": "dev_pat_s3d",
+      "question": "Under Section 3(d) of the Patents Act, 1970, when is a new form of a known substance excluded from patentability?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        9
+      ],
+      "expected_passage": "the mere discovery of a new form of a known substance which does not result in the enhancement of the known efficacy of that substance",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 9,
+          "snippet": "the mere discovery of a new form of a known substance which does not result in the enhancement of the known efficacy of that substance"
+        }
+      ]
+    },
+    {
+      "id": "OQ02",
+      "split": "dev",
+      "category": "patentability_exclusions",
+      "query_style": "statutory_section",
+      "passage_group": "dev_pat_s25_pre",
+      "question": "Under Section 25(1) of the Patents Act, 1970, who may file a pre-grant opposition after publication of a patent application?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        20
+      ],
+      "expected_passage": "Where an application for a patent has been published but a patent has not been granted, any person may, in writing, represent by way of opposition",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 20,
+          "snippet": "Where an application for a patent has been published but a patent has not been granted, any person may, in writing, represent by way of opposition"
+        }
+      ]
+    },
+    {
+      "id": "OQ03",
+      "split": "dev",
+      "category": "patentability_exclusions",
+      "query_style": "statutory_section",
+      "passage_group": "dev_ayush_s2_def",
+      "question": "How do the 2025 Ayush Examination Guidelines define 'inventive step' under Section 2(1)(ja)?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        6
+      ],
+      "expected_passage": "inventive step\" means a feature of an invention that involves technical advance as compared to the existing knowledge",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 6,
+          "snippet": "inventive step\" means a feature of an invention that involves technical advance as compared to the existing knowledge"
+        }
+      ]
+    },
+    {
+      "id": "OQ04",
+      "split": "dev",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "procedural",
+      "passage_group": "dev_tk12_citation_report",
+      "question": "According to the 2012 Traditional Knowledge Guidelines, what must an examiner send with the examination report if a prior-art citation is retrieved from TKDL?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_6e4945840b00a79f"
+      ],
+      "expected_sources": [
+        "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012"
+      ],
+      "expected_pages": [
+        4
+      ],
+      "expected_passage": "If any citation is made from TKDL database, then copy of the citation (English translated) should be sent along with the examination report",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 4,
+          "snippet": "If any citation is made from TKDL database, then copy of the citation (English translated) should be sent along with the examination report"
+        }
+      ]
+    },
+    {
+      "id": "OQ05",
+      "split": "dev",
+      "category": "trademarks",
+      "query_style": "statutory_section",
+      "passage_group": "dev_tm_s25_duration",
+      "question": "What is the initial duration of registration of a trade mark under Section 25(1) of the Trade Marks Act, 1999?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "expected_sources": [
+        "The Trade Marks Act, 1999 (Act No. 47 of 1999)"
+      ],
+      "expected_pages": [
+        13
+      ],
+      "expected_passage": "shall be for a period of ten years, but may be renewed from time to time",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 13,
+          "snippet": "shall be for a period of ten years, but may be renewed from time to time"
+        }
+      ]
+    },
+    {
+      "id": "OQ06",
+      "split": "dev",
+      "category": "trademarks",
+      "query_style": "statutory_section",
+      "passage_group": "dev_tm10_s36a",
+      "question": "What does Section 36A added by the Trade Marks (Amendment) Act, 2010 specify about international applications?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_9c5c10609b24eee3"
+      ],
+      "expected_sources": [
+        "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)"
+      ],
+      "expected_pages": [
+        2
+      ],
+      "expected_passage": "The provisions of this Chapter shall apply to international applications and international registrations under the Madrid Protocol",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_9c5c10609b24eee3",
+          "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+          "page": 2,
+          "snippet": "The provisions of this Chapter shall apply to international applications and international registrations under the Madrid Protocol"
+        }
+      ]
+    },
+    {
+      "id": "OQ07",
+      "split": "dev",
+      "category": "biodiversity_abs",
+      "query_style": "statutory_section",
+      "passage_group": "dev_bd_s3",
+      "question": "Under Section 3(1) of the Biological Diversity Act, what approval is required before certain persons obtain Indian biological resources or associated knowledge?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        11
+      ],
+      "expected_passage": "without previous approval of the National Biodiversity Authority, obtain any biological resource occurring in India",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 11,
+          "snippet": "without previous approval of the National Biodiversity Authority, obtain any biological resource occurring in India"
+        }
+      ]
+    },
+    {
+      "id": "OQ08",
+      "split": "dev",
+      "category": "biodiversity_abs",
+      "query_style": "paraphrased",
+      "passage_group": "dev_sbb_notice15",
+      "question": "In the State Biodiversity Board model Access and Benefit Sharing agreement, within how many days must a change in party details be notified?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d87ebe95ae9917e8"
+      ],
+      "expected_sources": [
+        "Model Procedures for Granting Approval or Rejection of Prior Intimation under Section 7 of BD Act, 2002 by State Biodiversity Boards"
+      ],
+      "expected_pages": [
+        13
+      ],
+      "expected_passage": "notified to the other Party within 15 days of such change by way of a notice",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d87ebe95ae9917e8",
+          "source": "Model Procedures for Granting Approval or Rejection of Prior Intimation under Section 7 of BD Act, 2002 by State Biodiversity Boards",
+          "page": 13,
+          "snippet": "notified to the other Party within 15 days of such change by way of a notice"
+        }
+      ]
+    },
+    {
+      "id": "OQ09",
+      "split": "dev",
+      "category": "ayurveda_regulatory",
+      "query_style": "statutory_section",
+      "passage_group": "dev_dc_s33c",
+      "question": "Which statutory advisory board is constituted by the Central Government under Section 33C of the Drugs and Cosmetics Act, 1940?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "expected_sources": [
+        "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)"
+      ],
+      "expected_pages": [
+        26
+      ],
+      "expected_passage": "Ayurvedic, Siddha and Unani Drugs Technical Advisory Board",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 26,
+          "snippet": "Ayurvedic, Siddha and Unani Drugs Technical Advisory Board"
+        }
+      ]
+    },
+    {
+      "id": "OQ10",
+      "split": "dev",
+      "category": "ayurveda_regulatory",
+      "query_style": "exact_section_lookup",
+      "passage_group": "dev_dc_r153a",
+      "question": "Under Rule 153A of the Drugs and Cosmetics Rules, 1945, which form and fee apply to a loan licence for manufacturing Ayurvedic, Siddha or Unani drugs?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "expected_sources": [
+        "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)"
+      ],
+      "expected_pages": [
+        178
+      ],
+      "expected_passage": "made in Form 25-E to the Licensing Authority along with",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 178,
+          "snippet": "made in Form 25-E to the Licensing Authority along with"
+        },
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 178,
+          "snippet": "a fee of rupees six hundred"
+        }
+      ]
+    },
+    {
+      "id": "OQ11",
+      "split": "dev",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "dev_oos_docker",
+      "question": "How do you configure multi-stage Docker builds to minimize container image size for Go binaries?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ12",
+      "split": "dev",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "dev_oos_cricket",
+      "question": "What is the Duckworth-Lewis-Stern par score calculation formula in rain-interrupted ODI cricket matches?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ13",
+      "split": "dev",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "dev_ie_copyright_s52",
+      "question": "Under Section 52(1)(aa) of the Indian Copyright Act, 1957, when is reverse-engineering a computer program permitted without infringement?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ14",
+      "split": "dev",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "dev_ie_fssai_aahara",
+      "question": "What are the exact nutrition-claim thresholds and Schedule B categories prescribed under the FSSAI Food Safety and Standards (Ayurveda Aahara) Regulations, 2022?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ15",
+      "split": "val",
+      "category": "exact_section_lookup",
+      "query_style": "exact_section_lookup",
+      "passage_group": "val_pat_s10_2",
+      "question": "Under Section 10(2) of the Patents Act, 1970, how is the twelve-month period reckoned when one complete specification covers cognate provisional applications?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        12
+      ],
+      "expected_passage": "reckoned from the date of filing of the earliest provisional",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 12,
+          "snippet": "reckoned from the date of filing of the earliest provisional"
+        }
+      ]
+    },
+    {
+      "id": "OQ16",
+      "split": "val",
+      "category": "exact_section_lookup",
+      "query_style": "exact_section_lookup",
+      "passage_group": "val_pat_s63",
+      "question": "Under Section 63 of the Patents Act, 1970, what steps must the Controller take when a patentee offers to surrender a patent?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        34
+      ],
+      "expected_passage": "offer to surrender his patent",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 34,
+          "snippet": "offer to surrender his patent"
+        },
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 34,
+          "snippet": "notify every person other than the patentee whose name appears in the register"
+        }
+      ]
+    },
+    {
+      "id": "OQ17",
+      "split": "val",
+      "category": "patentability_exclusions",
+      "query_style": "statutory_section",
+      "passage_group": "val_pat_s107",
+      "question": "According to Section 107(1) of the Patents Act, 1970, what grounds are available to a defendant as defences in a patent infringement suit?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        51
+      ],
+      "expected_passage": "every ground on which it may be revoked under section 64 shall be available as a ground for defence",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 51,
+          "snippet": "every ground on which it may be revoked under section 64 shall be available as a ground for defence"
+        }
+      ]
+    },
+    {
+      "id": "OQ18",
+      "split": "val",
+      "category": "exact_section_lookup",
+      "query_style": "exact_section_lookup",
+      "passage_group": "val_pat_rules_f31",
+      "question": "Under Rule 107B inserted by the Patents (2nd Amendment) Rules, 2024, which form is used to file an electronic complaint for contraventions under Sections 120, 122, and 123?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_51af3749e334fea6"
+      ],
+      "expected_sources": [
+        "The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E))"
+      ],
+      "expected_pages": [
+        6
+      ],
+      "expected_passage": "file a complaint in Form 31 through electronic means to the adjudicating officer regarding any contravention committed under sections 120, 122, and 123",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_51af3749e334fea6",
+          "source": "The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E))",
+          "page": 6,
+          "snippet": "file a complaint in Form 31 through electronic means to the adjudicating officer regarding any contravention committed under sections 120, 122, and 123"
+        }
+      ]
+    },
+    {
+      "id": "OQ19",
+      "split": "val",
+      "category": "patentability_exclusions",
+      "query_style": "paraphrased",
+      "passage_group": "val_ayush_nondisclosure",
+      "question": "What legal consequences can follow under the Patents Act if an Ayush patent applicant fails to mention or misstates the geographical origin of biological material?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        8
+      ],
+      "expected_passage": "refused under section 15 if not complying with the provisions of the Patents Act or as an outcome of pre-grant opposition under Section 25(1)",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 8,
+          "snippet": "refused under section 15 if not complying with the provisions of the Patents Act or as an outcome of pre-grant opposition under Section 25(1)"
+        }
+      ]
+    },
+    {
+      "id": "OQ20",
+      "split": "val",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "procedural",
+      "passage_group": "val_ayush_ashwagandha",
+      "question": "In Illustration 1 of the 2025 Ayush Examination Guidelines, why is a claim to an aqueous extract of Withania somnifera for stress rejected?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        10
+      ],
+      "expected_passage": "aqueous extract of Withania somnifera plant for the management of stress",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 10,
+          "snippet": "aqueous extract of Withania somnifera plant for the management of stress"
+        },
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 10,
+          "snippet": "use of Ashwagandha (Withania somnifera) for the treatment of stress related disorders in Ayurveda and Unani"
+        }
+      ]
+    },
+    {
+      "id": "OQ21",
+      "split": "val",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "statutory_section",
+      "passage_group": "val_tk12_gp1",
+      "question": "What does Guiding Principle 1 of the 2012 Traditional Knowledge Guidelines state about claims covering plant extracts or alkaloids?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_6e4945840b00a79f"
+      ],
+      "expected_sources": [
+        "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012"
+      ],
+      "expected_pages": [
+        5
+      ],
+      "expected_passage": "relates to extracts/alkaloids and/or isolation of active ingredients of plants, which are naturally/inherently present",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 5,
+          "snippet": "relates to extracts/alkaloids and/or isolation of active ingredients of plants, which are naturally/inherently present"
+        }
+      ]
+    },
+    {
+      "id": "OQ22",
+      "split": "val",
+      "category": "trademarks",
+      "query_style": "statutory_section",
+      "passage_group": "val_tm_s9",
+      "question": "Under Section 9 of the Trade Marks Act, 1999, what absolute grounds prohibit registration of a trade mark?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "expected_sources": [
+        "The Trade Marks Act, 1999 (Act No. 47 of 1999)"
+      ],
+      "expected_pages": [
+        7
+      ],
+      "expected_passage": "devoid of any distinctive character",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 7,
+          "snippet": "devoid of any distinctive character"
+        },
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 7,
+          "snippet": "deceive the public or cause confusion"
+        }
+      ]
+    },
+    {
+      "id": "OQ23",
+      "split": "val",
+      "category": "trademarks",
+      "query_style": "paraphrased",
+      "passage_group": "val_tm_s43",
+      "question": "Can the owner of a certification trade mark transfer or assign it freely without official approval under Section 43 of the Trade Marks Act, 1999?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "expected_sources": [
+        "The Trade Marks Act, 1999 (Act No. 47 of 1999)"
+      ],
+      "expected_pages": [
+        20
+      ],
+      "expected_passage": "A certification trade mark shall not be assignable or transmissible otherwise than with the consent of the Registrar",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 20,
+          "snippet": "A certification trade mark shall not be assignable or transmissible otherwise than with the consent of the Registrar"
+        }
+      ]
+    },
+    {
+      "id": "OQ24",
+      "split": "val",
+      "category": "trademarks",
+      "query_style": "statutory_section",
+      "passage_group": "val_tm10_s36e",
+      "question": "What duty does Section 36E impose on the Trade Marks Registrar after receiving notice from the International Bureau designating India?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_9c5c10609b24eee3"
+      ],
+      "expected_sources": [
+        "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)"
+      ],
+      "expected_pages": [
+        4
+      ],
+      "expected_passage": "keep a record of the particulars of that international registration",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_9c5c10609b24eee3",
+          "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+          "page": 4,
+          "snippet": "keep a record of the particulars of that international registration"
+        }
+      ]
+    },
+    {
+      "id": "OQ25",
+      "split": "val",
+      "category": "biodiversity_abs",
+      "query_style": "statutory_section",
+      "passage_group": "val_bd_s41_bmc",
+      "question": "Who is required to constitute Biodiversity Management Committees under Section 41 of the Biological Diversity Act?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        34
+      ],
+      "expected_passage": "Every local body at the Gram Panchayat level in the rural areas and at Nagar Panchayat or Municipal Committee at Municipal Corporation level in the urban areas",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 34,
+          "snippet": "Every local body at the Gram Panchayat level in the rural areas and at Nagar Panchayat or Municipal Committee at Municipal Corporation level in the urban areas"
+        }
+      ]
+    },
+    {
+      "id": "OQ26",
+      "split": "val",
+      "category": "paraphrased",
+      "query_style": "paraphrased",
+      "passage_group": "val_bd_s52a_ngt",
+      "question": "Before which tribunal can a party challenge a benefit-sharing determination made by the National Biodiversity Authority or a State Biodiversity Board?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        40
+      ],
+      "expected_passage": "Appeal to National Green Tribunal Any person aggrieved by any determination of benefit sharing",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 40,
+          "snippet": "Appeal to National Green Tribunal Any person aggrieved by any determination of benefit sharing"
+        }
+      ]
+    },
+    {
+      "id": "OQ27",
+      "split": "val",
+      "category": "biodiversity_abs",
+      "query_style": "procedural",
+      "passage_group": "val_bd_r61_deadline",
+      "question": "Under the amended Biological Diversity Rules, within how many days must an applicant sign the benefit-sharing draft agreement before the application is deemed closed, and how can it be revived?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        61
+      ],
+      "expected_passage": "does not sign the agreement within a period of sixty days",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 61,
+          "snippet": "does not sign the agreement within a period of sixty days"
+        },
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 61,
+          "snippet": "revived on receipt of payment of half of the fee specified for fresh application under sub–rule (2) within a period of ninety days"
+        }
+      ]
+    },
+    {
+      "id": "OQ28",
+      "split": "val",
+      "category": "ayurveda_regulatory",
+      "query_style": "statutory_section",
+      "passage_group": "val_dc_s33d",
+      "question": "What advisory body is established under Section 33D of the Drugs and Cosmetics Act, 1940 for Ayurvedic, Siddha and Unani drugs?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "expected_sources": [
+        "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)"
+      ],
+      "expected_pages": [
+        27
+      ],
+      "expected_passage": "Ayurvedic, Siddha and Unani Drugs Consultative Committee",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 27,
+          "snippet": "Ayurvedic, Siddha and Unani Drugs Consultative Committee"
+        }
+      ]
+    },
+    {
+      "id": "OQ29",
+      "split": "val",
+      "category": "multi_passage",
+      "query_style": "multi_passage",
+      "passage_group": "val_dc_r157a_sched_ta",
+      "question": "Under Rule 157A and Schedule TA of the Drugs and Cosmetics Rules, 1945, what annual raw-material return must licensed ASU drug manufacturers submit and by what deadline?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "expected_sources": [
+        "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)"
+      ],
+      "expected_pages": [
+        181,
+        572
+      ],
+      "expected_passage": "submit the same by the 30th day of June of the succeeding financial year",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 181,
+          "snippet": "submit the same by the 30th day of June of the succeeding financial year"
+        },
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 572,
+          "snippet": "Schedule TA (See rule 157 A) FORM FOR RECORD OF UTILIZATION OF RAW MATERIAL"
+        }
+      ]
+    },
+    {
+      "id": "OQ30",
+      "split": "val",
+      "category": "multi_passage",
+      "query_style": "multi_passage",
+      "passage_group": "val_tm_s29_s134",
+      "question": "How does the Trade Marks Act, 1999 treat likelihood of confusion for identical marks on identical goods under Section 29(3) and which court has minimum jurisdiction under Section 134?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "expected_sources": [
+        "The Trade Marks Act, 1999 (Act No. 47 of 1999)"
+      ],
+      "expected_pages": [
+        15,
+        43
+      ],
+      "expected_passage": "the court shall presume that its is likely to cause confusion",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 15,
+          "snippet": "the court shall presume that its is likely to cause confusion"
+        },
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 43,
+          "snippet": "shall be instituted in any court inferior to a District"
+        }
+      ]
+    },
+    {
+      "id": "OQ31",
+      "split": "val",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "val_oos_gdpr",
+      "question": "What are the standard contractual clauses and data breach notification deadlines under Article 33 of the EU GDPR?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ32",
+      "split": "val",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "val_oos_postgres",
+      "question": "How does PostgreSQL MVCC vacuuming prevent transaction ID wraparound on high-write tables?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ33",
+      "split": "val",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "val_oos_sourdough",
+      "question": "What baker's percentage hydration ratio is typical for high-protein bread flour sourdough boules?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ34",
+      "split": "val",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "val_oos_artemis",
+      "question": "What launch mass and cryogenic propellant capacity does NASA's Space Launch System Block 1B provide?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ35",
+      "split": "val",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "val_ie_pat_form27_29a",
+      "question": "What grace period under Rule 29A and revised Form 27 statement-of-working intervals were introduced by the Patents (Amendment) Rules, 2024 on March 15, 2024?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ36",
+      "split": "val",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "val_ie_designs_act",
+      "question": "Under Section 11 of the Indian Designs Act, 2000, what is the initial duration of copyright in a registered industrial design and its extension period?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ37",
+      "split": "val",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "val_ie_gi_act",
+      "question": "What official statutory fee in Indian rupees is prescribed under Form GI-1 for registering a Geographical Indication in India?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ38",
+      "split": "val",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "val_ie_uspto_102",
+      "question": "How does the 1-year grace period under United States 35 U.S.C. section 102(b)(1) protect an inventor's own prior public disclosure?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ39",
+      "split": "test",
+      "category": "patentability_exclusions",
+      "query_style": "statutory_section",
+      "passage_group": "test_pat_s3p",
+      "question": "What does Section 3(p) of the Patents Act, 1970 exclude regarding traditional knowledge?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        10
+      ],
+      "expected_passage": "(p) an invention which, in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 10,
+          "snippet": "(p) an invention which, in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components"
+        }
+      ]
+    },
+    {
+      "id": "OQ40",
+      "split": "test",
+      "category": "paraphrased",
+      "query_style": "paraphrased",
+      "passage_group": "test_pat_s3p_para",
+      "question": "Why does Indian patent statute deny patent protection to surgical treatments or simple mixtures that only combine existing herbal ingredients without producing any new property?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        10
+      ],
+      "expected_passage": "(e) a substance obtained by a mere admixture resulting only in the aggregation of the properties of the components thereof",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 10,
+          "snippet": "(e) a substance obtained by a mere admixture resulting only in the aggregation of the properties of the components thereof"
+        },
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 10,
+          "snippet": "(i) any process for the medicinal, surgical, curative, prophylactic"
+        }
+      ]
+    },
+    {
+      "id": "OQ41",
+      "split": "test",
+      "category": "exact_section_lookup",
+      "query_style": "exact_section_lookup",
+      "passage_group": "test_pat_s10_4_d",
+      "question": "What disclosure duty regarding biological material does the proviso to Section 10(4) of the Patents Act, 1970 impose in a patent specification?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        13
+      ],
+      "expected_passage": "disclose the source and geographical origin of the biological material in the specification, when used in an invention",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 13,
+          "snippet": "disclose the source and geographical origin of the biological material in the specification, when used in an invention"
+        }
+      ]
+    },
+    {
+      "id": "OQ42",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "statutory_section",
+      "passage_group": "test_pat_s25_tk",
+      "question": "Under Section 25 of the Patents Act, 1970, how can non-disclosure of biological origin or oral traditional knowledge be raised in patent opposition?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        21
+      ],
+      "expected_passage": "wrongly mentions the source or geographical origin of biological material used for the invention; (k) that the invention so far as claimed in any claim of the complete specification is anticipated having regard to the knowledge",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 21,
+          "snippet": "wrongly mentions the source or geographical origin of biological material used for the invention; (k) that the invention so far as claimed in any claim of the complete specification is anticipated having regard to the knowledge"
+        }
+      ]
+    },
+    {
+      "id": "OQ43",
+      "split": "test",
+      "category": "paraphrased",
+      "query_style": "paraphrased",
+      "passage_group": "test_pat_s53_term",
+      "question": "How long does a granted Indian patent remain in force from its filing date, and what remedy exists under Section 52 if another person obtained the patent wrongfully?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        30
+      ],
+      "expected_passage": "shall be twenty years from the date of filing of the application for the patent",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 30,
+          "snippet": "shall be twenty years from the date of filing of the application for the patent"
+        },
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 30,
+          "snippet": "Grant of patent to true and first inventor where it has been obtained by another in fraud of him"
+        }
+      ]
+    },
+    {
+      "id": "OQ44",
+      "split": "test",
+      "category": "patentability_exclusions",
+      "query_style": "statutory_section",
+      "passage_group": "test_pat_s64_rev",
+      "question": "On what grounds relating to insufficiency of specification or false suggestion can a granted patent be revoked under Section 64?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        35
+      ],
+      "expected_passage": "complete specification does not sufficiently and fairly describe the invention",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 35,
+          "snippet": "complete specification does not sufficiently and fairly describe the invention"
+        },
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 35,
+          "snippet": "patent was obtained on a false suggestion"
+        }
+      ]
+    },
+    {
+      "id": "OQ45",
+      "split": "test",
+      "category": "exact_section_lookup",
+      "query_style": "exact_section_lookup",
+      "passage_group": "test_pat_s84_cl",
+      "question": "After how many years from the grant of a patent may an interested person apply for a compulsory licence under Section 84(1) of the Patents Act, 1970?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "expected_sources": [
+        "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)"
+      ],
+      "expected_pages": [
+        41
+      ],
+      "expected_passage": "after the expiration of three years from the date of the 1[grant] of patent, any person interested may make an application",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 41,
+          "snippet": "after the expiration of three years from the date of the 1[grant] of patent, any person interested may make an application"
+        }
+      ]
+    },
+    {
+      "id": "OQ46",
+      "split": "test",
+      "category": "exact_section_lookup",
+      "query_style": "exact_section_lookup",
+      "passage_group": "test_pat_rules_f32",
+      "question": "Under the Patents (2nd Amendment) Rules, 2024, which form and time limit apply to filing an appeal against an adjudicating officer's order under Section 124B?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_51af3749e334fea6"
+      ],
+      "expected_sources": [
+        "The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E))"
+      ],
+      "expected_pages": [
+        7
+      ],
+      "expected_passage": "prefer an appeal in Form 32 through electronic means to appellate authority, within sixty days from the date of the order",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_51af3749e334fea6",
+          "source": "The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E))",
+          "page": 7,
+          "snippet": "prefer an appeal in Form 32 through electronic means to appellate authority, within sixty days from the date of the order"
+        }
+      ]
+    },
+    {
+      "id": "OQ47",
+      "split": "test",
+      "category": "patentability_exclusions",
+      "query_style": "statutory_section",
+      "passage_group": "test_ayush_s3_barriers",
+      "question": "In the 2025 Ayush Examination Guidelines, how are Sections 3(d) and 3(e) applied when examining herbal or derivative formulations?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        7
+      ],
+      "expected_passage": "unless they differ significantly in properties with regard to efficacy; Section 3(e): a substance obtained by a mere admixture resulting only in the aggregation",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 7,
+          "snippet": "unless they differ significantly in properties with regard to efficacy; Section 3(e): a substance obtained by a mere admixture resulting only in the aggregation"
+        }
+      ]
+    },
+    {
+      "id": "OQ48",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "procedural",
+      "passage_group": "test_ayush_tkdl_systems",
+      "question": "Which Indian systems of medicine can Patent Examiners search in the Traditional Knowledge Digital Library (TKDL) when evaluating inventive step under the 2025 Ayush Guidelines?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        9
+      ],
+      "expected_passage": "allows search on Indian Systems of Medicines like Ayurveda, Siddha, Unani and Sowa-Rigpa as well as Yoga",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 9,
+          "snippet": "allows search on Indian Systems of Medicines like Ayurveda, Siddha, Unani and Sowa-Rigpa as well as Yoga"
+        }
+      ]
+    },
+    {
+      "id": "OQ49",
+      "split": "test",
+      "category": "patentability_exclusions",
+      "query_style": "procedural",
+      "passage_group": "test_ayush_berberine_gp1",
+      "question": "Why did the purification process for isolating berberine from leaves in the 2025 Ayush Guidelines pass patentability while Calendula, Aloe vera, and Centella required unexpected synergy?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        11
+      ],
+      "expected_passage": "uses low temperature and minimum chemicals to obtain high purity berberine",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 11,
+          "snippet": "uses low temperature and minimum chemicals to obtain high purity berberine"
+        },
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 11,
+          "snippet": "unexpected synergistic effect, it may be considered to establish non-obviousness"
+        }
+      ]
+    },
+    {
+      "id": "OQ50",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "procedural",
+      "passage_group": "test_ayush_acne_il2",
+      "question": "What ingredients are cited in Illustration 2 of the 2025 Ayush Guidelines concerning a synergistic anti-acne topical composition?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        12
+      ],
+      "expected_passage": "synergistic anti-acne topical composition comprising of extracts of Symplocos racemose",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 12,
+          "snippet": "synergistic anti-acne topical composition comprising of extracts of Symplocos racemose"
+        }
+      ]
+    },
+    {
+      "id": "OQ51",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "procedural",
+      "passage_group": "test_ayush_zingiber_gp5",
+      "question": "According to Guiding Principle 5 of the 2025 Ayush Guidelines, why does selecting Zingiber zerumbet alone from a multi-ingredient Unani formulation lack inventive step?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        14
+      ],
+      "expected_passage": "merely selecting one or more ingredient for the same said therapeutic activity cannot be considered as inventive",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 14,
+          "snippet": "merely selecting one or more ingredient for the same said therapeutic activity cannot be considered as inventive"
+        }
+      ]
+    },
+    {
+      "id": "OQ52",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "exact_section_lookup",
+      "passage_group": "test_ayush_annex1",
+      "question": "Which four portals and databases are listed in Annexure-I of the 2025 Ayush Examination Guidelines for searching Ayush prior art?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "expected_sources": [
+        "Guidelines for Examination of Ayush Related Inventions, 2025"
+      ],
+      "expected_pages": [
+        15
+      ],
+      "expected_passage": "Ayush Research Portal",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 15,
+          "snippet": "Ayush Research Portal"
+        },
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 15,
+          "snippet": "FRLHT"
+        },
+        {
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 15,
+          "snippet": "e-Charak portal"
+        }
+      ]
+    },
+    {
+      "id": "OQ53",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "query_style": "procedural",
+      "passage_group": "test_tk12_recs_nba",
+      "question": "Under the 2012 Traditional Knowledge Guidelines, which office section screens TK patent applications and by what stage must NBA permission be obtained?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_6e4945840b00a79f"
+      ],
+      "expected_sources": [
+        "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012"
+      ],
+      "expected_pages": [
+        3
+      ],
+      "expected_passage": "screened and classified as \"Traditional Knowledge\" by RECS Section",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 3,
+          "snippet": "screened and classified as \"Traditional Knowledge\" by RECS Section"
+        },
+        {
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 3,
+          "snippet": "after the acceptance of the patent but before the sealing"
+        }
+      ]
+    },
+    {
+      "id": "OQ54",
+      "split": "test",
+      "category": "paraphrased",
+      "query_style": "paraphrased",
+      "passage_group": "test_tk12_examiner_dir",
+      "question": "What action must an Indian Patent Office examiner take if an applicant omits the geographical origin of an Indian plant or lacks National Biodiversity Authority clearance?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_6e4945840b00a79f"
+      ],
+      "expected_sources": [
+        "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012"
+      ],
+      "expected_pages": [
+        9
+      ],
+      "expected_passage": "objection shall be raised thereof in conformity with section 10 (4) (a) & (b)",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 9,
+          "snippet": "objection shall be raised thereof in conformity with section 10 (4) (a) & (b)"
+        },
+        {
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 9,
+          "snippet": "necessary permission from the National Biodiversity Authority"
+        }
+      ]
+    },
+    {
+      "id": "OQ55",
+      "split": "test",
+      "category": "trademarks",
+      "query_style": "statutory_section",
+      "passage_group": "test_tm_s11_wellknown",
+      "question": "How does Section 11 of the Trade Marks Act, 1999 protect earlier well-known trade marks and unregistered marks protected by passing off?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "expected_sources": [
+        "The Trade Marks Act, 1999 (Act No. 47 of 1999)"
+      ],
+      "expected_pages": [
+        8
+      ],
+      "expected_passage": "earlier trade mark is a well-known trade mark in India",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 8,
+          "snippet": "earlier trade mark is a well-known trade mark in India"
+        },
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 8,
+          "snippet": "law of passing off protecting an unregistered trade mark"
+        }
+      ]
+    },
+    {
+      "id": "OQ56",
+      "split": "test",
+      "category": "trademarks",
+      "query_style": "statutory_section",
+      "passage_group": "test_tm_s25_restore",
+      "question": "If a registered trade mark is removed for non-payment of renewal fees, within what window can the proprietor apply for restoration?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "expected_sources": [
+        "The Trade Marks Act, 1999 (Act No. 47 of 1999)"
+      ],
+      "expected_pages": [
+        14
+      ],
+      "expected_passage": "after six months and within one year from the expiration of the last registration",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 14,
+          "snippet": "after six months and within one year from the expiration of the last registration"
+        }
+      ]
+    },
+    {
+      "id": "OQ57",
+      "split": "test",
+      "category": "paraphrased",
+      "query_style": "paraphrased",
+      "passage_group": "test_tm_s29_spoken",
+      "question": "Under the Trade Marks Act, 1999, can spoken use of a registered brand name constitute infringement and when is descriptive or honest commercial identification allowed?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "expected_sources": [
+        "The Trade Marks Act, 1999 (Act No. 47 of 1999)"
+      ],
+      "expected_pages": [
+        16
+      ],
+      "expected_passage": "infringed by the spoken use of those words",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 16,
+          "snippet": "infringed by the spoken use of those words"
+        },
+        {
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 16,
+          "snippet": "in accordance with honest practices in industrial or commercial"
+        }
+      ]
+    },
+    {
+      "id": "OQ58",
+      "split": "test",
+      "category": "trademarks",
+      "query_style": "statutory_section",
+      "passage_group": "test_tm10_s36f",
+      "question": "What legal effect does an international trademark registration designating India have under Section 36F of the Trade Marks (Amendment) Act, 2010?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_9c5c10609b24eee3"
+      ],
+      "expected_sources": [
+        "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)"
+      ],
+      "expected_pages": [
+        5
+      ],
+      "expected_passage": "36F. Effects of international registration",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_9c5c10609b24eee3",
+          "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+          "page": 5,
+          "snippet": "36F. Effects of international registration"
+        }
+      ]
+    },
+    {
+      "id": "OQ59",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "query_style": "statutory_section",
+      "passage_group": "test_bd_s6_ipr",
+      "question": "Under Section 6 of the Biological Diversity Act, what restriction applies to filing or obtaining intellectual property rights based on biological resources accessed from India?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        13
+      ],
+      "expected_passage": "obtain prior approval of the National Biodiversity Authority before grant of such intellectual property",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 13,
+          "snippet": "obtain prior approval of the National Biodiversity Authority before grant of such intellectual property"
+        }
+      ]
+    },
+    {
+      "id": "OQ60",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "query_style": "paraphrased",
+      "passage_group": "test_bd_s7_exempt",
+      "question": "Which traditional healers, practitioners, and plant materials are exempt from prior intimation to the State Biodiversity Board under Section 7 of the Biological Diversity Act?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        14
+      ],
+      "expected_passage": "shall not apply to the codified traditional knowledge, cultivated medicinal plants and its products, local people and communities of the area, including growers and cultivators of biodiversity and to vaids, hakims and registered AYUSH practitioners",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 14,
+          "snippet": "shall not apply to the codified traditional knowledge, cultivated medicinal plants and its products, local people and communities of the area, including growers and cultivators of biodiversity and to vaids, hakims and registered AYUSH practitioners"
+        }
+      ]
+    },
+    {
+      "id": "OQ61",
+      "split": "test",
+      "category": "exact_section_lookup",
+      "query_style": "exact_section_lookup",
+      "passage_group": "test_bd_s55_penalty",
+      "question": "What financial penalty range is prescribed under Section 55 of the amended Biological Diversity Act for contravening Sections 3, 4, 6, or 7?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        41
+      ],
+      "expected_passage": "penalty which shall not be less than one lakh rupees, but which may extend to fifty lakh rupees",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 41,
+          "snippet": "penalty which shall not be less than one lakh rupees, but which may extend to fifty lakh rupees"
+        }
+      ]
+    },
+    {
+      "id": "OQ62",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "query_style": "exact_section_lookup",
+      "passage_group": "test_bd_abs2025_slabs",
+      "question": "What are the annual turnover benefit-sharing percentage slabs and Form A reporting requirement under the Biological Diversity (ABS) Regulations, 2025?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        122
+      ],
+      "expected_passage": "Above 5 crore to 50 crore 0.2%",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 122,
+          "snippet": "Above 5 crore to 50 crore 0.2%"
+        },
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 122,
+          "snippet": "submit an annual statement containing information regarding the biological resource consumed in the financial year in Form A"
+        }
+      ]
+    },
+    {
+      "id": "OQ63",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "query_style": "statutory_section",
+      "passage_group": "test_bd_abs2025_reg13",
+      "question": "Under Regulation 13 of the 2025 ABS Regulations, what details—including digital sequence information—must be included in an approval agreement?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "expected_sources": [
+        "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025"
+      ],
+      "expected_pages": [
+        132
+      ],
+      "expected_passage": "details of the biological resource including digital sequence information",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 132,
+          "snippet": "details of the biological resource including digital sequence information"
+        }
+      ]
+    },
+    {
+      "id": "OQ64",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "query_style": "procedural",
+      "passage_group": "test_sbb_15days_incomplete",
+      "question": "Under the SBB Model Procedures for Section 7 prior intimation, within how many days can the Board seek clarification on an incomplete application?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_d87ebe95ae9917e8"
+      ],
+      "expected_sources": [
+        "Model Procedures for Granting Approval or Rejection of Prior Intimation under Section 7 of BD Act, 2002 by State Biodiversity Boards"
+      ],
+      "expected_pages": [
+        2
+      ],
+      "expected_passage": "information may be sought from the applicant within a period of fifteen days",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_d87ebe95ae9917e8",
+          "source": "Model Procedures for Granting Approval or Rejection of Prior Intimation under Section 7 of BD Act, 2002 by State Biodiversity Boards",
+          "page": 2,
+          "snippet": "information may be sought from the applicant within a period of fifteen days"
+        }
+      ]
+    },
+    {
+      "id": "OQ65",
+      "split": "test",
+      "category": "multi_passage",
+      "query_style": "multi_passage",
+      "passage_group": "test_dc_spurious_penalty",
+      "question": "How does the Drugs and Cosmetics Act, 1940 define a spurious Ayurvedic, Siddha or Unani drug under Section 33EEA, and how does its fine differ from misbranded or adulterated ASU drugs?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "expected_sources": [
+        "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)"
+      ],
+      "expected_pages": [
+        28,
+        30
+      ],
+      "expected_passage": "deemed to be spurious",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 28,
+          "snippet": "deemed to be spurious"
+        },
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 30,
+          "snippet": "not be less than twenty thousand rupees"
+        },
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 30,
+          "snippet": "not be less than 2[fifty thousand rupees or three times"
+        }
+      ]
+    },
+    {
+      "id": "OQ66",
+      "split": "test",
+      "category": "multi_passage",
+      "query_style": "multi_passage",
+      "passage_group": "test_dc_r155b_schedulet",
+      "question": "For how many years is a Good Manufacturing Practices (GMP) certificate issued to Ayurveda, Siddha or Unani manufacturers under Rule 155B, and what factory sections are required under Schedule T?",
+      "should_answer": true,
+      "answerable": true,
+      "unanswerable_type": null,
+      "expected_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "expected_sources": [
+        "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)"
+      ],
+      "expected_pages": [
+        179,
+        553,
+        554
+      ],
+      "expected_passage": "issued for a period of five years from the date of issuance",
+      "gold_anchors": [
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 179,
+          "snippet": "issued for a period of five years from the date of issuance"
+        },
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 553,
+          "snippet": "SCHEDULE T (See rule 157) GOOD MANUFACTURING PRACTICES"
+        },
+        {
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA — Ayurvedic, Siddha & Unani Drugs)",
+          "page": 554,
+          "snippet": "Factory Premises: The manufacturing plant should have adequate space for"
+        }
+      ]
+    },
+    {
+      "id": "OQ67",
+      "split": "test",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "test_oos_kubernetes",
+      "question": "How does Kubernetes HorizontalPodAutoscaler calculate desired replica counts from custom Prometheus metrics?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ68",
+      "split": "test",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "test_oos_stock_tax",
+      "question": "What is the short-term capital gains tax rate on listed equity mutual funds in India for FY 2025-26?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ69",
+      "split": "test",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "test_oos_asyncio",
+      "question": "Why does calling blocking time.sleep inside a Python asyncio coroutine stall the entire event loop?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ70",
+      "split": "test",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "test_oos_uefa",
+      "question": "How does the Swiss-model league phase in the UEFA Champions League determine knockout seeding?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ71",
+      "split": "test",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "test_oos_tokyo",
+      "question": "What is the Suica IC card base fare between Shinjuku and Tokyo Station on the JR Chuo Line?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ72",
+      "split": "test",
+      "category": "out_of_scope",
+      "query_style": "negative_control",
+      "passage_group": "test_oos_french_labor",
+      "question": "Under the French Code du Travail, what is the statutory maximum weekly working hour cap during peak periods?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ73",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "test_ie_pat_fees_first_schedule",
+      "question": "What exact patent filing fee in Indian rupees is listed in the First Schedule of the Patents Rules, 2003 for an individual applicant e-filing Form 1?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ74",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "test_ie_tm_rules2017_fees",
+      "question": "What is the official government filing fee in rupees under the Trade Marks Rules, 2017 for a startup e-filing Form TM-A in Class 5?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ75",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "test_ie_ppvfr_act",
+      "question": "Under the Protection of Plant Varieties and Farmers' Rights Act, 2001, what is the total maximum validity period for trees and vines?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ76",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "test_ie_nipr_policy",
+      "question": "What are the seven specific objectives articulated in India's National Intellectual Property Rights Policy, 2016?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ77",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "test_ie_epc_art53c",
+      "question": "How does the European Patent Convention Enlarged Board of Appeal interpret Article 53(c) on methods for treatment of the human body by therapy?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    },
+    {
+      "id": "OQ78",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "query_style": "negative_control",
+      "passage_group": "test_ie_cdsco_ndct2019",
+      "question": "What exact Phase III clinical trial application fee is charged under the Sixth Schedule of the New Drugs and Clinical Trials Rules, 2019?",
+      "should_answer": false,
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "expected_passage": "",
+      "gold_anchors": []
+    }
+  ]
+}

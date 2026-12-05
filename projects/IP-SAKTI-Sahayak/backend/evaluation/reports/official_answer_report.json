@@ -1,0 +1,2852 @@
+{
+  "generated_at": "2026-12-05T07:23:03.339046+00:00",
+  "corpus": "official",
+  "live_groq_used": true,
+  "model": "openai/gpt-oss-20b",
+  "retrieval_mode": "hybrid",
+  "use_reranker": true,
+  "threshold": 0.42,
+  "dataset_count": 40,
+  "metrics": {
+    "citation_precision": 0.4821,
+    "citation_recall": 0.5,
+    "citation_integrity_pass_rate": 0.975,
+    "refusal_accuracy": 1.0,
+    "out_of_scope_refusal_rate": 1.0,
+    "insufficient_evidence_refusal_rate": 1.0,
+    "lexical_grounding_overlap": 0.5794,
+    "groq_rag_answered_count": 13,
+    "retrieval_fallback_count": 3
+  },
+  "details": [
+    {
+      "id": "OQ39",
+      "split": "test",
+      "category": "patentability_exclusions",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "What does Section 3(p) of the Patents Act, 1970 exclude regarding traditional knowledge?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The retrieved passages do not contain any information about Section 3(p) of the Patents Act, 1970 or its exclusions regarding traditional knowledge.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_6e4945840b00a79f",
+        "doc_2bab3cef1b08c071"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 3,
+          "distance": 0.389
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 8,
+          "distance": 0.399
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ40",
+      "split": "test",
+      "category": "paraphrased",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Why does Indian patent statute deny patent protection to surgical treatments or simple mixtures that only combine existing herbal ingredients without producing any new property?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed passages explain that the Indian Patents Act excludes mere admixtures of known herbal ingredients and traditional knowledge from patentability, but they do not provide specific provisions or reasoning regarding surgical treatments.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_6e4945840b00a79f",
+        "doc_2bab3cef1b08c071",
+        "doc_6e4945840b00a79f"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 2,
+          "distance": 0.3438
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 19,
+          "distance": 0.4173
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 8,
+          "distance": 0.3343
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ41",
+      "split": "test",
+      "category": "exact_section_lookup",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "What disclosure duty regarding biological material does the proviso to Section 10(4) of the Patents Act, 1970 impose in a patent specification?",
+      "mode": "retrieval-only-fallback",
+      "fallback_reason": "citation_verification_failed:unverified_source_names:the Patents Act, 1970",
+      "answer": "I found these relevant passages (retrieval-only response; no LLM synthesis used):\n\n\u2022 [E1] Guidelines for Examination of Ayush Related Inventions, 2025, page 8\nPage 4 of 14 2.3 Implications for non- disclosure or wrong mention of the source or geographical origin of biological material under the Patents Act, 1970: Applications for patents based on TK and/or biological material can be refused under section 15 if not complying with the provisions of the Patents Act or as an outcome of pre-grant opposition under Section 25(1), and granted patents can be revoked in post-grant opposition under Section 25(2) of the Patents Act, 1970. Granted patents may be revoked under Section 64(1) as well. Non-disclosure or wrong mention of the source or geographical origin of biological material used in an invention in the complete specification is one among the grounds for pre- and post- grant oppositions as well as revocation under Sections 25(1), 25(2) and 64(1) respectively of the Patents Act, 1970. 3. Guidelines to offer understanding on processing of patent applications of Ayush related invention(s): 3.1 Filing of patent application: \uf0b7 An application for a patent for an invention may be made by any of the following persons either alone or jointly with\n\n\u2022 [E2] Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012, page 3\nents Act, 1970. Non- disclosure or wrong mention of the source or geographical origin of biological material used for an invention in the complete specification also forms a ground for pre- and post- grant opposition under clause (j) of Sections 25 (1) and 25 (2) respectively of the Patents Act, 1970. 6. In view of the above facts and the sensitivity and importance of the issue, it is imperative that due care and diligence be exercised while processing patent applications relating to TK and/or biological materials and in post-grant proceedings thereto. Accordingly, the following guidelines are issued for strict compliance by all Examiners and Controllers: Screening: 7. It should be ensured that all patent applications relating to Traditional Knowledge (TK) are correctly identified, screened and classified as \"Traditional Knowledge\" by RECS Section. The RECS in-charge should take due care that no case relating to TK is wrongly screened and classified. Additionally, the person in-charge of screening should accord appropriate IPC classification for such TK applications so that these\n\n\u2022 [E3] Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012, page 9\n8 use and the method by which it is to be performed along with the best method of performing the invention by way of working examples known to the applicant in the complete specification as provided under Section 10 (4) (a) & (b) of the Patents Act, 17. If the source and geographical origin of the biological material used in the invention is not disclosed in the specification, an objection shall be raised thereof in conformity with section 10 (4) (a) & (b) of the Patents Act. NBA permission: 18. In Form-1 of the Patent Rules 2003, the applicant is required to furnish a declaration \"the invention as disclosed in the specification uses the biological material from India and the necessary permission from the competent authority shall be submitted by me/us before the grant of patent to me/us\". This provision of declaration in paragraph 9 (in) of Form-1 came into force from 01-01-2005 and every application submitted thereafter should mandatorily have either the affirmative or cancelled out declaration. Where the applicant leaves the declaration unattended, the RECS section should insist\n\n\u2022 [E4] Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012, page 3\nssion from the Competent Authority shall be submitted by me/us before the grant of patent to me/us.\" The Biological Diversity Act, 2002 has a penal provision in this regard under section 55 (1) which provides that \"whoever contravenes or attempts to contravene or abets the contravention of the provisions of the section 3 or section 4 or section 6 shall be punishable with imprisonment for a term which may extend to five years, or with fine which may extend to ten lakh rupees and where the damage caused exceeds ten lakh rupees such fine may commensurate with the damage caused, or with both.\" 5. Moreover, applications for patents based on TK and/or biological material contravening the provisions of law can be refused under section 15 or in pre-grant opposition under clauses (d), (f) and (k) of Section 25 (1) and granted patents can be revoked in post-grant opposition under clauses (d), (f) and (k) of Section 25 (2) of the Patents Act, 1970. Non- disclosure or wrong mention of the source or geographical origin of biological material used for an invention in the complete specification\n\nThis is an educational reference tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_2bab3cef1b08c071",
+        "doc_6e4945840b00a79f",
+        "doc_6e4945840b00a79f",
+        "doc_6e4945840b00a79f"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 8,
+          "distance": 0.284
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 3,
+          "distance": 0.3608
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 9,
+          "distance": 0.3324
+        },
+        {
+          "evidence_id": "E4",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 3,
+          "distance": 0.3135
+        }
+      ],
+      "citation_verification": {
+        "valid": false,
+        "cited_ids": [
+          "E3"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [
+          "the Patents Act, 1970"
+        ],
+        "uncited_claims": [],
+        "verified_citations": [],
+        "reason": "unverified_source_names:the Patents Act, 1970",
+        "citation_integrity": {
+          "valid": false,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E3"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [
+            "the Patents Act, 1970"
+          ],
+          "uncited_claims_count": 0,
+          "reason": "unverified_source_names:the Patents Act, 1970"
+        },
+        "claim_support_summary": {
+          "total_claims": 1,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.6429,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "The proviso to Section\u00a010(4) of the Patents Act, 1970 requires that a patent specification disclose the source and geographical origin of any biological material used in the invention.",
+              "evidence_ids": [
+                "E3"
+              ],
+              "integrity_ok": false,
+              "paired_sources": [
+                {
+                  "evidence_id": "E3",
+                  "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+                  "page": 9
+                }
+              ],
+              "lexical_grounding_overlap": 0.6429
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ42",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Under Section 25 of the Patents Act, 1970, how can non-disclosure of biological origin or oral traditional knowledge be raised in patent opposition?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "Non\u2011disclosure of the biological origin or oral traditional knowledge used in an invention can be raised as a ground for opposition under clause (j) of Section\u202f25(1) for pre\u2011grant opposition and clause (j) of Section\u202f25(2) for post\u2011grant opposition.\n\u2022 A patent applicant may file a pre\u2011grant opposition under clause (j) of Section\u202f25(1) of the Patents Act, 1970 if the specification fails to disclose or incorrectly mentions the source or geographical origin of biological material used in the invention. (Clause (j) of Section\u202f25(1) \u2013 pre\u2011grant opposition) [E1]\n\u2022 A patent holder may file a post\u2011grant opposition under clause (j) of Section\u202f25(2) of the Patents Act, 1970 if the granted patent fails to disclose or incorrectly mentions the source or geographical origin of biological material used in the invention. (Clause (j) of Section\u202f25(2) \u2013 post\u2011grant opposition) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "A patent applicant may file a pre\u2011grant opposition under clause (j) of Section\u202f25(1) of the Patents Act, 1970 if the specification fails to disclose or incorrectly mentions the source or geographical origin of biological material used in the invention.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+              "page": 3
+            }
+          ],
+          "lexical_grounding_overlap": 0.7
+        },
+        {
+          "claim": "A patent holder may file a post\u2011grant opposition under clause (j) of Section\u202f25(2) of the Patents Act, 1970 if the granted patent fails to disclose or incorrectly mentions the source or geographical origin of biological material used in the invention.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+              "page": 3
+            }
+          ],
+          "lexical_grounding_overlap": 0.6667
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_6e4945840b00a79f"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 3,
+          "distance": 0.3628
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_6e4945840b00a79f_p3_c3",
+            "doc_id": "doc_6e4945840b00a79f",
+            "text": "ents Act, 1970. Non- disclosure or wrong mention of the source or geographical origin of biological material used for an invention in the complete specification also forms a ground for pre- and post- grant opposition under clause (j) of Sections 25 (1) and 25 (2) respectively of the Patents Act, 1970. 6. In view of the above facts and the sensitivity and importance of the issue, it is imperative that due care and diligence be exercised while processing patent applications relating to TK and/or biological materials and in post-grant proceedings thereto. Accordingly, the following guidelines are issued for strict compliance by all Examiners and Controllers: Screening: 7. It should be ensured that all patent applications relating to Traditional Knowledge (TK) are correctly identified, screened and classified as \"Traditional Knowledge\" by RECS Section. The RECS in-charge should take due care that no case relating to TK is wrongly screened and classified. Additionally, the person in-charge of screening should accord appropriate IPC classification for such TK applications so that these",
+            "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+            "page": 3,
+            "chunk": 3,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3628,
+            "rrf_score": 0.032258,
+            "dense_rank": 2,
+            "bm25_rank": 2,
+            "bm25_score": 25.7595,
+            "rerank_score": 8.2804,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 2,
+          "claims_with_valid_citations": 2,
+          "mean_lexical_grounding_overlap": 0.6833,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "A patent applicant may file a pre\u2011grant opposition under clause (j) of Section\u202f25(1) of the Patents Act, 1970 if the specification fails to disclose or incorrectly mentions the source or geographical origin of biological material used in the invention.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+                  "page": 3
+                }
+              ],
+              "lexical_grounding_overlap": 0.7
+            },
+            {
+              "claim": "A patent holder may file a post\u2011grant opposition under clause (j) of Section\u202f25(2) of the Patents Act, 1970 if the granted patent fails to disclose or incorrectly mentions the source or geographical origin of biological material used in the invention.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+                  "page": 3
+                }
+              ],
+              "lexical_grounding_overlap": 0.6667
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ43",
+      "split": "test",
+      "category": "paraphrased",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "How long does a granted Indian patent remain in force from its filing date, and what remedy exists under Section 52 if another person obtained the patent wrongfully?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain information about Section 52 remedy for wrongful patent acquisition, so the answer cannot be provided accurately.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_d57084888c69d70b",
+        "doc_d57084888c69d70b",
+        "doc_d57084888c69d70b"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 30,
+          "distance": 0.4143
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 7,
+          "distance": 0.3623
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 35,
+          "distance": 0.3324
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ44",
+      "split": "test",
+      "category": "patentability_exclusions",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "On what grounds relating to insufficiency of specification or false suggestion can a granted patent be revoked under Section 64?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The retrieved passages do not contain any mention of insufficiency of specification or false suggestion as grounds for revocation under Section 64.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_d57084888c69d70b",
+        "doc_d57084888c69d70b",
+        "doc_d57084888c69d70b",
+        "doc_2bab3cef1b08c071"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 30,
+          "distance": 0.256
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 52,
+          "distance": 0.3822
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 34,
+          "distance": 0.2279
+        },
+        {
+          "evidence_id": "E4",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 8,
+          "distance": 0.3806
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ45",
+      "split": "test",
+      "category": "exact_section_lookup",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "After how many years from the grant of a patent may an interested person apply for a compulsory licence under Section 84(1) of the Patents Act, 1970?",
+      "mode": "retrieval-only-fallback",
+      "fallback_reason": "bad_request",
+      "answer": "I found these relevant passages (retrieval-only response; no LLM synthesis used):\n\n\u2022 [E1] The Patents Act, 1970 (incorporating all amendments till 01-08-2024), page 44\na licence is granted under section 84. (4) Where the terms and conditions of a licence have been settled by the Controller, the licensee may, at any time after he has worked the invention on a commercial scale for a period of not less than twelve months, make an application to the Controller for the revision of the terms and conditions on the ground that the terms and conditions settled have proved to be more onerous than originally expected and that in consequence thereof the licensee is unable to work the invention except at a loss: Provided that no such application shall be entertained a second time. 89. General purposes for granting compulsory licences.\u2014The powers of the Controller upon an application made under section 84 shall be exercised with a view to securing the following general purposes, that is to say,\u2014 (a) that patented inventions are worked on a commercial scale in the territory of India without undue delay and to the fullest extent that is reasonably practicable; (b) that the interests of any person for the time being working or developing an invention in the\n\n\u2022 [E2] The Patents Act, 1970 (incorporating all amendments till 01-08-2024), page 45\nso requested by the proprietor of the first-mentioned patent or his licensee: Provided that the licence granted by the Controller shall be non-assignable except with the assignment of the respective patents. (4) The provisions of sections 87, 88, 89 and 90 shall apply to licences granted under this section as they apply to licences granted under section 84. 92. Special provision for compulsory licences on notifications by Central Government.\u2014(1) If the Central Government is satisfied, in respect of any patent in force in circumstances of national emergency or in circumstances of extreme urgency or in case of public non-commercial use, that it is necessary that compulsory licences should be granted at any time after the sealing thereof to work the invention, it may make a declaration to that effect, by notification in the Official Gazette, and thereupon the following provisions shall have effect, that is to say,\u2014 (i) the Controller shall, on application made at any time after the notification by any person interested, grant to the applicant a licence under the patent on such terms\n\nThis is an educational reference tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_d57084888c69d70b",
+        "doc_d57084888c69d70b"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 44,
+          "distance": 0.3495
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 45,
+          "distance": 0.3883
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "OQ46",
+      "split": "test",
+      "category": "exact_section_lookup",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Under the Patents (2nd Amendment) Rules, 2024, which form and time limit apply to filing an appeal against an adjudicating officer's order under Section 124B?",
+      "mode": "retrieval-only-fallback",
+      "fallback_reason": "bad_request",
+      "answer": "I found these relevant passages (retrieval-only response; no LLM synthesis used):\n\n\u2022 [E1] The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E)), page 6\nicial Gazette in which the said notification was published were made available to the public on the 2nd January 2024; AND WHEREAS the objections and suggestions received from the public in respect of the said draft rules have been considered by the Central Government; NOW, THEREFORE, in exercise of the powers conferred by section 159 of the Patents Act, 1970 (39 of 1970), the Central Government hereby makes the following rules further to amend the Patents Rules, 2003, namely:- 1. (1) These rules may be called the Patents (Second Amendment) Rules,2024. (2) They shall comeint of or ceon the date of their publication in the Official Gazette. 2. In the Patents Rules, 2003 (herein after referred to as the said rules), after rule 107, the following chapters shall be inserted namely, - \u201cCHAPTERXIVA ADJUDICATION OF PENALTIES AND APPEALS 107A. Definitions.-In this Chapter, unless the context otherwise requires,- (a) \"adjudicating officer\" means an officer authorized under section 124A of the Act; (b) \u201cAppellant\u201d means a person aggrieved with an order of adjudicating officer and prefers an\n\n\u2022 [E2] The Patents Act, 1970 (incorporating all amendments till 01-08-2024), page 56\n(5) The appellate authority referred to in sub-section (1) shall dispose of the appeal within sixty days from the date of filing the appeal. (6) Notwithstanding anything contained in this Act, if the person fails to comply with the order of the adjudicating officer under section 124A or the order of the appellate authority under this section, as the case may be, within ninety days of such order, he shall, in addition to the penalty, be punishable with fine of one lakh rupees or imprisonment for a term which may extend to one year, or with both.] CHAPTER XXI PATENT AGENTS 2[125. Register of patent agents.\u2014(1) The Controller shall maintain a register to be called the register of patent agents in which shall be entered the names, addresses and other relevant particulars, as may be prescribed, of all persons qualified to have their names so entered under section 126. (2) Notwithstanding anything contained in sub-section (1), it shall be lawful for the Controller to keep the register of patent agents in computer floppies, diskettes or any other electronic form subject to such safeguards\n\n\u2022 [E3] The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E)), page 8\nComplainant: Signature\u2026\u2026\u2026\u2026.. 4. Name of the natural person who has signed: (\u2026\u2026\u2026\u2026\u2026\u2026.) To, The Adjudicating Officer, The Patent Office, at \u2026\u2026\u2026\u2026\u2026 Note.-Strike out whichever is not applicable. FORM 32 THE PATENTS ACT, 1970 (39 OF 1970) and THE PATENTS RULES, 2003 APPEAL AGAINST AN ORDER PASSED BY THE ADJUDICATING OFFICER [Section 124B, rule 107D(1)] 1. Particulars of Appellant (mandatory):- a. Name:\n\n\u2022 [E4] The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E)), page 7\ny an order of the adjudicating under this rule, may prefer an appeal in Form 32 through electronic means to appellate authority, within sixty days from the date of the order, to the appellate authority, within sixty days from the date of the order. Provided that the appellate authority may entertain appeal after the expiry of the said period it he satisfied that he has sufficient cause for the not filling the appeal within such period. (2) On receipt of the appeal, the appellate authority shall issuea notice requiring, to the Respondent, to file his reply within such period as may be specified in the notice. (3) The appellate authority shall, after giving the parties a reasonable opportunity of being heard, pass a reasoned order, including an order for adjournment, and complete the proceedings ordinarily within six months from the dateof the receipt of the appeal. 107H. Serving upon parties - (1) All communications under this Chapter shall be transmitted through electronic means only. (2) In proving such transmission, it shall be sufficient to show that the communication was\n\nThis is an educational reference tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_51af3749e334fea6",
+        "doc_d57084888c69d70b",
+        "doc_51af3749e334fea6",
+        "doc_51af3749e334fea6"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_51af3749e334fea6",
+          "source": "The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E))",
+          "page": 6,
+          "distance": 0.3145
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 56,
+          "distance": 0.3122
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_51af3749e334fea6",
+          "source": "The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E))",
+          "page": 8,
+          "distance": 0.3859
+        },
+        {
+          "evidence_id": "E4",
+          "doc_id": "doc_51af3749e334fea6",
+          "source": "The Patents (2nd Amendment) Rules, 2024 (G.S.R. 215(E))",
+          "page": 7,
+          "distance": 0.3481
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "OQ47",
+      "split": "test",
+      "category": "patentability_exclusions",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "In the 2025 Ayush Examination Guidelines, how are Sections 3(d) and 3(e) applied when examining herbal or derivative formulations?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain information about the 2025 Ayush Examination Guidelines or the application of Sections 3(d) and 3(e) to herbal or derivative formulations.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6",
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 184,
+          "distance": 0.3601
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 179,
+          "distance": 0.3708
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ48",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Which Indian systems of medicine can Patent Examiners search in the Traditional Knowledge Digital Library (TKDL) when evaluating inventive step under the 2025 Ayush Guidelines?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "Under the 2025 Ayush Guidelines, Patent Examiners may search the Traditional Knowledge Digital Library for prior art on Ayurveda, Siddha, Unani, Sowa\u2011Rigpa, and Yoga.\n\u2022 Patent Examiners can search the TKDL for Indian systems of medicine including Ayurveda, Siddha, Unani, Sowa\u2011Rigpa, and Yoga. (Guidelines for Examination of Ayush Related Inventions, 2025) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "Patent Examiners can search the TKDL for Indian systems of medicine including Ayurveda, Siddha, Unani, Sowa\u2011Rigpa, and Yoga.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+              "page": 9
+            }
+          ],
+          "lexical_grounding_overlap": 0.7857
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 9,
+          "distance": 0.2779
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_2bab3cef1b08c071_p9_c1",
+            "doc_id": "doc_2bab3cef1b08c071",
+            "text": "Page 5 of 14 (as amended) and The Patent Rules 2003 (as amended). The Patent office conducts prior art search to evaluate the novelty and inventive step using the Traditional Knowledge Digital Library (TKDL) which allows search on Indian Systems of Medicines like Ayurveda, Siddha, Unani and Sowa-Rigpa as well as Yoga and other available databases. List of some databases to be referred for Ayush systems and traditional knowledge is given in Annexure-I. 3.4 Guiding principles for assessment of patent applications: The different types of Ayush related inventions that are commonly received by the Indian Patent office have been compiled and the principles that may be adopted for evaluation of patentability in different categories have been listed as guiding principles 1-6 that are presented below. These are not exhaustive to cover all possible scope of inventions related to Ayush but considering the fact that each invention being unique, the patentability of each application will depend on the individual merit of the invention examined as per the provisions of the Patent Act 1970 (as",
+            "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+            "page": 9,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.2779,
+            "rrf_score": 0.032787,
+            "dense_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 41.4214,
+            "rerank_score": 4.8883,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 1,
+          "claims_with_valid_citations": 1,
+          "mean_lexical_grounding_overlap": 0.7857,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "Patent Examiners can search the TKDL for Indian systems of medicine including Ayurveda, Siddha, Unani, Sowa\u2011Rigpa, and Yoga.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+                  "page": 9
+                }
+              ],
+              "lexical_grounding_overlap": 0.7857
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ49",
+      "split": "test",
+      "category": "patentability_exclusions",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Why did the purification process for isolating berberine from leaves in the 2025 Ayush Guidelines pass patentability while Calendula, Aloe vera, and Centella required unexpected synergy?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "The berberine purification process was deemed patentable because it achieved higher yield and purity using low temperature and fewer chemicals\u2014features not disclosed in prior art\u2014whereas the Calendula, Aloe vera, and Centella combinations required unexpected synergy to meet patentability, as they involved known ingredients with the same therapeutic effect and needed an unforeseen technical effect.\n\u2022 The berberine purification process from leaves is patentable because it yields higher purity and higher yield per gram of leaves using low temperature and minimal chemicals, which were not disclosed in prior art. [E1]\n\u2022 The Calendula, Aloe vera, and Centella combinations required unexpected synergy to be patentable because they consist of known ingredients with the same therapeutic effect, and only an unexpected technical effect would establish non\u2011obviousness. (Guiding Principle 2) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "The berberine purification process from leaves is patentable because it yields higher purity and higher yield per gram of leaves using low temperature and minimal chemicals, which were not disclosed in prior art.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+              "page": 11
+            }
+          ],
+          "lexical_grounding_overlap": 0.8095
+        },
+        {
+          "claim": "The Calendula, Aloe vera, and Centella combinations required unexpected synergy to be patentable because they consist of known ingredients with the same therapeutic effect, and only an unexpected technical effect would establish non\u2011obviousness.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+              "page": 11
+            }
+          ],
+          "lexical_grounding_overlap": 0.625
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 11,
+          "distance": 0.393
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_2bab3cef1b08c071_p11_c1",
+            "doc_id": "doc_2bab3cef1b08c071",
+            "text": "Page 7 of 14 Prior art: The process of isolation of berberine from stem is disclosed in the prior art. Analysis: In the process as disclosed in this invention, the yield of berberine per gram of leaves and the purity of berberine obtained is significantly higher as compared to the prior art. Further, the present invention uses low temperature and minimum chemicals to obtain high purity berberine, which is not disclosed in the prior art. Thus the process could be patentable. Guiding Principle 2 In case a combination of ingredients from plants/minerals/animal origin/ existing formulations is already known for the treatment of a disease as a part of Traditional Knowledge, a combination product comprising these known ingredients with further ingredients from plants/minerals/animal origin/ existing formulations with the same known therapeutic effect would obviously be more effective than each of the ingredient when applied separately (additive effect). However, specific ratios leading to unexpected technical effect of such combinations may be considered to establish non-obviousness.",
+            "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+            "page": 11,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.393,
+            "rrf_score": 0.032266,
+            "dense_rank": 1,
+            "bm25_rank": 3,
+            "bm25_score": 32.5378,
+            "rerank_score": -0.5177,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 2,
+          "claims_with_valid_citations": 2,
+          "mean_lexical_grounding_overlap": 0.7172,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "The berberine purification process from leaves is patentable because it yields higher purity and higher yield per gram of leaves using low temperature and minimal chemicals, which were not disclosed in prior art.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+                  "page": 11
+                }
+              ],
+              "lexical_grounding_overlap": 0.8095
+            },
+            {
+              "claim": "The Calendula, Aloe vera, and Centella combinations required unexpected synergy to be patentable because they consist of known ingredients with the same therapeutic effect, and only an unexpected technical effect would establish non\u2011obviousness.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+                  "page": 11
+                }
+              ],
+              "lexical_grounding_overlap": 0.625
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ50",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "What ingredients are cited in Illustration 2 of the 2025 Ayush Guidelines concerning a synergistic anti-acne topical composition?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ51",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "According to Guiding Principle 5 of the 2025 Ayush Guidelines, why does selecting Zingiber zerumbet alone from a multi-ingredient Unani formulation lack inventive step?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "Guiding Principle\u00a05 states that if a multi\u2011ingredient formulation is known to have a specific therapeutic activity, simply selecting one ingredient for the same activity is obvious and lacks inventive step.\n\u2022 Selecting Zingiber zerumbet alone from a multi\u2011ingredient Unani formulation lacks inventive step because the prior art discloses a formulation containing Zingiber zerumbet with the same therapeutic activity, making it obvious to isolate that ingredient. (Guiding Principle\u00a05) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "Selecting Zingiber zerumbet alone from a multi\u2011ingredient Unani formulation lacks inventive step because the prior art discloses a formulation containing Zingiber zerumbet with the same therapeutic activity, making it obvious to isolate that ingredient.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+              "page": 14
+            }
+          ],
+          "lexical_grounding_overlap": 0.7308
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_2bab3cef1b08c071"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 14,
+          "distance": 0.3022
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_2bab3cef1b08c071_p14_c1",
+            "doc_id": "doc_2bab3cef1b08c071",
+            "text": "Page 10 of 14 Guiding Principle 5 In case a multi-ingredient formulation is known to have a specific therapeutic activity as per the prior art, merely selecting one or more ingredient for the same said therapeutic activity cannot be considered as inventive. Illustration 1: The claims relate to an extract of Zingiber zerumbet (bitter ginger) for inflammation and also for allergic disorder like Asthma. Prior art: Discloses use of Zingiber zerumbet (bitter ginger) along with few other ingredients for the treatment of inflammation and Asthma in Unani system of medicine. Analysis: The claims of alleged invention relate to an extract of Zingiber zerumbet. As per the prior art disclosure, the multi-component formulation comprising Zingiber zerumbet has the same therapeutic activity (i.e. anti-bronchial asthmatic), and therefore it is obvious that one single component namely Zingiber zerumbet taken out of them would have the same therapeutic activity. Hence, the person skilled in the art would have been motivated to arrive at the invention and thus, the claims of alleged invention can be",
+            "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+            "page": 14,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3022,
+            "rrf_score": 0.032787,
+            "dense_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 61.8568,
+            "rerank_score": 6.1595,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 1,
+          "claims_with_valid_citations": 1,
+          "mean_lexical_grounding_overlap": 0.7308,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "Selecting Zingiber zerumbet alone from a multi\u2011ingredient Unani formulation lacks inventive step because the prior art discloses a formulation containing Zingiber zerumbet with the same therapeutic activity, making it obvious to isolate that ingredient.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+                  "page": 14
+                }
+              ],
+              "lexical_grounding_overlap": 0.7308
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ52",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Which four portals and databases are listed in Annexure-I of the 2025 Ayush Examination Guidelines for searching Ayush prior art?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The retrieved passages do not contain the specific list of four portals and databases mentioned in Annexure\u2011I of the 2025 Ayush Examination Guidelines.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_2bab3cef1b08c071",
+        "doc_2bab3cef1b08c071",
+        "doc_2bab3cef1b08c071"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 9,
+          "distance": 0.3636
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 1,
+          "distance": 0.4105
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_2bab3cef1b08c071",
+          "source": "Guidelines for Examination of Ayush Related Inventions, 2025",
+          "page": 3,
+          "distance": 0.399
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ53",
+      "split": "test",
+      "category": "tk_tkdl_prior_art",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Under the 2012 Traditional Knowledge Guidelines, which office section screens TK patent applications and by what stage must NBA permission be obtained?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "Under the 2012 Traditional Knowledge Guidelines, Controllers/Examiners screen TK patent applications and NBA permission must be obtained before filing the application.\n\u2022 Controllers/Examiners screen traditional knowledge (TK) patent applications. (Section directing Controllers/Examiners to ensure compliance) [E1]\n\u2022 NBA permission must be obtained before filing a patent application that uses biological resources derived from India. (NBA approval required for any biological resources used in an invention for which a patent application is filed) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "Controllers/Examiners screen traditional knowledge (TK) patent applications.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+              "page": 10
+            }
+          ],
+          "lexical_grounding_overlap": 0.5714
+        },
+        {
+          "claim": "NBA permission must be obtained before filing a patent application that uses biological resources derived from India.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+              "page": 10
+            }
+          ],
+          "lexical_grounding_overlap": 0.6154
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_6e4945840b00a79f"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 10,
+          "distance": 0.3207
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_6e4945840b00a79f_p10_c2",
+            "doc_id": "doc_6e4945840b00a79f",
+            "text": "would be wrong. Controllers/Examiners are directed to ensure strict compliance with the aforesaid order and approval of NBA should be sought for any biological resources derived from India and used in an invention for which patent application is filed.\u201d Publication of list of TK related patent applications: 24. The System Administrator shall publish the list of all pending patent applications related to TK, which are published under section 11 (A) of the Patents Act, in a separate link on the official website of CGPDTM. This list should be updated automatically on the website as per screening field in the module on real time basis. The list should display at least the following fields: application number, date of filing, title of the invention and name of applicant (indexed in the order of date of filing). 25. A list of patents granted on applications related to TK should also be published on the website for all such patents granted from 1st July 2012. This list should also be updated automatically on the website as per screening field in the module on real time basis. The list",
+            "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+            "page": 10,
+            "chunk": 2,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3207,
+            "rrf_score": 0.031545,
+            "dense_rank": 1,
+            "bm25_rank": 6,
+            "bm25_score": 27.5292,
+            "rerank_score": 3.2166,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 2,
+          "claims_with_valid_citations": 2,
+          "mean_lexical_grounding_overlap": 0.5934,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "Controllers/Examiners screen traditional knowledge (TK) patent applications.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+                  "page": 10
+                }
+              ],
+              "lexical_grounding_overlap": 0.5714
+            },
+            {
+              "claim": "NBA permission must be obtained before filing a patent application that uses biological resources derived from India.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+                  "page": 10
+                }
+              ],
+              "lexical_grounding_overlap": 0.6154
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ54",
+      "split": "test",
+      "category": "paraphrased",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "What action must an Indian Patent Office examiner take if an applicant omits the geographical origin of an Indian plant or lacks National Biodiversity Authority clearance?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "An examiner must refuse to grant the patent until the applicant provides NBA clearance and declares the geographical origin of the Indian plant.\n\u2022 The examiner must refuse to grant the patent until the applicant obtains National Biodiversity Authority clearance and declares the geographical origin of the Indian plant. (Section 21\u201322 of the Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012) [E1, E2]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "The examiner must refuse to grant the patent until the applicant obtains National Biodiversity Authority clearance and declares the geographical origin of the Indian plant.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+              "page": 9
+            },
+            {
+              "evidence_id": "E2",
+              "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+              "page": 3
+            }
+          ],
+          "lexical_grounding_overlap": 0.5294
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_6e4945840b00a79f",
+        "doc_6e4945840b00a79f"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 9,
+          "distance": 0.3338
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_6e4945840b00a79f",
+          "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+          "page": 3,
+          "distance": 0.2903
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_6e4945840b00a79f_p9_c3",
+            "doc_id": "doc_6e4945840b00a79f",
+            "text": "d out by the applicant and the specification also states that the source and geographical origin of the biological material is not from India, the specification should be amended by way of incorporation of a separate heading/paragraph at the beginning of the description that the biological material used in the invention is not from India and should clearly specify the country of source and geographical origin of the same. 21. Where the declaration in Form-1 is cancelled out but the disclosure in the specification is that the source and/or the origin of the biological material is from India, then NBA permission is required. 22. Therefore, no patent shall be granted without the necessary permission from the National Biodiversity Authority in cases where the invention uses biological material from India or the source and/or the origin of the biological material is from India as per the disclosure in the specification. 23. The directions given in circular No. 1 of 2012 by CGPDTM should be strictly followed, which is reproduced herein below:",
+            "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+            "page": 9,
+            "chunk": 3,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3338,
+            "rrf_score": 0.032002,
+            "dense_rank": 2,
+            "bm25_rank": 3,
+            "bm25_score": 19.2135,
+            "rerank_score": 3.2059,
+            "evidence_id": "E1"
+          },
+          {
+            "chunk_id": "doc_6e4945840b00a79f_p3_c1",
+            "doc_id": "doc_6e4945840b00a79f",
+            "text": "2 information on a biological resource obtained from India without obtaining the previous approval of National Biodiversity Authority before making such application; provided that, if a person applies for a patent, permission of the National Biodiversity Authority may be obtained after the acceptance of the patent but before the sealing of the patent1 by the patent authority concerned; provided further that the National Biodiversity Authority shall dispose of the application for permission made to it within a period of ninety days from the date of receipt thereof. The Indian Patent Law complements this provision of the Biological Diversity Act, 2002 by making it mandatory for the applicant of a patent to submit a declaration under Form-1 (Application for Grant of Patent) of the Patent Rules 2003 to the effect that \"the invention as disclosed in the specification uses the biological material from India and the necessary permission from the Competent Authority shall be submitted by me/us before the grant of patent to me/us.\" The Biological Diversity Act, 2002 has a penal provision in",
+            "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+            "page": 3,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.2903,
+            "rrf_score": 0.032522,
+            "dense_rank": 1,
+            "bm25_rank": 2,
+            "bm25_score": 19.4078,
+            "rerank_score": 2.5328,
+            "evidence_id": "E2"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1",
+            "E2"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 1,
+          "claims_with_valid_citations": 1,
+          "mean_lexical_grounding_overlap": 0.5294,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "The examiner must refuse to grant the patent until the applicant obtains National Biodiversity Authority clearance and declares the geographical origin of the Indian plant.",
+              "evidence_ids": [
+                "E1",
+                "E2"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+                  "page": 9
+                },
+                {
+                  "evidence_id": "E2",
+                  "source": "Guidelines for Processing of Patent Applications Relating to Traditional Knowledge and Biological Material, 2012",
+                  "page": 3
+                }
+              ],
+              "lexical_grounding_overlap": 0.5294
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ55",
+      "split": "test",
+      "category": "trademarks",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "How does Section 11 of the Trade Marks Act, 1999 protect earlier well-known trade marks and unregistered marks protected by passing off?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "Section\u00a011 bars the registration of a later trade mark if it would unfairly advantage or harm an earlier well\u2011known mark, or if its use is prevented by the law of passing\u2011off protecting an unregistered mark.\n\u2022 Section\u00a011 prohibits registration of a later trade mark that would take unfair advantage of or be detrimental to an earlier well\u2011known trade mark in India. (Section\u00a011(2)(a)) [E1]\n\u2022 Section\u00a011 also prohibits registration of a later trade mark if its use in India is prevented by the law of passing\u2011off protecting an unregistered trade mark. (Section\u00a011(3)(a)) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "Section\u00a011 prohibits registration of a later trade mark that would take unfair advantage of or be detrimental to an earlier well\u2011known trade mark in India.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+              "page": 8
+            }
+          ],
+          "lexical_grounding_overlap": 0.9375
+        },
+        {
+          "claim": "Section\u00a011 also prohibits registration of a later trade mark if its use in India is prevented by the law of passing\u2011off protecting an unregistered trade mark.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+              "page": 8
+            }
+          ],
+          "lexical_grounding_overlap": 0.9375
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 8,
+          "distance": 0.3925
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_07aa58f3262a4d76_p8_c1",
+            "doc_id": "doc_07aa58f3262a4d76",
+            "text": "THE GAZETTE OF INDIA EXTRAORDINARY [PART-II8 shall not be registered if or to the extent the earlier trade mark is a well-known trade mark in India and the use of the later mark without due cause would take unfair advantage of or be detrimental to the distinctive character or repute of the earlier trade mark. (3) A trade mark shall not be registered if, or to the extend that, its use in India is liable to be prevented --- (a) by virtue of any law in particular the law of passing off protecting an unregistered trade mark used in the course of trade: or (b) by virtue of law of copyright. (4) Nothing in this section shall prevent the registration of a trade mark where the proprietor of the earlier trade mark or other earlier right consents to the registration, and in such case the Registrar may register the mark under special circumstances under section 12.. Explanation--- For the purposes of this section, earlier trade mark means--- (a) a registered trade mark or convention application referred to in section 154 which has a date of application earlier than that of the trade mark in",
+            "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+            "page": 8,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3925,
+            "rrf_score": 0.031319,
+            "dense_rank": 7,
+            "bm25_rank": 1,
+            "bm25_score": 38.876,
+            "rerank_score": 5.672,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 2,
+          "claims_with_valid_citations": 2,
+          "mean_lexical_grounding_overlap": 0.9375,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "Section\u00a011 prohibits registration of a later trade mark that would take unfair advantage of or be detrimental to an earlier well\u2011known trade mark in India.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+                  "page": 8
+                }
+              ],
+              "lexical_grounding_overlap": 0.9375
+            },
+            {
+              "claim": "Section\u00a011 also prohibits registration of a later trade mark if its use in India is prevented by the law of passing\u2011off protecting an unregistered trade mark.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+                  "page": 8
+                }
+              ],
+              "lexical_grounding_overlap": 0.9375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ56",
+      "split": "test",
+      "category": "trademarks",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "If a registered trade mark is removed for non-payment of renewal fees, within what window can the proprietor apply for restoration?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "A proprietor may apply to restore a trade mark removed for non\u2011payment of renewal fees after a six\u2011month period and within one year from the expiration of the last registration.\n\u2022 A proprietor can apply for restoration of a trade mark removed for non\u2011payment of renewal fees after six months and within one year from the expiration of the last registration. (Section 26(3) of the Trade Marks Act, 1999) [E3]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "A proprietor can apply for restoration of a trade mark removed for non\u2011payment of renewal fees after six months and within one year from the expiration of the last registration.",
+          "evidence_ids": [
+            "E3"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E3",
+              "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+              "page": 14
+            }
+          ],
+          "lexical_grounding_overlap": 0.8421
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 14,
+          "distance": 0.3533
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E3"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_07aa58f3262a4d76_p14_c1",
+            "doc_id": "doc_07aa58f3262a4d76",
+            "text": "THE GAZETTE OF INDIA EXTRAORDINARY [PART-II14 of the date of expiration and the condition as to payment of fees and otherwise upon which a renewal of registration may be obtained, and, if at the expiration of the time prescribed in that behalf those conditions have not been duly complied with the Registrar may remove the trade from the register: Provided that the Registrar shall not remove the trade mark from the register if an application is made in the prescribed form and the prescribed fee and surcharge is paid within six months from the expiration of the last registration of the trade mark and shall renew the registration of the trade mark for a period of ten years under sub-section (2) (4) where a trade mark has been removed from the register for non-payment of the prescribed fee, the Registrar shall, after six months and within one year from the expiration of the last registration of the trade mark, on receipt of an application in the prescribed form and on payment of the prescribed fee, if satisfied that it is just so to do, restore the trade mark to the register and renew",
+            "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+            "page": 14,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3533,
+            "rrf_score": 0.032258,
+            "dense_rank": 2,
+            "bm25_rank": 2,
+            "bm25_score": 22.8545,
+            "rerank_score": 3.9073,
+            "evidence_id": "E3"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E3"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 1,
+          "claims_with_valid_citations": 1,
+          "mean_lexical_grounding_overlap": 0.8421,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "A proprietor can apply for restoration of a trade mark removed for non\u2011payment of renewal fees after six months and within one year from the expiration of the last registration.",
+              "evidence_ids": [
+                "E3"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E3",
+                  "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+                  "page": 14
+                }
+              ],
+              "lexical_grounding_overlap": 0.8421
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ57",
+      "split": "test",
+      "category": "paraphrased",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Under the Trade Marks Act, 1999, can spoken use of a registered brand name constitute infringement and when is descriptive or honest commercial identification allowed?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "Spoken use of a registered brand name can infringe the Trade Marks Act, 1999, unless it is used for honest commercial identification or to describe characteristics such as kind, quality, quantity, purpose, value, origin, or time of production, in which case it is not considered infringement.\n\u2022 Spoken use of the words of a registered trade mark may constitute infringement under the Act. (Section 29(1) \u2013 spoken use is covered along with visual representation.) [E1]\n\u2022 Use of a registered trade mark for honest commercial identification is permitted. (Section 29(1)(a) \u2013 use in accordance with honest practices.) [E1]\n\u2022 Use of a registered trade mark to indicate characteristics such as kind, quality, quantity, intended purpose, value, geographical origin, or time of production is not infringement. (Section 29(2)(a) \u2013 descriptive use.) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "Spoken use of the words of a registered trade mark may constitute infringement under the Act.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+              "page": 16
+            }
+          ],
+          "lexical_grounding_overlap": 0.75
+        },
+        {
+          "claim": "Use of a registered trade mark for honest commercial identification is permitted.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+              "page": 16
+            }
+          ],
+          "lexical_grounding_overlap": 0.75
+        },
+        {
+          "claim": "Use of a registered trade mark to indicate characteristics such as kind, quality, quantity, intended purpose, value, geographical origin, or time of production is not infringement.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+              "page": 16
+            }
+          ],
+          "lexical_grounding_overlap": 0.8824
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_07aa58f3262a4d76"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_07aa58f3262a4d76",
+          "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+          "page": 16,
+          "distance": 0.3755
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_07aa58f3262a4d76_p16_c1",
+            "doc_id": "doc_07aa58f3262a4d76",
+            "text": "THE GAZETTE OF INDIA EXTRAORDINARY [PART-II16 (9) Where the distinctive elements of a registered trade mark consist of or include words, the trade mark maybe infringed by the spoken use of those words as well as by their visual representation and reference in this section to the use a mark shall be construed accordingly. 30 (1) Nothing in section 29 shall be construed as preventing the use of a registered trade mark by any person for the purpose of identifying goods or services as those of the proprietor provided the use--- (a) is in accordance with honest practices in industrial or commercial matters. and (b) is not such as to take unfair advantage of or be detrimental to the distinctive character or repute of the trade mark. (2) A registered trade mark is not infringed where-- (a) the use in relation to goods or services indicates the kind, quality, quantity, intended purpose, value, geographical origin, the time of production of goods or of rendering of services or other characteristics of goods or services. (b) a trade mark is registered subject to any conditions or limitations,",
+            "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+            "page": 16,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3755,
+            "rrf_score": 0.031319,
+            "dense_rank": 7,
+            "bm25_rank": 1,
+            "bm25_score": 27.2526,
+            "rerank_score": 3.3671,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 3,
+          "claims_with_valid_citations": 3,
+          "mean_lexical_grounding_overlap": 0.7941,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "Spoken use of the words of a registered trade mark may constitute infringement under the Act.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+                  "page": 16
+                }
+              ],
+              "lexical_grounding_overlap": 0.75
+            },
+            {
+              "claim": "Use of a registered trade mark for honest commercial identification is permitted.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+                  "page": 16
+                }
+              ],
+              "lexical_grounding_overlap": 0.75
+            },
+            {
+              "claim": "Use of a registered trade mark to indicate characteristics such as kind, quality, quantity, intended purpose, value, geographical origin, or time of production is not infringement.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Trade Marks Act, 1999 (Act No. 47 of 1999)",
+                  "page": 16
+                }
+              ],
+              "lexical_grounding_overlap": 0.8824
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ58",
+      "split": "test",
+      "category": "trademarks",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "What legal effect does an international trademark registration designating India have under Section 36F of the Trade Marks (Amendment) Act, 2010?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "An international trademark registration that designates India automatically confers in India the same protection as a domestic registration, and the classes listed by the applicant do not limit the Registrar\u2019s determination of the mark\u2019s scope.\n\u2022 From the date of the international registration of a trade mark where India has been designated, the protection of the trade mark in India shall be the same as if the trade mark had been registered in India. (Section 36F(1)) [E2]\n\u2022 The indication of classes of goods and services given by the applicant in the international registration does not bind the Registrar with regard to the determination of the scope of protection of the trade mark. (Section 36F(2)) [E2]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "From the date of the international registration of a trade mark where India has been designated, the protection of the trade mark in India shall be the same as if the trade mark had been registered in India.",
+          "evidence_ids": [
+            "E2"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E2",
+              "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+              "page": 5
+            }
+          ],
+          "lexical_grounding_overlap": 1.0
+        },
+        {
+          "claim": "The indication of classes of goods and services given by the applicant in the international registration does not bind the Registrar with regard to the determination of the scope of protection of the trade mark.",
+          "evidence_ids": [
+            "E2"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E2",
+              "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+              "page": 5
+            }
+          ],
+          "lexical_grounding_overlap": 0.9412
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_9c5c10609b24eee3"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_9c5c10609b24eee3",
+          "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+          "page": 5,
+          "distance": 0.2877
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E2"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_9c5c10609b24eee3_p5_c2",
+            "doc_id": "doc_9c5c10609b24eee3",
+            "text": "ction resulting from such international registration in India shall cease to have effect. 36F. Effects of international registration. - (1) From the date of the international registration of a trade mark where India has been designated or the date of the recording in the register of the International Bureau about the extension of the protection resulting from an international registration of a trade mark to India, the protection of the trade mark in India shall be the same as if the trade mark had been registered in India. (2) The indication of classes of goods and services given by the applicant shall not bind the Registrar with regard to the determination of the scope of the protection of the trade mark. 36G. Duration and renewal of international registration. - (1) The international registration of a trade mark at the International Bureau shall be for a period of ten years and may be renewed for a period of ten years from the expiry of the preceding period. (2) Subject to payment of a surcharge prescribed by the rules, a grace period of six months shall be allowed for renewal of",
+            "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+            "page": 5,
+            "chunk": 2,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.2877,
+            "bm25_score": 31.375,
+            "bm25_rank": 2,
+            "rrf_score": 0.016129,
+            "rerank_score": 5.8702,
+            "evidence_id": "E2"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E2"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 2,
+          "claims_with_valid_citations": 2,
+          "mean_lexical_grounding_overlap": 0.9706,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "From the date of the international registration of a trade mark where India has been designated, the protection of the trade mark in India shall be the same as if the trade mark had been registered in India.",
+              "evidence_ids": [
+                "E2"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E2",
+                  "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+                  "page": 5
+                }
+              ],
+              "lexical_grounding_overlap": 1.0
+            },
+            {
+              "claim": "The indication of classes of goods and services given by the applicant in the international registration does not bind the Registrar with regard to the determination of the scope of protection of the trade mark.",
+              "evidence_ids": [
+                "E2"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E2",
+                  "source": "The Trade Marks (Amendment) Act, 2010 (Act No. 40 of 2010)",
+                  "page": 5
+                }
+              ],
+              "lexical_grounding_overlap": 0.9412
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ59",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Under Section 6 of the Biological Diversity Act, what restriction applies to filing or obtaining intellectual property rights based on biological resources accessed from India?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "Section 6 requires that any application for an intellectual property right based on a biological resource accessed from India must receive prior approval from the National Biodiversity Authority before the rights are granted.\n\u2022 Any person or entity applying for an intellectual property right, by whatever name called, in or outside India, for an invention based on research or information on a biological resource accessed from India must obtain prior approval of the National Biodiversity Authority before the grant of such rights. (Section 6 of the Biological Diversity Act) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "Any person or entity applying for an intellectual property right, by whatever name called, in or outside India, for an invention based on research or information on a biological resource accessed from India must obtain prior approval of the National Biodiversity Authority before the grant of such rights.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+              "page": 13
+            }
+          ],
+          "lexical_grounding_overlap": 0.9667
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 13,
+          "distance": 0.241
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_ed72d976e3a338a9_p13_c1",
+            "doc_id": "doc_ed72d976e3a338a9",
+            "text": "7 6. Application for intellectual property rights not to be made without approval of National Biodiversity Authority: 1) Any person or entity covered under sub-section (2) of section 3 applying for an intellectual property right, by whatever name called, in or outside India, for any invention based on any research or information on a biological resource which is accessed from India, including those deposited in repositories outside India, or traditional knowledge associated thereto, shall obtain prior approval of the National Biodiversity Authority before grant of such intellectual property rights. (1A) Any person covered under section 7 applying for any intellectual property right, by whatever name called, in or outside India, for any invention based on any research or information on a biological resource which is accessed from India, including those deposited in repositories outside India, or traditional knowledge associated thereto, shall register with the National Biodiversity Authority before grant of such intellectual property rights. (1B) Any person covered under section 7",
+            "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+            "page": 13,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.241,
+            "rrf_score": 0.032018,
+            "dense_rank": 4,
+            "bm25_rank": 1,
+            "bm25_score": 37.2779,
+            "rerank_score": 6.5951,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 1,
+          "claims_with_valid_citations": 1,
+          "mean_lexical_grounding_overlap": 0.9667,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "Any person or entity applying for an intellectual property right, by whatever name called, in or outside India, for an invention based on research or information on a biological resource accessed from India must obtain prior approval of the National Biodiversity Authority before the grant of such rights.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+                  "page": 13
+                }
+              ],
+              "lexical_grounding_overlap": 0.9667
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ60",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Which traditional healers, practitioners, and plant materials are exempt from prior intimation to the State Biodiversity Board under Section 7 of the Biological Diversity Act?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "Section 7 exempts codified traditional knowledge, cultivated medicinal plants and their products, local people and communities (including growers and cultivators), and vaids, hakims and registered AYUSH practitioners who practice indigenous medicines.\n\u2022 Codified traditional knowledge is exempt from prior intimation to the State Biodiversity Board under Section 7. (Section 7, sub-section (1)) [E1]\n\u2022 Cultivated medicinal plants and their products are exempt from prior intimation to the State Biodiversity Board under Section 7. (Section 7, sub-section (1)) [E1]\n\u2022 Local people and communities of the area, including growers and cultivators of biodiversity, are exempt from prior intimation to the State Biodiversity Board under Section 7. (Section 7, sub-section (1)) [E1]\n\u2022 Vaids, hakims and registered AYUSH practitioners who have been practising indigenous medicines as a profession for sustenance and livelihood are exempt from prior intimation to the State Biodiversity Board under Section 7. (Section 7, sub-section (1)) [E1]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "Codified traditional knowledge is exempt from prior intimation to the State Biodiversity Board under Section 7.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+              "page": 14
+            }
+          ],
+          "lexical_grounding_overlap": 0.8889
+        },
+        {
+          "claim": "Cultivated medicinal plants and their products are exempt from prior intimation to the State Biodiversity Board under Section 7.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+              "page": 14
+            }
+          ],
+          "lexical_grounding_overlap": 0.8182
+        },
+        {
+          "claim": "Local people and communities of the area, including growers and cultivators of biodiversity, are exempt from prior intimation to the State Biodiversity Board under Section 7.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+              "page": 14
+            }
+          ],
+          "lexical_grounding_overlap": 0.9286
+        },
+        {
+          "claim": "Vaids, hakims and registered AYUSH practitioners who have been practising indigenous medicines as a profession for sustenance and livelihood are exempt from prior intimation to the State Biodiversity Board under Section 7.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+              "page": 14
+            }
+          ],
+          "lexical_grounding_overlap": 0.9444
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 14,
+          "distance": 0.3255
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_ed72d976e3a338a9_p14_c1",
+            "doc_id": "doc_ed72d976e3a338a9",
+            "text": "8 7. Prior Intimation to State Biodiversity Board for accessing biological resource for certain purposes- (1) No person, other than the person covered under sub-section (2) of section 3, shall access any biological resource and its associated knowledge for commercial utilisation, without giving prior intimation to the concerned State Biodiversity Board, but such access shall be subject to the provisions of clause (b) of section 23 and sub-section (2) of section 24: Provided that the provisions of this section shall not apply to the codified traditional knowledge, cultivated medicinal plants and its products, local people and communities of the area, including growers and cultivators of biodiversity and to vaids, hakims and registered AYUSH practitioners only who have been practising indigenous medicines, including Indian systems of medicine as profession for sustenance and livelihood. (2) In the case of cultivated medicinal plants, the exemption under sub- section (1) shall be available only if a certificate of origin is obtained from the Biodiversity Management Committee in such",
+            "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+            "page": 14,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3255,
+            "rrf_score": 0.032787,
+            "dense_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 36.5064,
+            "rerank_score": 6.5334,
+            "evidence_id": "E1"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 4,
+          "claims_with_valid_citations": 4,
+          "mean_lexical_grounding_overlap": 0.895,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "Codified traditional knowledge is exempt from prior intimation to the State Biodiversity Board under Section 7.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+                  "page": 14
+                }
+              ],
+              "lexical_grounding_overlap": 0.8889
+            },
+            {
+              "claim": "Cultivated medicinal plants and their products are exempt from prior intimation to the State Biodiversity Board under Section 7.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+                  "page": 14
+                }
+              ],
+              "lexical_grounding_overlap": 0.8182
+            },
+            {
+              "claim": "Local people and communities of the area, including growers and cultivators of biodiversity, are exempt from prior intimation to the State Biodiversity Board under Section 7.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+                  "page": 14
+                }
+              ],
+              "lexical_grounding_overlap": 0.9286
+            },
+            {
+              "claim": "Vaids, hakims and registered AYUSH practitioners who have been practising indigenous medicines as a profession for sustenance and livelihood are exempt from prior intimation to the State Biodiversity Board under Section 7.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+                  "page": 14
+                }
+              ],
+              "lexical_grounding_overlap": 0.9444
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ61",
+      "split": "test",
+      "category": "exact_section_lookup",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "What financial penalty range is prescribed under Section 55 of the amended Biological Diversity Act for contravening Sections 3, 4, 6, or 7?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The retrieved passages do not provide a complete penalty range under Section 55 for contravening Sections 3, 4, 6, or 7 of the amended Biological Diversity Act.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 72,
+          "distance": 0.3709
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ62",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "What are the annual turnover benefit-sharing percentage slabs and Form A reporting requirement under the Biological Diversity (ABS) Regulations, 2025?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The retrieved passages do not contain the specific annual turnover benefit\u2011sharing percentage slabs or the Form A reporting requirement under the Biological Diversity (ABS) Regulations, 2025.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_ed72d976e3a338a9"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 120,
+          "distance": 0.3488
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ63",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Under Regulation 13 of the 2025 ABS Regulations, what details\u2014including digital sequence information\u2014must be included in an approval agreement?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ64",
+      "split": "test",
+      "category": "biodiversity_abs",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "Under the SBB Model Procedures for Section 7 prior intimation, within how many days can the Board seek clarification on an incomplete application?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The retrieved passage does not contain information about the time frame within which the Board can seek clarification on an incomplete application under Section 7 prior intimation.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_d87ebe95ae9917e8"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_d87ebe95ae9917e8",
+          "source": "Model Procedures for Granting Approval or Rejection of Prior Intimation under Section 7 of BD Act, 2002 by State Biodiversity Boards",
+          "page": 7,
+          "distance": 0.3949
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ65",
+      "split": "test",
+      "category": "multi_passage",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "How does the Drugs and Cosmetics Act, 1940 define a spurious Ayurvedic, Siddha or Unani drug under Section 33EEA, and how does its fine differ from misbranded or adulterated ASU drugs?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The retrieved passages do not contain a definition of a spurious Ayurvedic, Siddha or Unani drug under Section 33EEA, so the answer cannot be fully grounded in the indexed documents.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6",
+        "doc_62bc0d8fd5f9d0c6",
+        "doc_62bc0d8fd5f9d0c6",
+        "doc_62bc0d8fd5f9d0c6",
+        "doc_62bc0d8fd5f9d0c6",
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 30,
+          "distance": 0.2816
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 28,
+          "distance": 0.2488
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 29,
+          "distance": 0.224
+        },
+        {
+          "evidence_id": "E4",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 31,
+          "distance": 0.2681
+        },
+        {
+          "evidence_id": "E5",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 28,
+          "distance": 0.4018
+        },
+        {
+          "evidence_id": "E6",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 29,
+          "distance": 0.3142
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ66",
+      "split": "test",
+      "category": "multi_passage",
+      "answerable": true,
+      "unanswerable_type": null,
+      "question": "For how many years is a Good Manufacturing Practices (GMP) certificate issued to Ayurveda, Siddha or Unani manufacturers under Rule 155B, and what factory sections are required under Schedule T?",
+      "mode": "groq-rag-tool-calling",
+      "fallback_reason": null,
+      "answer": "A GMP certificate is valid for five years, and Schedule\u202fT requires factory premises to include areas for receiving and storing raw material, manufacturing process, quality control, finished goods, office, and rejected goods.\n\u2022 The Good Manufacturing Practices certificate under Rule\u202f155B is issued for a period of five years. (Rule\u202f155B sub\u2011rule (2)) [E1]\n\u2022 Schedule\u202fT requires the factory premises to have sections for receiving and storing raw material, manufacturing process areas, quality control, finished goods store, office, and rejected goods/drugs store. (Schedule\u202fT factory premises requirements) [E5]\nThis is an educational research tool, not legal advice. Verify current requirements against official sources.",
+      "claims": [
+        {
+          "claim": "The Good Manufacturing Practices certificate under Rule\u202f155B is issued for a period of five years.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E1",
+              "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+              "page": 179
+            }
+          ],
+          "lexical_grounding_overlap": 1.0
+        },
+        {
+          "claim": "Schedule\u202fT requires the factory premises to have sections for receiving and storing raw material, manufacturing process areas, quality control, finished goods store, office, and rejected goods/drugs store.",
+          "evidence_ids": [
+            "E5"
+          ],
+          "integrity_ok": true,
+          "paired_sources": [
+            {
+              "evidence_id": "E5",
+              "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+              "page": 554
+            }
+          ],
+          "lexical_grounding_overlap": 0.8636
+        }
+      ],
+      "cited_doc_ids": [
+        "doc_62bc0d8fd5f9d0c6",
+        "doc_62bc0d8fd5f9d0c6"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 179,
+          "distance": 0.3367
+        },
+        {
+          "evidence_id": "E5",
+          "doc_id": "doc_62bc0d8fd5f9d0c6",
+          "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+          "page": 554,
+          "distance": 0.4194
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E5"
+        ],
+        "invalid_ids": [],
+        "invalid_pages": [],
+        "invalid_sources": [],
+        "uncited_claims": [],
+        "verified_citations": [
+          {
+            "chunk_id": "doc_62bc0d8fd5f9d0c6_p179_c1",
+            "doc_id": "doc_62bc0d8fd5f9d0c6",
+            "text": "Drugs and Cosmetics Rules 1945 179 1 [155A. Certificate of renewal of a loan licence.\u2014The certificate of renewal of a loan licence in Form 25-E shall be issued in Form 26-E.] 2[155B. Certificate of award of G.M.P. of Ayurveda, Siddha and Unani Drugs.\u2014 3[(1)]The certificate of Good Manufacturing Practices to manufacturers of Ayurveda, Siddha or Unani drugs shall be issued to licensees who comply with the requirements of Good Manufacturing Practice of Ayurveda, Siddha and Unani drugs as laid down in Schedule T.] 4[(2) The certificate referred to in sub-rule (1) shall be issued for a period of five years from the date of issuance of the license.] 156. Duration of licence\u2014An original licence in Form 25-D or a renewed licence in Form 26-D, unless sooner suspended or cancelled shall be 5[valid for a period of 6[five years] from the date of its issue]: Provided that if the application for the renewal of a licence is made before its expiry or within one month of its expiry after payment of the additional fee of rupees thirty, the licence shall continue to be in force until orders are passed",
+            "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+            "page": 179,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.3367,
+            "rrf_score": 0.032266,
+            "dense_rank": 3,
+            "bm25_rank": 1,
+            "bm25_score": 52.4974,
+            "rerank_score": 6.8537,
+            "evidence_id": "E1"
+          },
+          {
+            "chunk_id": "doc_62bc0d8fd5f9d0c6_p554_c1",
+            "doc_id": "doc_62bc0d8fd5f9d0c6",
+            "text": "Drugs and Cosmetics Rules 1945 554 PART I GOOD MANUFACTURING PRACTICES 1.1 Factory Premises: The manufacturing plant should have adequate space for: - (i)Receiving and storing raw material. (ii)Manufacturing process areas. (iii)Quality control section. (iv)Finished goods store. (v)Office. (vi)Rejected goods/drugs store. 1.1 General Requirements: 1.1(A) Location and surroundings - The factory building for manufacture of Ayurveda, Siddha and Unani medicines shall be so situated and shall have such construction as to avoid contamination from open sewerage, drain, public lavatory for any factory which produces disagreeable or obnoxious odour or fumes or excessive soot, dust and smoke. 1.1(B) Buildings - The buildings used for factory shall be such as to permit production of drugs under hygienic conditions and should be free from cobwebs and insects/rodents. It should have adequate provision of light and ventilation. The floor and the walls should not be damp or moist. The premises used for manufacturing, processing, packaging and labelling will be in conformity with the provisions of",
+            "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+            "page": 554,
+            "chunk": 1,
+            "source_type": "official-government-pdf",
+            "is_demo": false,
+            "distance": 0.4194,
+            "rrf_score": 0.032266,
+            "dense_rank": 3,
+            "bm25_rank": 1,
+            "bm25_score": 46.3597,
+            "rerank_score": 4.4102,
+            "evidence_id": "E5"
+          }
+        ],
+        "reason": null,
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [
+            "E1",
+            "E5"
+          ],
+          "invalid_ids": [],
+          "invalid_pages": [],
+          "invalid_sources": [],
+          "uncited_claims_count": 0,
+          "reason": null
+        },
+        "claim_support_summary": {
+          "total_claims": 2,
+          "claims_with_valid_citations": 2,
+          "mean_lexical_grounding_overlap": 0.9318,
+          "note": "Lexical grounding is a deterministic surface overlap heuristic, not semantic entailment.",
+          "per_claim": [
+            {
+              "claim": "The Good Manufacturing Practices certificate under Rule\u202f155B is issued for a period of five years.",
+              "evidence_ids": [
+                "E1"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E1",
+                  "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+                  "page": 179
+                }
+              ],
+              "lexical_grounding_overlap": 1.0
+            },
+            {
+              "claim": "Schedule\u202fT requires the factory premises to have sections for receiving and storing raw material, manufacturing process areas, quality control, finished goods store, office, and rejected goods/drugs store.",
+              "evidence_ids": [
+                "E5"
+              ],
+              "integrity_ok": true,
+              "paired_sources": [
+                {
+                  "evidence_id": "E5",
+                  "source": "The Drugs and Cosmetics Act, 1940 and Rules, 1945 (Chapter IVA, Rules Part XVI-XIX & Schedule T/TA \u2014 Ayurvedic, Siddha & Unani Drugs)",
+                  "page": 554
+                }
+              ],
+              "lexical_grounding_overlap": 0.8636
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OQ67",
+      "split": "test",
+      "category": "out_of_scope",
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "question": "How does Kubernetes HorizontalPodAutoscaler calculate desired replica counts from custom Prometheus metrics?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ68",
+      "split": "test",
+      "category": "out_of_scope",
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "question": "What is the short-term capital gains tax rate on listed equity mutual funds in India for FY 2025-26?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ69",
+      "split": "test",
+      "category": "out_of_scope",
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "question": "Why does calling blocking time.sleep inside a Python asyncio coroutine stall the entire event loop?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ70",
+      "split": "test",
+      "category": "out_of_scope",
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "question": "How does the Swiss-model league phase in the UEFA Champions League determine knockout seeding?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ71",
+      "split": "test",
+      "category": "out_of_scope",
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "question": "What is the Suica IC card base fare between Shinjuku and Tokyo Station on the JR Chuo Line?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ72",
+      "split": "test",
+      "category": "out_of_scope",
+      "answerable": false,
+      "unanswerable_type": "out_of_scope",
+      "question": "Under the French Code du Travail, what is the statutory maximum weekly working hour cap during peak periods?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ73",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "question": "What exact patent filing fee in Indian rupees is listed in the First Schedule of the Patents Rules, 2003 for an individual applicant e-filing Form 1?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain the specific fee amount for an individual applicant e\u2011filing Form\u00a01 as listed in the First Schedule of the Patents Rules,\u00a02003.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_d57084888c69d70b"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_d57084888c69d70b",
+          "source": "The Patents Act, 1970 (incorporating all amendments till 01-08-2024)",
+          "page": 11,
+          "distance": 0.384
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ74",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "question": "What is the official government filing fee in rupees under the Trade Marks Rules, 2017 for a startup e-filing Form TM-A in Class 5?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ75",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "question": "Under the Protection of Plant Varieties and Farmers' Rights Act, 2001, what is the total maximum validity period for trees and vines?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ76",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "question": "What are the seven specific objectives articulated in India's National Intellectual Property Rights Policy, 2016?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough information to identify the seven specific objectives of India's National Intellectual Property Rights Policy, 2016.",
+      "claims": [],
+      "cited_doc_ids": [
+        "doc_ed72d976e3a338a9",
+        "doc_ed72d976e3a338a9",
+        "doc_ed72d976e3a338a9",
+        "doc_ed72d976e3a338a9"
+      ],
+      "cited_sources_pages": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 13,
+          "distance": 0.3707
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 13,
+          "distance": 0.3787
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 20,
+          "distance": 0.3783
+        },
+        {
+          "evidence_id": "E4",
+          "doc_id": "doc_ed72d976e3a338a9",
+          "source": "The Biological Diversity Act, 2002 (As amended by BD (Amendment) Act, 2023) with BD Rules 2024/2025 & ABS Regulations, 2025",
+          "page": 63,
+          "distance": 0.3895
+        }
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "model_declared_insufficient_evidence",
+        "citation_integrity": {
+          "valid": true,
+          "strict_claim_pairing": true,
+          "valid_ids": [],
+          "reason": "model_declared_insufficient_evidence"
+        },
+        "claim_support_summary": {
+          "total_claims": 0,
+          "claims_with_valid_citations": 0,
+          "mean_lexical_grounding_overlap": 0.0,
+          "per_claim": []
+        }
+      }
+    },
+    {
+      "id": "OQ77",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "question": "How does the European Patent Convention Enlarged Board of Appeal interpret Article 53(c) on methods for treatment of the human body by therapy?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "OQ78",
+      "split": "test",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "unanswerable_type": "insufficient_evidence",
+      "question": "What exact Phase III clinical trial application fee is charged under the Sixth Schedule of the New Drugs and Clinical Trials Rules, 2019?",
+      "mode": "insufficient-evidence",
+      "fallback_reason": null,
+      "answer": "The indexed documents do not contain enough relevant information to answer this question reliably. No retrieved passage met the configured relevance threshold. Upload verified domain PDFs or rephrase your query.",
+      "claims": [],
+      "cited_doc_ids": [],
+      "cited_sources_pages": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    }
+  ]
+}

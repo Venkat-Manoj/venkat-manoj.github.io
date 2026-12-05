@@ -21,7 +21,7 @@ function clearChatError() {
   $("#chat-error").hidden = true;
 }
 
-function addChat(role, text, citations = []) {
+function addChat(role, text, citations = [], metaInfo = null) {
   const row = document.createElement("article");
   row.className = `chat-row ${role === "user" ? "user-row" : "bot-row"}`;
 
@@ -34,12 +34,14 @@ function addChat(role, text, citations = []) {
 
   const label = document.createElement("div");
   label.className = "bubble-label";
+  const verificationBadge = metaInfo?.verified ? " · CITATIONS VERIFIED" : "";
   label.textContent =
     role === "user"
       ? "YOUR QUESTION"
-      : "IP-SAKTI SAHAYAK · SOURCE-GROUNDED RESPONSE";
+      : `IP-SAKTI SAHAYAK · SOURCE-GROUNDED RESPONSE${verificationBadge}`;
 
   const paragraph = document.createElement("p");
+  paragraph.style.whiteSpace = "pre-line";
   paragraph.textContent = text;
   bubble.append(label, paragraph);
 
@@ -63,17 +65,23 @@ function addChat(role, text, citations = []) {
       const card = document.createElement("article");
       card.className = `evidence-card ${item.is_demo ? "demo" : ""}`;
 
+      const eidPrefix = item.evidence_id ? `[${item.evidence_id}] ` : "";
       const pageLabel =
         item.page !== null && item.page !== undefined ? `Page ${item.page}` : "Page N/A";
-      const badgeLabel = item.is_demo ? "SAMPLE PRACTICE DATA" : "USER-UPLOADED PDF";
+      const badgeLabel = item.is_demo
+        ? "SAMPLE PRACTICE DATA"
+        : item.source_type === "official-government-pdf"
+          ? "OFFICIAL STATUTE"
+          : "USER-UPLOADED PDF";
+      // ChromaDB cosine distance is a distance metric (lower = closer), never displayed as confidence %.
       const distanceLabel =
         typeof item.distance === "number" ? `Cosine dist: ${item.distance.toFixed(3)}` : "";
 
       card.innerHTML = `
         <div class="evidence-head">
-          <span class="evidence-source">${escapeHTML(item.source || "Unknown document")} · ${escapeHTML(pageLabel)}</span>
+          <span class="evidence-source">${escapeHTML(eidPrefix)}${escapeHTML(item.source || "Unknown document")} · ${escapeHTML(pageLabel)}</span>
           <div class="evidence-meta">
-            ${distanceLabel ? `<span class="evidence-score">${escapeHTML(distanceLabel)}</span>` : ""}
+            ${distanceLabel ? `<span class="evidence-score" title="ChromaDB cosine distance (lower is closer; not a confidence percentage)">${escapeHTML(distanceLabel)}</span>` : ""}
             <span class="evidence-tag">${escapeHTML(badgeLabel)}</span>
           </div>
         </div>
@@ -99,7 +107,7 @@ function addLoadingRow() {
     <div class="bot-avatar">✺</div>
     <div class="chat-bubble">
       <div class="bubble-label">IP-SAKTI SAHAYAK · SEARCHING INDEX</div>
-      <div class="loading-bubble"><span class="spinner"></span><span>Embedding query &amp; retrieving top ChromaDB chunks…</span></div>
+      <div class="loading-bubble"><span class="spinner"></span><span>Running hybrid retrieval &amp; relevance check…</span></div>
     </div>
   `;
   chatStream.append(row);
@@ -115,7 +123,7 @@ async function loadHealth() {
     $("#health-dot").classList.remove("offline");
     $("#health-label").textContent = "INDEX ONLINE";
     $("#kb-llm-mode").textContent = data.groq_enabled
-      ? "Groq + RAG"
+      ? `Groq + ${(data.retrieval_mode || "hybrid").toUpperCase()}`
       : "Retrieval-Only Fallback";
     const modelName = String(data.embedding_model || "all-MiniLM-L6-v2").split("/").pop();
     $("#kb-embed-model").textContent = modelName;
@@ -123,6 +131,21 @@ async function loadHealth() {
     $("#health-dot").classList.add("offline");
     $("#health-label").textContent = "BACKEND OFFLINE";
     $("#kb-llm-mode").textContent = "Offline";
+  }
+}
+
+async function deleteDocument(docId, sourceName) {
+  const statusEl = $("#upload-status");
+  statusEl.classList.remove("is-error");
+  try {
+    const response = await fetch(`/api/sources/${encodeURIComponent(docId)}`, { method: "DELETE" });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.detail || "Delete failed.");
+    statusEl.textContent = `Deleted "${sourceName}" (${payload.deleted_chunks} chunks removed).`;
+    await loadSources();
+  } catch (error) {
+    statusEl.classList.add("is-error");
+    statusEl.textContent = error.message;
   }
 }
 
@@ -145,15 +168,30 @@ async function loadSources() {
             <span class="source-file-icon">▤</span>
             <div>
               <strong>${escapeHTML(source.source)}</strong>
-              <small>${source.chunks} indexed chunk${source.chunks === 1 ? "" : "s"}</small>
+              <small>${source.chunks} chunk${source.chunks === 1 ? "" : "s"}${source.doc_id ? ` · ${escapeHTML(source.doc_id)}` : ""}</small>
             </div>
-            <span class="source-badge ${source.is_demo ? "" : "uploaded"}">${
-              source.is_demo ? "SAMPLE DATA" : "UPLOADED PDF"
-            }</span>
+            <div class="source-actions">
+              <span class="source-badge ${source.is_demo ? "" : "uploaded"}">${
+                source.is_demo
+                  ? "SAMPLE DATA"
+                  : source.source_type === "official-government-pdf"
+                    ? "OFFICIAL STATUTE"
+                    : "UPLOADED PDF"
+              }</span>
+              ${
+                !source.is_demo && source.doc_id
+                  ? `<button type="button" class="source-delete-btn" data-doc-id="${escapeHTML(source.doc_id)}" data-source-name="${escapeHTML(source.source)}">Delete</button>`
+                  : ""
+              }
+            </div>
           </div>`
           )
           .join("")
       : '<div class="source-loading">No indexed sources yet.</div>';
+
+    document.querySelectorAll(".source-delete-btn").forEach((btn) => {
+      btn.addEventListener("click", () => deleteDocument(btn.dataset.docId, btn.dataset.sourceName));
+    });
   } catch (error) {
     $("#source-list").textContent = error.message;
   }
@@ -184,15 +222,23 @@ async function submitQuestion(question) {
     const payload = await response.json();
     loadingRow.remove();
     if (!response.ok) throw new Error(payload.detail || "The retrieval service could not answer.");
-    addChat("assistant", payload.answer || "No response was generated.", payload.citations || []);
-    $("#mode-pill").textContent =
-      payload.mode === "groq-rag-tool-calling" ? "GROQ + RAG" : "RETRIEVAL ONLY";
+
+    const verified = Boolean(payload.citation_verification?.valid);
+    addChat("assistant", payload.answer || "No response was generated.", payload.citations || [], { verified });
+
+    if (payload.mode === "groq-rag-tool-calling") {
+      $("#mode-pill").textContent = "GROQ + RAG";
+    } else if (payload.mode === "insufficient-evidence") {
+      $("#mode-pill").textContent = "INSUFFICIENT EVIDENCE";
+    } else {
+      $("#mode-pill").textContent = "RETRIEVAL ONLY";
+    }
   } catch (error) {
     loadingRow.remove();
     showChatError(error.message || "Unable to reach the IP-SAKTI backend.");
     addChat(
       "assistant",
-      `${error.message} Check that the FastAPI server is running and the RAG dependencies are installed.`
+      `${error.message} Check that the FastAPI backend is running and RAG dependencies are installed.`
     );
     $("#mode-pill").textContent = "SERVICE UNAVAILABLE";
   } finally {
@@ -270,19 +316,23 @@ $("#upload-form").addEventListener("submit", async (event) => {
   const button = $("#upload-button");
   button.disabled = true;
   button.textContent = "Extracting & indexing…";
-  statusEl.textContent =
-    "Reading PDF pages and generating MiniLM embeddings. The first run may download the model.";
+  statusEl.textContent = "Computing SHA-256 fingerprint, extracting PDF pages, and embedding chunks…";
 
   try {
     const form = new FormData();
     form.append("file", file);
-    const response = await fetch("/api/documents/upload", { method: "POST", body: form });
+    const reindex = Boolean($("#reindex-checkbox")?.checked);
+    const response = await fetch(`/api/documents/upload?reindex=${reindex}`, { method: "POST", body: form });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.detail || "Upload failed.");
-    statusEl.textContent = `Indexed ${payload.filename}: ${payload.pages} pages, ${payload.chunks_indexed} chunks. Verify source reliability before use.`;
-    fileInput.value = "";
-    updateSelectedFilePreview(null);
-    await loadSources();
+    if (payload.status === "duplicate") {
+      statusEl.textContent = `Duplicate detected (${payload.filename}, doc_id=${payload.doc_id}): already indexed (${payload.chunks_indexed} chunks). Check "Re-index" to replace.`;
+    } else {
+      statusEl.textContent = `${payload.status === "reindexed" ? "Re-indexed" : "Indexed"} ${payload.filename}: ${payload.pages} pages, ${payload.chunks_indexed} chunks (${payload.doc_id}).`;
+      fileInput.value = "";
+      updateSelectedFilePreview(null);
+      await loadSources();
+    }
   } catch (error) {
     statusEl.classList.add("is-error");
     statusEl.textContent = error.message;

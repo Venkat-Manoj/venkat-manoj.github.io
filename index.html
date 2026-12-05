@@ -596,29 +596,31 @@
             </h3>
 
             <span class="status-badge status-badge--live">
-              Working Demo &middot; GitHub
+              Local Demo &middot; Source on GitHub
             </span>
 
           </div>
 
           <p class="project-card__summary">
-            AI-powered weather intelligence dashboard and early-warning
-            assistant grounded in live meteorological forecasts.
+            AI-powered weather intelligence assistant with live Open-Meteo
+            forecasts, post-generation numeric grounding validation, and an
+            evaluated 6-hour rainfall ML experiment.
           </p>
 
           <p class="project-card__problem">
             <strong>Problem.</strong>
-            Raw forecast metrics are hard to translate into outdoor
-            planning decisions, while ungrounded LLMs hallucinate weather
-            readings and alerts.
+            Raw weather metrics lack planning context, while ungrounded LLMs
+            hallucinate temperatures, wind speeds, and forecast dates.
           </p>
 
           <p class="project-card__contribution">
             <strong>Technical contribution.</strong>
-            Built a FastAPI backend integrating Open-Meteo geocoding and
-            forecasts, an SVG 24-hour temperature/rain chart, 5-day cards,
-            forecast-derived heuristic heads-up signals, and Groq tool
-            calling with deterministic zero-key fallback.
+            Built a FastAPI backend with TTL caching, exponential-backoff
+            retries, in-memory rate limiting, city-selection precedence, numeric
+            grounding verification, Groq tool calling, and a leak-free
+            <code>HistGradientBoosting</code> rainfall experiment
+            (<code>0.8720</code> PR-AUC, <code>0.1002</code> Brier vs.
+            <code>0.5921</code> persistence baseline).
           </p>
 
           <ul class="project-card__tech">
@@ -626,7 +628,7 @@
             <li>FastAPI</li>
             <li>Open-Meteo API</li>
             <li>Groq Tool Calling</li>
-            <li>HTML / CSS / JS</li>
+            <li>Scikit-learn</li>
           </ul>
 
           <p class="project-card__link">
@@ -635,7 +637,23 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              View WeatherGPT on GitHub &rarr;
+              View on GitHub &rarr;
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/WeatherGPT/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Architecture
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/WeatherGPT/ml/reports/experiment_report.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ML Evaluation
             </a>
           </p>
 
@@ -652,46 +670,67 @@
             </h3>
 
             <span class="status-badge status-badge--live">
-              Working Demo &middot; GitHub
+              Local Demo &middot; Source on GitHub
             </span>
 
           </div>
 
           <p class="project-card__summary">
-            RAG-powered Ayurveda intellectual property and regulatory
-            research assistant with page-level provenance and PDF ingestion.
+            Flagship RAG research assistant for Ayurveda IP with Hybrid RRF
+            retrieval, calibrated cosine-distance refusal, and programmatic
+            citation verification.
           </p>
 
           <p class="project-card__problem">
             <strong>Problem.</strong>
-            Navigating Ayurveda patents, TKDL prior-art checks, and ABS
-            rules is error-prone when generic chatbots fabricate legal
-            citations or statutory guidance.
+            Generic LLMs hallucinate patent/TKDL citations and answer
+            out-of-scope regulatory queries instead of refusing safely.
           </p>
 
           <p class="project-card__contribution">
             <strong>Technical contribution.</strong>
-            Implemented a FastAPI RAG pipeline with <code>all-MiniLM-L6-v2</code>
-            embeddings, persistent ChromaDB cosine search, PDF upload and
-            page chunking via <code>pypdf</code>, retrieved source cards,
-            sample-data labeling, and Groq/retrieval-only modes.
+            Indexed <strong>9 authoritative Indian statutes &amp; rules</strong>
+            (<code>1,069</code> chunks) with SHA-256 deduplication and anti-leakage
+            <code>dev/val/test</code> splits (78 queries). Benchmarked Hybrid RRF
+            (<code>0.8810</code> Doc MRR, <code>0.9643</code> Doc Recall@5 vs.
+            <code>0.7976</code> dense MRR), real <code>CrossEncoder</code> reranking
+            (<code>Page R@1: 0.3333 &rarr; 0.4643</code>, <code>Page R@5: 0.7976</code>),
+            val-calibrated refusal (<code>0.8988</code> test balanced accuracy),
+            claim-level <code>[E#]</code> citation verification (<code>0.9750</code>
+            integrity), and a 32-claim human audit.
           </p>
 
           <ul class="project-card__tech">
             <li>Python</li>
             <li>FastAPI</li>
             <li>ChromaDB</li>
-            <li>Sentence Transformers</li>
-            <li>pypdf / Groq</li>
+            <li>MiniLM + BM25 RRF</li>
+            <li>Groq RAG</li>
           </ul>
 
           <p class="project-card__link">
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/main/projects/IP-SAKTI-Sahayak"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak"
               target="_blank"
               rel="noopener noreferrer"
             >
-              View IP-SAKTI Sahayak on GitHub &rarr;
+              View on GitHub &rarr;
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Architecture
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak/backend/evaluation/reports/official_retrieval_report.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              RAG Evaluation
             </a>
           </p>
 
