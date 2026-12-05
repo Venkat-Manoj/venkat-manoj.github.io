@@ -1,11 +1,11 @@
 # Master Verification Report
 
 **Verification date:** 2026-12-05
-**Publication boundary:** No pull request was merged by this work. Portfolio PR #1 was already merged on GitHub before this update; the current portfolio edits are on a new local feature branch and are not published. No paid deployment was started.
+**Publication boundary:** No pull request was merged by this work. Portfolio PR #1 was already merged before this update. Portfolio PR #2 is open from `feature/portfolio-ledgerforge-miniserve` to `main`; its changes are not deployed. No paid deployment was started.
 
 ## Executive status
 
-Phase A engineering changes are complete in reviewable feature branches. Phase B LedgerForge and MiniServe have working implementations, tests, documentation and public GitHub repositories. Container-backed LedgerForge tests could not run because Docker is unavailable. MiniServe ran against a pinned local model on the RTX 5050, but its HTTP generation latency is high and the benchmark was intentionally small. Phase C portfolio and resume artifacts are on the pushed Portfolio feature branch and are awaiting PR review.
+Phase A engineering changes are complete in reviewable feature branches. Phase B LedgerForge and MiniServe have working implementations, tests, documentation and public GitHub repositories. Container-backed LedgerForge tests could not run because Docker is unavailable. MiniServe ran against a pinned local model on the RTX 5050, but its HTTP generation latency is high and the benchmark was intentionally small. Phase C portfolio and resume artifacts are on the pushed Portfolio feature branch in open PR #2; it remains unmerged.
 
 ## Phase A — Existing projects
 
