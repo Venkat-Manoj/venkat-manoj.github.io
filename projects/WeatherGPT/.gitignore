@@ -5,3 +5,7 @@ __pycache__/
 *.py[cod]
 ml/data/
 ml/artifacts/
+ml/mlruns/
+ml/mlartifacts/
+ml/mlflow.db
+ml/mlflow.db-*

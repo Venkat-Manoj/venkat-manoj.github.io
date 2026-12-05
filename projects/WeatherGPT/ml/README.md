@@ -1,24 +1,104 @@
-# WeatherGPT ML Experiment — Short-Term 6-Hour Rainfall Probability
+# WeatherGPT ML Experiment — Short-Term 6-Hour Rainfall Prediction (Tabular + PyTorch LSTM + MLflow)
 
-An optional, standalone ML research module evaluating short-term rainfall probability prediction (`rain_next_6h`: cumulative rainfall > `0.1 mm` over the next 6 hours) using strictly causal historical surface features.
+An isolated, reproducible ML & deep-learning research module evaluating short-term 6-hour rainfall classification (`rain_next_6h`: cumulative precipitation > `0.1 mm` over `(t+1 .. t+6]`) for Hyderabad, India, using strictly causal historical surface weather observations.
 
-## Pipeline Files
+---
 
-- `collect_data.py`: Downloads historical hourly weather observations from the **Open-Meteo Historical Weather Archive API** (CC BY 4.0) for Hyderabad (`17.3850°N, 78.4867°E`, `2023-01-01` to `2025-12-31`).
-- `preprocess.py`: Sorts timestamps chronologically, applies bounded causal-only forward-fill (`ffill(limit=3)`, never backward-fill), and builds the future 6h binary target.
-- `features.py`: Computes strictly causal lag/rolling features (`precip_lag_1h`, `precip_roll_3h/6h/24h`, 3h humidity/pressure/temp deltas, dewpoint depression, cyclic hour/month features) and enforces a chronological `70% / 15% / 15%` split with a 6-hour embargo gap (`assert_chronological_no_leakage`).
-- `train.py`: Trains and evaluates **Persistence Baseline**, **Logistic Regression**, and **HistGradientBoostingClassifier** on the held-out chronological test set.
-- `evaluate.py`: Computes Precision, Recall, F1 (at validation-tuned threshold), PR-AUC, Brier Score, and Expected Calibration Error (ECE).
-- `predict.py`: Standalone CLI/module inference helper over saved `joblib` artifacts (isolated from the live WeatherGPT forecast endpoint).
+## 1. Problem Statement
 
-## Reproduce Experiment
+Given hourly surface weather measurements observed up to timestamp `t`, predict whether cumulative rainfall over the next 6 hours `(t+1 .. t+6]` exceeds `0.1 mm`. Because rainfall onset is moderately imbalanced (~25.6% positive overall, ~34.3% in the held-out monsoon/late-2025 test period), models must balance recall and precision without temporal data leakage.
+
+## 2. Dataset Description and Source
+
+- **Source:** Open-Meteo Historical Weather Archive API (CC BY 4.0) for Hyderabad (`17.3850°N, 78.4867°E`), downloaded via `collect_data.py`.
+- **File:** `data/hyderabad_hourly_2023_2025.csv` (SHA-256: `12c50ebb951a54175fd411216a847df595645b613695461b5b92072909eb0086`).
+- **Raw / Cleaned Rows:** `26,304` raw hourly rows (`2023-01-01` to `2025-12-31`) -> `26,298` after target horizon trimming (`0` missing cells before causal fill) -> `26,275` rows after 24h rolling/lag feature warm-up (`0` non-1h gaps).
+- **Target:** `rain_next_6h` (`1` if sum of precipitation over `t+1..t+6` > `0.1 mm`, else `0`).
+
+## 3. Architecture
+
+- **Tabular Pipeline (`train.py`, `preprocess.py`, `features.py`, `evaluate.py`):**
+  - `PersistenceBaseline`: predicts empirical training probability conditioned on `precip_roll_6h > 0.1 mm`.
+  - `LogisticRegression`: `StandardScaler` + L2 logistic regression (`C=1.0, max_iter=1000`).
+  - `HistGradientBoostingClassifier`: `max_iter=200, max_depth=5, learning_rate=0.05, min_samples_leaf=30`.
+- **Deep Learning Sequence Pipeline (`lstm_train.py`):**
+  - `RainfallLSTM`: 2-layer `nn.LSTM(input_size=20, hidden_size=64, num_layers=2, dropout=0.3, batch_first=True)` -> `LayerNorm(64)` -> `Dropout(0.3)` -> `Linear(64 -> 32)` -> `ReLU` -> `Dropout(0.2)` -> `Linear(32 -> 1)` logit.
+  - Consumes contiguous 24-hour causal windows `(batch, 24, 20)` ending at prediction time `t`.
+- **Experiment Tracking (`mlflow_tracking.py`):**
+  - Logs parameters, split ranges, dataset SHA-256, epoch-level curves, validation/test metrics, serialized models, and evaluation reports to local MLflow (`WeatherGPT-Rainfall-Prediction`).
+
+## 4. Methodology
+
+- **Strictly Causal Feature Engineering (`20` features):** Surface observations at `<= t` (`temperature_2m`, `relative_humidity_2m`, `dew_point_2m`, `dewpoint_depression_c`, `surface_pressure`, `cloud_cover`, `wind_speed_10m`, `precipitation`), lags/rolling sums (`precip_lag_1h`, `precip_roll_3h/6h/24h`, `cloud_roll_6h`), 3h deltas (`humidity_change_3h`, `pressure_change_3h`, `temp_change_3h`), and cyclic time encodings (`hour_sin/cos`, `month_sin/cos`).
+- **Leak-Free Scaling & Imbalance Handling:** `StandardScaler` is fit **only** on the training split. Class imbalance in the LSTM is handled via training-only `BCEWithLogitsLoss(pos_weight=3.0487)` (`n_neg / n_pos` in training sequences).
+- **Optimization & Early Stopping:** `AdamW(lr=1e-3, weight_decay=1e-4)`, `ReduceLROnPlateau(factor=0.5, patience=3)`, gradient norm clipping (`1.0`), early stopping on validation loss (`patience=7`, `max_epochs=40`), restoring the best validation-loss checkpoint (`epoch 3` out of `10` executed).
+- **Threshold Selection & Single Test Evaluation:** Probability threshold maximizing F1 is selected on the **validation split only** (`select_best_f1_threshold`), and the final model is evaluated **once** on the untouched chronological test set.
+
+## 5. Train / Validation / Test Strategy
+
+- **Chronological 70% / 15% / 15% Split with 6-Hour Embargo (`embargo_hours=6`):**
+  - **Tabular Train / Val / Test:** `18,392` / `3,935` / `3,936` rows.
+  - **LSTM 24h Sequences (built independently within each split; zero boundary crossing):**
+    - Train: `18,369` windows (`2023-01-02 22:00:00` to `2025-02-06 06:00:00`, positive rate `0.2470`)
+    - Validation: `3,912` windows (`2025-02-07 12:00:00` to `2025-07-20 11:00:00`, positive rate `0.2140`)
+    - Test: `3,913` windows (`2025-07-21 17:00:00` to `2025-12-31 17:00:00`, positive rate `0.3430`)
+
+## 6. Reproduction Commands
 
 From `projects/WeatherGPT/ml`:
 
 ```bash
-pip install scikit-learn pandas numpy joblib requests
+pip install -r requirements.txt
 python collect_data.py
 python train.py
+python lstm_train.py
+python mlflow_tracking.py
 ```
 
-Outputs are saved to `reports/experiment_report.json` and `reports/experiment_report.md`.
+### Run Automated Tests
+
+From `projects/WeatherGPT/backend`:
+
+```bash
+pytest -v
+```
+
+### Open MLflow UI
+
+From `projects/WeatherGPT/ml` (Windows PowerShell):
+
+```powershell
+$env:MLFLOW_ALLOW_FILE_STORE="true"
+python -m mlflow ui --backend-store-uri ./mlruns --port 5000
+```
+
+## 7. Evaluation Metrics
+
+- Classification: Accuracy, Precision, Recall, F1 (at validation-tuned threshold), ROC-AUC, PR-AUC, Confusion Matrix (`TN, FP, FN, TP`).
+- Calibration: Brier Score and Expected Calibration Error (ECE, 5 uniform bins).
+
+## 8. Actual Results
+
+### Sequence-Aligned Held-Out Test Comparison (`n = 3,913`, positive support `= 1,342`)
+
+| Model | Val Thresh | Accuracy | Precision | Recall | F1 | ROC-AUC | PR-AUC | Brier | ECE |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Persistence Baseline | 0.150 | 0.7938 | 0.6983 | 0.7019 | 0.7001 | 0.7718 | 0.5924 | 0.1607 | 0.0386 |
+| Logistic Regression | 0.350 | 0.8331 | 0.7074 | 0.8756 | 0.7826 | 0.9256 | 0.8595 | 0.1097 | 0.0566 |
+| HistGradientBoosting | 0.300 | 0.8375 | 0.7091 | 0.8920 | 0.7901 | 0.9339 | 0.8730 | **0.0993** | **0.0259** |
+| **PyTorch LSTM (24h seq)** | **0.600** | **0.8418** | **0.7096** | **0.9121** | **0.7982** | **0.9362** | **0.8739** | 0.1184 | 0.1705 |
+
+- **Full-split tabular report (`n = 3,936`, `reports/experiment_report.json`):** HistGradientBoosting F1 `0.7905`, Precision `0.7089`, Recall `0.8932`, PR-AUC `0.8720`, Brier `0.1002`; Logistic Regression F1 `0.7818`, Precision `0.7067`, Recall `0.8748`, PR-AUC `0.8588`.
+- **LSTM Confusion Matrix (held-out test):** `TN=2070, FP=501, FN=118, TP=1224`.
+- **LSTM Training Runtime:** `24.16s` (`10` epochs run, best validation loss at epoch `3`) on CPU (`seed=42`).
+- **MLflow Verification (`reports/mlflow_verification.json`):** Experiment `WeatherGPT-Rainfall-Prediction` (`id=223511762440683053`), `3` verified `FINISHED` runs (`Logistic_Regression`, `HistGradientBoosting`, `PyTorch_LSTM_24h`).
+
+## 9. Limitations
+
+- **Calibration shift under `pos_weight`:** Training the LSTM with `pos_weight=3.0487` improves recall (`0.9121`) and F1 (`0.7982`), but shifts raw predicted probabilities upward, worsening Brier (`0.1184`) and ECE (`0.1705`) relative to `HistGradientBoosting` (`Brier=0.0993`, `ECE=0.0259`). Post-hoc temperature/Platt scaling on validation logits would be needed before using raw LSTM probabilities as calibrated risk estimates.
+- **Single-city reanalysis data:** Trained solely on Hyderabad ERA5-derived Open-Meteo archive data without radar or upper-air soundings; does not replace live NWP forecasts.
+
+## 10. Hardware and Package Versions
+
+- **OS / CPU:** `Windows-11-10.0.26300-SP0` · 16 logical CPU cores · CUDA available: `False` (`cpu`)
+- **Packages:** Python `3.13.13`, PyTorch `2.14.0+cpu`, MLflow `3.18.0`, scikit-learn `1.9.1`, pandas `2.3.3`, numpy `2.5.2`, matplotlib `3.11.2`, joblib `1.6.0`
