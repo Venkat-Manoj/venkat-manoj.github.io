@@ -10,13 +10,13 @@
 
 ## Held-Out Test Set Retrieval Comparison (top_k=5)
 
-| Configuration | Chunks | Doc R@1 | Doc R@5 | Doc MRR | Page R@1 | Page R@5 | Page MRR | Page nDCG@5 | Reranker Used | Test Time (s) | Mean ms/q |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| Baseline A — Dense (MiniLM-L6-v2, 1100/160) | 1069 | 0.7143 | 0.8929 | 0.7976 | 0.2500 | 0.5476 | 0.3554 | 0.3966 | No | 4.458 | 111.45 |
-| Baseline B — BM25 Lexical (1100/160) | 1069 | 0.7857 | 0.9643 | 0.8601 | 0.5357 | 0.7857 | 0.6560 | 0.6886 | No | 5.416 | 135.4 |
-| Improved C — Hybrid RRF (Dense + BM25, 1100/160) | 1069 | 0.8214 | 0.9643 | 0.8810 | 0.3333 | 0.7619 | 0.5327 | 0.5788 | No | 5.001 | 125.03 |
-| Chunk Variant D — Hybrid RRF (600/100) | 1898 | 0.7857 | 0.9286 | 0.8512 | 0.3571 | 0.7857 | 0.5071 | 0.5751 | No | 4.995 | 124.88 |
-| Reranked E — Hybrid RRF + CrossEncoder (1100/160) | 1069 | 0.7857 | 0.9286 | 0.8452 | 0.4643 | 0.7976 | 0.6161 | 0.6430 | Yes (`cross-encoder/ms-marco-MiniLM-L-6-v2`) | 142.717 | 3567.93 |
+| Configuration | Chunks | Doc R@1 | Doc R@3 | Doc R@5 | Doc MRR | Page R@1 | Page R@3 | Page R@5 | Page MRR | Page nDCG@5 | Reranker Used | Test Time (s) | Mean ms/q |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| Baseline A — Dense (MiniLM-L6-v2, 1100/160) | 1069 | 0.7143 | 0.8929 | 0.8929 | 0.7976 | 0.2500 | 0.4048 | 0.5476 | 0.3554 | 0.3966 | No | 4.458 | 111.45 |
+| Baseline B — BM25 Lexical (1100/160) | 1069 | 0.7857 | 0.9286 | 0.9643 | 0.8601 | 0.5357 | 0.7500 | 0.7857 | 0.6560 | 0.6886 | No | 5.416 | 135.4 |
+| Improved C — Hybrid RRF (Dense + BM25, 1100/160) | 1069 | 0.8214 | 0.9643 | 0.9643 | 0.8810 | 0.3333 | 0.7143 | 0.7619 | 0.5327 | 0.5788 | No | 5.001 | 125.03 |
+| Chunk Variant D — Hybrid RRF (600/100) | 1898 | 0.7857 | 0.9286 | 0.9286 | 0.8512 | 0.3571 | 0.5357 | 0.7857 | 0.5071 | 0.5751 | No | 4.995 | 124.88 |
+| Reranked E — Hybrid RRF + CrossEncoder (1100/160) | 1069 | 0.7857 | 0.9286 | 0.9286 | 0.8452 | 0.4643 | 0.6786 | 0.7976 | 0.6161 | 0.6430 | Yes (`cross-encoder/ms-marco-MiniLM-L-6-v2`) | 142.717 | 3567.93 |
 
 ## Val-Calibrated Thresholds & Held-Out Test Refusal Performance
 

@@ -183,6 +183,7 @@ def _evaluate_split_against_collection(
                 "mrr": round(d_mrr, 4),
                 "ndcg_at_5": round(d_ndcg, 4),
                 "page_recall_at_1": round(p_r1, 4) if p_r1 is not None else None,
+                "page_recall_at_3": round(p_r3, 4) if p_r3 is not None else None,
                 "page_recall_at_5": round(p_r5, 4) if p_r5 is not None else None,
                 "page_mrr": round(p_mrr, 4) if p_mrr is not None else None,
             })
@@ -504,16 +505,16 @@ def render_official_markdown_report(report: dict[str, Any]) -> str:
         "",
         "## Held-Out Test Set Retrieval Comparison (top_k=5)",
         "",
-        "| Configuration | Chunks | Doc R@1 | Doc R@5 | Doc MRR | Page R@1 | Page R@5 | Page MRR | Page nDCG@5 | Reranker Used | Test Time (s) | Mean ms/q |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|",
+        "| Configuration | Chunks | Doc R@1 | Doc R@3 | Doc R@5 | Doc MRR | Page R@1 | Page R@3 | Page R@5 | Page MRR | Page nDCG@5 | Reranker Used | Test Time (s) | Mean ms/q |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|",
     ]
     for res in report["results"]:
         cfg = res["config"]
         m = res["metrics"]
         lines.append(
             f"| {cfg['name']} | {cfg['indexed_chunks']} | "
-            f"{m['recall_at_1']:.4f} | {m['recall_at_5']:.4f} | {m['mrr']:.4f} | "
-            f"{m['page_recall_at_1']:.4f} | {m['page_recall_at_5']:.4f} | {m['page_mrr']:.4f} | {m['page_ndcg_at_5']:.4f} | "
+            f"{m['recall_at_1']:.4f} | {m['recall_at_3']:.4f} | {m['recall_at_5']:.4f} | {m['mrr']:.4f} | "
+            f"{m['page_recall_at_1']:.4f} | {m['page_recall_at_3']:.4f} | {m['page_recall_at_5']:.4f} | {m['page_mrr']:.4f} | {m['page_ndcg_at_5']:.4f} | "
             f"{'Yes (`' + cfg['reranker_metadata']['model'] + '`)' if cfg['reranker_actually_used'] else 'No'} | "
             f"{res['runtime_seconds']} | {m['mean_query_ms']} |"
         )
