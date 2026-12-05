@@ -131,6 +131,10 @@
               <small id="drop-subtitle">Maximum 15 MB · selectable text PDFs only</small>
               <input id="pdf-file" name="file" type="file" accept="application/pdf,.pdf">
             </label>
+            <label class="reindex-toggle">
+              <input id="reindex-checkbox" type="checkbox">
+              <span>Re-index if identical SHA-256 already exists</span>
+            </label>
             <button id="upload-button" class="upload-button" type="submit">Index selected document <span>↗</span></button>
           </form>
           <div id="upload-status" class="upload-status" aria-live="polite"></div>

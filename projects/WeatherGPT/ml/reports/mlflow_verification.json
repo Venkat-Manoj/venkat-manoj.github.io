@@ -1,0 +1,45 @@
+{
+  "generated_at_utc": "2026-12-05T08:16:29.986375+00:00",
+  "tracking_uri": "file:///C:/Users/venka/.gemini/antigravity/scratch/venkat-manoj.github.io/projects/WeatherGPT/ml/mlruns",
+  "experiment_name": "WeatherGPT-Rainfall-Prediction",
+  "experiment_id": "223511762440683053",
+  "verified_run_count": 3,
+  "runs": [
+    {
+      "run_id": "127886c21ddd48d8b3ced58c3fd0914f",
+      "run_name": "Logistic_Regression",
+      "status": "FINISHED",
+      "model_family": "LogisticRegression",
+      "test_f1": 0.7818,
+      "test_pr_auc": 0.8588,
+      "test_roc_auc": 0.9246,
+      "test_brier_score": 0.1105,
+      "training_seconds": 0.0895,
+      "artifact_count": 1
+    },
+    {
+      "run_id": "9aa2fbdd21a444d8ab8157fce0791174",
+      "run_name": "HistGradientBoosting",
+      "status": "FINISHED",
+      "model_family": "HistGradientBoostingClassifier",
+      "test_f1": 0.7905,
+      "test_pr_auc": 0.872,
+      "test_roc_auc": 0.933,
+      "test_brier_score": 0.1002,
+      "training_seconds": 0.5318,
+      "artifact_count": 1
+    },
+    {
+      "run_id": "16f7b8234ae14a30ad96bb5f82394075",
+      "run_name": "PyTorch_LSTM_24h",
+      "status": "FINISHED",
+      "model_family": "RainfallLSTM",
+      "test_f1": 0.7982,
+      "test_pr_auc": 0.8739,
+      "test_roc_auc": 0.9362,
+      "test_brier_score": 0.1184,
+      "training_seconds": 30.365,
+      "artifact_count": 2
+    }
+  ]
+}

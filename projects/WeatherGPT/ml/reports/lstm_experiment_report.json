@@ -1,0 +1,380 @@
+{
+  "generated_at_utc": "2026-12-05T08:01:06.060418+00:00",
+  "dataset": "hyderabad_hourly_2023_2025.csv",
+  "dataset_sha256": "12c50ebb951a54171f1e476e130b5422a6690574889bfba7e91a2e9dc10b7feb",
+  "location": "Hyderabad, India (17.3850\u00b0N, 78.4867\u00b0E)",
+  "target": "rain_next_6h (cumulative precipitation > 0.1 mm in next 6 hours)",
+  "preprocessing": {
+    "initial_rows": 26304,
+    "rows_after_cleaning": 26298,
+    "dropped_rows": 6,
+    "missing_cells_before_causal_ffill": 0,
+    "horizon_hours": 6,
+    "rain_threshold_mm": 0.1,
+    "positive_rate": 0.2562
+  },
+  "model_config": {
+    "architecture": "RainfallLSTM",
+    "seq_len": 24,
+    "input_size": 20,
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "max_epochs": 40,
+    "early_stopping_patience": 7,
+    "loss": "BCEWithLogitsLoss(pos_weight=neg/pos)",
+    "pos_weight": 3.0487,
+    "seed": 42
+  },
+  "training_summary": {
+    "device": "cpu",
+    "pos_weight": 3.0487,
+    "epochs_executed": 10,
+    "best_epoch": 3,
+    "best_val_loss": 0.566488,
+    "best_val_pr_auc": 0.7064,
+    "training_seconds": 24.158,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.589219,
+        "val_loss": 0.568742,
+        "val_pr_auc": 0.6819,
+        "lr": 0.001
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.503887,
+        "val_loss": 0.576835,
+        "val_pr_auc": 0.6753,
+        "lr": 0.001
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.484043,
+        "val_loss": 0.566488,
+        "val_pr_auc": 0.7064,
+        "lr": 0.001
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.464721,
+        "val_loss": 0.582351,
+        "val_pr_auc": 0.6937,
+        "lr": 0.001
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.450608,
+        "val_loss": 0.576973,
+        "val_pr_auc": 0.7086,
+        "lr": 0.001
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.427932,
+        "val_loss": 0.603111,
+        "val_pr_auc": 0.6893,
+        "lr": 0.001
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.41439,
+        "val_loss": 0.654771,
+        "val_pr_auc": 0.6831,
+        "lr": 0.0005
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.385458,
+        "val_loss": 0.666247,
+        "val_pr_auc": 0.6923,
+        "lr": 0.0005
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.362569,
+        "val_loss": 0.688514,
+        "val_pr_auc": 0.6712,
+        "lr": 0.0005
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.352657,
+        "val_loss": 0.758539,
+        "val_pr_auc": 0.6748,
+        "lr": 0.0005
+      }
+    ]
+  },
+  "validation_metrics": {
+    "threshold": 0.6,
+    "accuracy": 0.8188,
+    "precision": 0.5495,
+    "recall": 0.8483,
+    "f1": 0.667,
+    "roc_auc": 0.9055,
+    "pr_auc": 0.7064,
+    "brier_score": 0.1379,
+    "expected_calibration_error": 0.2068,
+    "confusion_matrix": {
+      "tn": 2493,
+      "fp": 582,
+      "fn": 127,
+      "tp": 710
+    },
+    "calibration_bins": [
+      {
+        "mean_predicted_prob": 0.0154,
+        "observed_fraction": 0.011
+      },
+      {
+        "mean_predicted_prob": 0.3014,
+        "observed_fraction": 0.116
+      },
+      {
+        "mean_predicted_prob": 0.5226,
+        "observed_fraction": 0.1663
+      },
+      {
+        "mean_predicted_prob": 0.6922,
+        "observed_fraction": 0.4024
+      },
+      {
+        "mean_predicted_prob": 0.9066,
+        "observed_fraction": 0.7085
+      }
+    ],
+    "positive_support": 837,
+    "total_samples": 3912
+  },
+  "splits": {
+    "tabular_train_rows": 18392,
+    "tabular_val_rows": 3935,
+    "tabular_test_rows": 3936,
+    "lstm_train_sequences": 18369,
+    "lstm_train_range": [
+      "2023-01-02 22:00:00",
+      "2025-02-06 06:00:00"
+    ],
+    "lstm_train_positive_rate": 0.247,
+    "lstm_val_sequences": 3912,
+    "lstm_val_range": [
+      "2025-02-07 12:00:00",
+      "2025-07-20 11:00:00"
+    ],
+    "lstm_val_positive_rate": 0.214,
+    "lstm_test_sequences": 3913,
+    "lstm_test_range": [
+      "2025-07-21 17:00:00",
+      "2025-12-31 17:00:00"
+    ],
+    "lstm_test_positive_rate": 0.343,
+    "embargo_hours": 6
+  },
+  "lstm_test_metrics": {
+    "threshold": 0.6,
+    "accuracy": 0.8418,
+    "precision": 0.7096,
+    "recall": 0.9121,
+    "f1": 0.7982,
+    "roc_auc": 0.9362,
+    "pr_auc": 0.8739,
+    "brier_score": 0.1184,
+    "expected_calibration_error": 0.1705,
+    "confusion_matrix": {
+      "tn": 2070,
+      "fp": 501,
+      "fn": 118,
+      "tp": 1224
+    },
+    "calibration_bins": [
+      {
+        "mean_predicted_prob": 0.0222,
+        "observed_fraction": 0.0162
+      },
+      {
+        "mean_predicted_prob": 0.2974,
+        "observed_fraction": 0.0913
+      },
+      {
+        "mean_predicted_prob": 0.5071,
+        "observed_fraction": 0.233
+      },
+      {
+        "mean_predicted_prob": 0.7018,
+        "observed_fraction": 0.43
+      },
+      {
+        "mean_predicted_prob": 0.9158,
+        "observed_fraction": 0.8214
+      }
+    ],
+    "positive_support": 1342,
+    "total_samples": 3913
+  },
+  "aligned_test_comparison": {
+    "Persistence Baseline": {
+      "threshold": 0.15,
+      "accuracy": 0.7938,
+      "precision": 0.6983,
+      "recall": 0.7019,
+      "f1": 0.7001,
+      "roc_auc": 0.7718,
+      "pr_auc": 0.5924,
+      "brier_score": 0.1607,
+      "expected_calibration_error": 0.0386,
+      "confusion_matrix": {
+        "tn": 2164,
+        "fp": 407,
+        "fn": 400,
+        "tp": 942
+      },
+      "calibration_bins": [
+        {
+          "mean_predicted_prob": 0.1075,
+          "observed_fraction": 0.156
+        },
+        {
+          "mean_predicted_prob": 0.6697,
+          "observed_fraction": 0.6983
+        }
+      ],
+      "positive_support": 1342,
+      "total_samples": 3913
+    },
+    "Logistic Regression": {
+      "threshold": 0.35,
+      "accuracy": 0.8331,
+      "precision": 0.7074,
+      "recall": 0.8756,
+      "f1": 0.7826,
+      "roc_auc": 0.9256,
+      "pr_auc": 0.8595,
+      "brier_score": 0.1097,
+      "expected_calibration_error": 0.0566,
+      "confusion_matrix": {
+        "tn": 2085,
+        "fp": 486,
+        "fn": 167,
+        "tp": 1175
+      },
+      "calibration_bins": [
+        {
+          "mean_predicted_prob": 0.0307,
+          "observed_fraction": 0.0336
+        },
+        {
+          "mean_predicted_prob": 0.3071,
+          "observed_fraction": 0.2992
+        },
+        {
+          "mean_predicted_prob": 0.4999,
+          "observed_fraction": 0.553
+        },
+        {
+          "mean_predicted_prob": 0.691,
+          "observed_fraction": 0.8517
+        },
+        {
+          "mean_predicted_prob": 0.9037,
+          "observed_fraction": 0.962
+        }
+      ],
+      "positive_support": 1342,
+      "total_samples": 3913
+    },
+    "HistGradientBoosting": {
+      "threshold": 0.3,
+      "accuracy": 0.8375,
+      "precision": 0.7091,
+      "recall": 0.892,
+      "f1": 0.7901,
+      "roc_auc": 0.9339,
+      "pr_auc": 0.873,
+      "brier_score": 0.0993,
+      "expected_calibration_error": 0.0259,
+      "confusion_matrix": {
+        "tn": 2080,
+        "fp": 491,
+        "fn": 145,
+        "tp": 1197
+      },
+      "calibration_bins": [
+        {
+          "mean_predicted_prob": 0.036,
+          "observed_fraction": 0.0319
+        },
+        {
+          "mean_predicted_prob": 0.2913,
+          "observed_fraction": 0.3205
+        },
+        {
+          "mean_predicted_prob": 0.5015,
+          "observed_fraction": 0.516
+        },
+        {
+          "mean_predicted_prob": 0.7047,
+          "observed_fraction": 0.7709
+        },
+        {
+          "mean_predicted_prob": 0.9015,
+          "observed_fraction": 0.9168
+        }
+      ],
+      "positive_support": 1342,
+      "total_samples": 3913
+    },
+    "PyTorch LSTM (24h seq)": {
+      "threshold": 0.6,
+      "accuracy": 0.8418,
+      "precision": 0.7096,
+      "recall": 0.9121,
+      "f1": 0.7982,
+      "roc_auc": 0.9362,
+      "pr_auc": 0.8739,
+      "brier_score": 0.1184,
+      "expected_calibration_error": 0.1705,
+      "confusion_matrix": {
+        "tn": 2070,
+        "fp": 501,
+        "fn": 118,
+        "tp": 1224
+      },
+      "calibration_bins": [
+        {
+          "mean_predicted_prob": 0.0222,
+          "observed_fraction": 0.0162
+        },
+        {
+          "mean_predicted_prob": 0.2974,
+          "observed_fraction": 0.0913
+        },
+        {
+          "mean_predicted_prob": 0.5071,
+          "observed_fraction": 0.233
+        },
+        {
+          "mean_predicted_prob": 0.7018,
+          "observed_fraction": 0.43
+        },
+        {
+          "mean_predicted_prob": 0.9158,
+          "observed_fraction": 0.8214
+        }
+      ],
+      "positive_support": 1342,
+      "total_samples": 3913
+    }
+  },
+  "environment": {
+    "python": "3.13.13",
+    "torch": "2.14.0+cpu",
+    "cuda_available": false,
+    "device_used": "cpu"
+  }
+}

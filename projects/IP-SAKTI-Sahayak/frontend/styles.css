@@ -615,6 +615,38 @@ body {
 .upload-button:disabled { opacity: .65; cursor: wait; }
 .upload-button span { margin-left: 6px; font-size: 15px; }
 
+.reindex-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  font-size: 10px;
+  color: #d6e2d7;
+  cursor: pointer;
+}
+
+.source-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.source-delete-btn {
+  border: 1px solid #d9c4be;
+  background: #fbf1ef;
+  color: var(--red);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.source-delete-btn:hover {
+  background: #f6e0db;
+}
+
 .upload-status { font-size: 10px; color: #d9e5d5; line-height: 1.5; margin-top: 9px; }
 .upload-status.is-error { color: #ffd0c4; }
 

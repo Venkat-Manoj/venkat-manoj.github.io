@@ -3,3 +3,9 @@
 __pycache__/
 .pytest_cache/
 *.py[cod]
+ml/data/
+ml/artifacts/
+ml/mlruns/
+ml/mlartifacts/
+ml/mlflow.db
+ml/mlflow.db-*

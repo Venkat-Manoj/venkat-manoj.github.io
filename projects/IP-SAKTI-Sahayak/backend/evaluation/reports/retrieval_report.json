@@ -1,0 +1,3556 @@
+{
+  "generated_at": "2026-12-04T11:57:20.650693+00:00",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dataset_count": 36,
+  "answerable_count": 27,
+  "unanswerable_count": 9,
+  "threshold_evaluated": 0.55,
+  "runtime_env": {
+    "python": "3.13.13",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "results": [
+    {
+      "config": {
+        "name": "Baseline A \u2014 Dense (MiniLM-L6-v2, 1100/160)",
+        "mode": "dense",
+        "chunk_size": 1100,
+        "overlap": 160,
+        "use_reranker_requested": false,
+        "reranker_actually_used": false,
+        "top_k": 5,
+        "threshold_used": 0.55,
+        "indexed_chunks": 6
+      },
+      "metrics": {
+        "recall_at_1": 0.7778,
+        "recall_at_3": 0.9259,
+        "recall_at_5": 0.9815,
+        "mrr": 0.9148,
+        "ndcg_at_5": 0.9216,
+        "refusal_accuracy": 0.5556,
+        "answerable_queries": 27,
+        "unanswerable_queries": 9
+      },
+      "calibration": {
+        "recommended_threshold": 0.45,
+        "best_balanced_accuracy": 0.7963,
+        "answerable_distance_range": [
+          0.0436,
+          0.5073
+        ],
+        "unanswerable_distance_range": [
+          0.3426,
+          0.9885
+        ],
+        "sweep": [
+          {
+            "threshold": 0.45,
+            "answerable_pass_rate": 0.8148,
+            "refusal_accuracy": 0.7778,
+            "balanced_accuracy": 0.7963
+          },
+          {
+            "threshold": 0.5,
+            "answerable_pass_rate": 0.9259,
+            "refusal_accuracy": 0.6667,
+            "balanced_accuracy": 0.7963
+          },
+          {
+            "threshold": 0.55,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.6,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.65,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.7,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.75,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.8,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.85,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.9,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.4444,
+            "balanced_accuracy": 0.7222
+          },
+          {
+            "threshold": 0.95,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.2222,
+            "balanced_accuracy": 0.6111
+          }
+        ]
+      },
+      "runtime_seconds": 5.804,
+      "per_query": [
+        {
+          "id": "Q01",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1228,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q02",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1506,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.2109,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1494,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.3996,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4669,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.2633,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.3848,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4887,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6309
+        },
+        {
+          "id": "Q10",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4125,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.2915,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.1383,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.323,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6309
+        },
+        {
+          "id": "Q14",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.3647,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.2607,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q16",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.3375,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q17",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.29,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q18",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.339,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q19",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.0436,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q20",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.4876,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_abs_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6309
+        },
+        {
+          "id": "Q21",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.5016,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q22",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.5073,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q23",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2447,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8772
+        },
+        {
+          "id": "Q24",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2607,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.5,
+          "mrr": 0.2,
+          "ndcg_at_5": 0.2372
+        },
+        {
+          "id": "Q25",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1891,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q26",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1901,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8772
+        },
+        {
+          "id": "Q27",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1638,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q28",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9368,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q29",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.8903,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q30",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9465,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q31",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9512,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q32",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9885,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q33",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.3426,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ]
+        },
+        {
+          "id": "Q34",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.5169,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_abs_guidance"
+          ]
+        },
+        {
+          "id": "Q35",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4731,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_patent_guidance"
+          ]
+        },
+        {
+          "id": "Q36",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4455,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip"
+          ]
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "Baseline B \u2014 BM25 Lexical (1100/160)",
+        "mode": "bm25",
+        "chunk_size": 1100,
+        "overlap": 160,
+        "use_reranker_requested": false,
+        "reranker_actually_used": false,
+        "top_k": 5,
+        "threshold_used": 0.55,
+        "indexed_chunks": 6
+      },
+      "metrics": {
+        "recall_at_1": 0.8704,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.9815,
+        "ndcg_at_5": 0.9863,
+        "refusal_accuracy": 0.5556,
+        "answerable_queries": 27,
+        "unanswerable_queries": 9
+      },
+      "calibration": {
+        "recommended_threshold": 0.45,
+        "best_balanced_accuracy": 0.7963,
+        "answerable_distance_range": [
+          0.0436,
+          0.5073
+        ],
+        "unanswerable_distance_range": [
+          0.3426,
+          0.9885
+        ],
+        "sweep": [
+          {
+            "threshold": 0.45,
+            "answerable_pass_rate": 0.8148,
+            "refusal_accuracy": 0.7778,
+            "balanced_accuracy": 0.7963
+          },
+          {
+            "threshold": 0.5,
+            "answerable_pass_rate": 0.9259,
+            "refusal_accuracy": 0.6667,
+            "balanced_accuracy": 0.7963
+          },
+          {
+            "threshold": 0.55,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.6,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.65,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.7,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.75,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.8,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.85,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.9,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.4444,
+            "balanced_accuracy": 0.7222
+          },
+          {
+            "threshold": 0.95,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.3333,
+            "balanced_accuracy": 0.6667
+          }
+        ]
+      },
+      "runtime_seconds": 0.51,
+      "per_query": [
+        {
+          "id": "Q01",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1228,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q02",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1506,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.2109,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1494,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.3996,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4669,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_abs_guidance",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.2633,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.3848,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4887,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q10",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4125,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6309
+        },
+        {
+          "id": "Q11",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.2915,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.1383,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.323,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.3647,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_abs_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.2607,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q16",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.3375,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q17",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.29,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q18",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.339,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q19",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.0436,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q20",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.4876,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q21",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.5016,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q22",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.5073,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q23",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2447,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q24",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2607,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q25",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1891,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q26",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1901,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q27",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1638,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_abs_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q28",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9664,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q29",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.8903,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q30",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9465,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q31",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": null,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q32",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9885,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q33",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.3426,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance"
+          ]
+        },
+        {
+          "id": "Q34",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.5169,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_abs_guidance"
+          ]
+        },
+        {
+          "id": "Q35",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4731,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance"
+          ]
+        },
+        {
+          "id": "Q36",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4455,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip"
+          ]
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "Improved C \u2014 Hybrid RRF (Dense + BM25, 1100/160)",
+        "mode": "hybrid",
+        "chunk_size": 1100,
+        "overlap": 160,
+        "use_reranker_requested": false,
+        "reranker_actually_used": false,
+        "top_k": 5,
+        "threshold_used": 0.55,
+        "indexed_chunks": 6
+      },
+      "metrics": {
+        "recall_at_1": 0.8519,
+        "recall_at_3": 0.9815,
+        "recall_at_5": 1.0,
+        "mrr": 0.9568,
+        "ndcg_at_5": 0.9704,
+        "refusal_accuracy": 0.5556,
+        "answerable_queries": 27,
+        "unanswerable_queries": 9
+      },
+      "calibration": {
+        "recommended_threshold": 0.45,
+        "best_balanced_accuracy": 0.7963,
+        "answerable_distance_range": [
+          0.0436,
+          0.5073
+        ],
+        "unanswerable_distance_range": [
+          0.3426,
+          0.9885
+        ],
+        "sweep": [
+          {
+            "threshold": 0.45,
+            "answerable_pass_rate": 0.8148,
+            "refusal_accuracy": 0.7778,
+            "balanced_accuracy": 0.7963
+          },
+          {
+            "threshold": 0.5,
+            "answerable_pass_rate": 0.9259,
+            "refusal_accuracy": 0.6667,
+            "balanced_accuracy": 0.7963
+          },
+          {
+            "threshold": 0.55,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.6,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.65,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.7,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.75,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.8,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.85,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.9,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.4444,
+            "balanced_accuracy": 0.7222
+          },
+          {
+            "threshold": 0.95,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.2222,
+            "balanced_accuracy": 0.6111
+          }
+        ]
+      },
+      "runtime_seconds": 0.488,
+      "per_query": [
+        {
+          "id": "Q01",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1228,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q02",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1506,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.2109,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1494,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.3996,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4669,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.2633,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.3848,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4887,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_abs_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q10",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4125,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.2915,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.1383,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.323,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.3647,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.2607,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q16",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.3375,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q17",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.29,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q18",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.339,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q19",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.0436,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q20",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.4876,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6309
+        },
+        {
+          "id": "Q21",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.5016,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q22",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.5073,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q23",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2447,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q24",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2607,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "mrr": 0.3333,
+          "ndcg_at_5": 0.5706
+        },
+        {
+          "id": "Q25",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1891,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q26",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1901,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q27",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1638,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q28",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9368,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q29",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.8903,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q30",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9465,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q31",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9512,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q32",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9885,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q33",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.3426,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip"
+          ]
+        },
+        {
+          "id": "Q34",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.5169,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_abs_guidance"
+          ]
+        },
+        {
+          "id": "Q35",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4731,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance"
+          ]
+        },
+        {
+          "id": "Q36",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4455,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip"
+          ]
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "Chunk Variant D \u2014 Hybrid RRF (220/40)",
+        "mode": "hybrid",
+        "chunk_size": 220,
+        "overlap": 40,
+        "use_reranker_requested": false,
+        "reranker_actually_used": false,
+        "top_k": 5,
+        "threshold_used": 0.55,
+        "indexed_chunks": 12
+      },
+      "metrics": {
+        "recall_at_1": 0.8889,
+        "recall_at_3": 0.963,
+        "recall_at_5": 1.0,
+        "mrr": 0.9815,
+        "ndcg_at_5": 0.9825,
+        "refusal_accuracy": 0.5556,
+        "answerable_queries": 27,
+        "unanswerable_queries": 9
+      },
+      "calibration": {
+        "recommended_threshold": 0.5,
+        "best_balanced_accuracy": 0.8333,
+        "answerable_distance_range": [
+          0.0478,
+          0.4908
+        ],
+        "unanswerable_distance_range": [
+          0.3085,
+          0.9346
+        ],
+        "sweep": [
+          {
+            "threshold": 0.45,
+            "answerable_pass_rate": 0.8519,
+            "refusal_accuracy": 0.7778,
+            "balanced_accuracy": 0.8148
+          },
+          {
+            "threshold": 0.5,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.6667,
+            "balanced_accuracy": 0.8333
+          },
+          {
+            "threshold": 0.55,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.6,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.65,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.7,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.75,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.8,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.85,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.4444,
+            "balanced_accuracy": 0.7222
+          },
+          {
+            "threshold": 0.9,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.2222,
+            "balanced_accuracy": 0.6111
+          },
+          {
+            "threshold": 0.95,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.0,
+            "balanced_accuracy": 0.5
+          }
+        ]
+      },
+      "runtime_seconds": 0.608,
+      "per_query": [
+        {
+          "id": "Q01",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1053,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q02",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.155,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.2378,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.16,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.4297,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.412,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.174,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.2722,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4887,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_abs_guidance",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q10",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.309,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.3059,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.1379,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.3122,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.3857,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.3165,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q16",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.4174,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q17",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.2736,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q18",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.3916,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q19",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.0478,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q20",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.4713,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q21",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.4908,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q22",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.4738,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q23",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2438,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q24",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2592,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6509
+        },
+        {
+          "id": "Q25",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.172,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q26",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2253,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8772
+        },
+        {
+          "id": "Q27",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.152,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q28",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9346,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q29",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.8487,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q30",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.8568,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q31",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.8696,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q32",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9185,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q33",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.3429,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ]
+        },
+        {
+          "id": "Q34",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.5192,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_abs_guidance"
+          ]
+        },
+        {
+          "id": "Q35",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4581,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip"
+          ]
+        },
+        {
+          "id": "Q36",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.3085,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip"
+          ]
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "Optional E \u2014 Hybrid RRF + CrossEncoder (1100/160)",
+        "mode": "hybrid",
+        "chunk_size": 1100,
+        "overlap": 160,
+        "use_reranker_requested": true,
+        "reranker_actually_used": false,
+        "top_k": 5,
+        "threshold_used": 0.55,
+        "indexed_chunks": 6
+      },
+      "metrics": {
+        "recall_at_1": 0.8519,
+        "recall_at_3": 0.9815,
+        "recall_at_5": 1.0,
+        "mrr": 0.9568,
+        "ndcg_at_5": 0.9704,
+        "refusal_accuracy": 0.5556,
+        "answerable_queries": 27,
+        "unanswerable_queries": 9
+      },
+      "calibration": {
+        "recommended_threshold": 0.45,
+        "best_balanced_accuracy": 0.7963,
+        "answerable_distance_range": [
+          0.0436,
+          0.5073
+        ],
+        "unanswerable_distance_range": [
+          0.3426,
+          0.9885
+        ],
+        "sweep": [
+          {
+            "threshold": 0.45,
+            "answerable_pass_rate": 0.8148,
+            "refusal_accuracy": 0.7778,
+            "balanced_accuracy": 0.7963
+          },
+          {
+            "threshold": 0.5,
+            "answerable_pass_rate": 0.9259,
+            "refusal_accuracy": 0.6667,
+            "balanced_accuracy": 0.7963
+          },
+          {
+            "threshold": 0.55,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.6,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.65,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.7,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.75,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.8,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.85,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.5556,
+            "balanced_accuracy": 0.7778
+          },
+          {
+            "threshold": 0.9,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.4444,
+            "balanced_accuracy": 0.7222
+          },
+          {
+            "threshold": 0.95,
+            "answerable_pass_rate": 1.0,
+            "refusal_accuracy": 0.2222,
+            "balanced_accuracy": 0.6111
+          }
+        ]
+      },
+      "runtime_seconds": 0.963,
+      "per_query": [
+        {
+          "id": "Q01",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1228,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q02",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1506,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.2109,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.1494,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "patent",
+          "answerable": true,
+          "best_distance": 0.3996,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4669,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.2633,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.3848,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4887,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_patent_guidance",
+            "demo_abs_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q10",
+          "category": "traditional_knowledge_tkdl",
+          "answerable": true,
+          "best_distance": 0.4125,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.2915,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.1383,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.323,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "trademark",
+          "answerable": true,
+          "best_distance": 0.3647,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.2607,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q16",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.3375,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q17",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.29,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q18",
+          "category": "abs",
+          "answerable": true,
+          "best_distance": 0.339,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q19",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.0436,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q20",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.4876,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_abs_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6309
+        },
+        {
+          "id": "Q21",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.5016,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_abs_guidance",
+            "demo_trademark_guidance",
+            "demo_patent_guidance"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q22",
+          "category": "regulatory",
+          "answerable": true,
+          "best_distance": 0.5073,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip",
+            "demo_patent_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q23",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2447,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q24",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.2607,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_abs_guidance",
+            "demo_traditional_knowledge",
+            "demo_ayurveda_ip"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "mrr": 0.3333,
+          "ndcg_at_5": 0.5706
+        },
+        {
+          "id": "Q25",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1891,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_ayurveda_ip",
+            "demo_regulatory_guidance",
+            "demo_patent_guidance",
+            "demo_trademark_guidance",
+            "demo_traditional_knowledge"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q26",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1901,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_patent_guidance",
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q27",
+          "category": "multi_passage",
+          "answerable": true,
+          "best_distance": 0.1638,
+          "sufficient_evidence": true,
+          "retrieved_doc_ids": [
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip",
+            "demo_trademark_guidance",
+            "demo_patent_guidance",
+            "demo_abs_guidance"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "Q28",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9368,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q29",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.8903,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q30",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9465,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q31",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9512,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q32",
+          "category": "out_of_scope",
+          "answerable": false,
+          "best_distance": 0.9885,
+          "sufficient_evidence": false,
+          "refused_correctly": true,
+          "filtered_doc_ids": []
+        },
+        {
+          "id": "Q33",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.3426,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance",
+            "demo_trademark_guidance",
+            "demo_ayurveda_ip"
+          ]
+        },
+        {
+          "id": "Q34",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.5169,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_abs_guidance"
+          ]
+        },
+        {
+          "id": "Q35",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4731,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_patent_guidance",
+            "demo_regulatory_guidance"
+          ]
+        },
+        {
+          "id": "Q36",
+          "category": "insufficient_evidence",
+          "answerable": false,
+          "best_distance": 0.4455,
+          "sufficient_evidence": true,
+          "refused_correctly": false,
+          "filtered_doc_ids": [
+            "demo_traditional_knowledge",
+            "demo_regulatory_guidance",
+            "demo_ayurveda_ip"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Venkat Manoj — AI/ML &amp; Generative AI Engineer (in training)</title>
+  <title>Venkat Manoj — Applied AI/ML &amp; Backend Engineering</title>
 
   <meta
     name="description"
-    content="Portfolio of Venkat Manoj, a B.Tech CSE student at CVR College of Engineering building toward AI/ML and Generative AI engineering. Projects in predictive modeling and thermal-aware AI infrastructure."
+    content="Portfolio of Venkat Manoj, a B.Tech CSE student building applied ML, deep learning, retrieval systems, and reliable backend software."
   />
 
   <meta name="author" content="Venkat Manoj" />
@@ -23,7 +23,7 @@
 
   <meta
     property="og:description"
-    content="B.Tech CSE student at CVR College of Engineering, building toward AI/ML and Generative AI engineering. See projects, skills, and coursework."
+    content="B.Tech CSE student at CVR College of Engineering building applied ML, deep learning, retrieval systems, and backend applications."
   />
 
   <!-- Correct GitHub Pages URL -->
@@ -32,7 +32,6 @@
     content="https://venkat-manoj.github.io/"
   />
 
-  <meta property="og:image" content="og-image.png" />
 
   <meta
     name="twitter:card"
@@ -163,16 +162,15 @@
 
 
         <p class="hero__title">
-          Aspiring AI/ML Engineer, building toward Generative AI
+          Applied AI/ML & Backend Engineering
         </p>
 
 
         <p class="hero__intro">
-          I train models, not just run notebooks. Right now that means
-          grinding data-science fundamentals, shipping small end-to-end
-          ML projects, and figuring out how generative systems actually
-          work under the hood — with the goal of doing this professionally
-          at a company that builds real AI infrastructure.
+          I build and evaluate end-to-end software across applied machine learning,
+          time-series deep learning, retrieval-augmented generation, and local
+          AI infrastructure. My projects emphasize reproducible experiments,
+          tested APIs, and clear reporting of limitations.
         </p>
 
 
@@ -480,6 +478,18 @@
             </li>
 
             <li class="skill-chip skill-chip--used">
+              Scikit-learn
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              PyTorch
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              MLflow
+            </li>
+
+            <li class="skill-chip skill-chip--used">
               Matplotlib
             </li>
 
@@ -506,12 +516,16 @@
 
           <ul class="skill-list">
 
-            <li class="skill-chip skill-chip--learning">
-              LLM concepts
+            <li class="skill-chip skill-chip--used">
+              Retrieval-Augmented Generation
             </li>
 
-            <li class="skill-chip skill-chip--learning">
-              Generative AI systems
+            <li class="skill-chip skill-chip--used">
+              Dense + lexical retrieval
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              Evaluation and citation checks
             </li>
 
           </ul>
@@ -552,8 +566,16 @@
 
           <ul class="skill-list">
 
-            <li class="skill-chip skill-chip--learning">
+            <li class="skill-chip skill-chip--used">
               Git / GitHub
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              Pytest / automated testing
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              FastAPI
             </li>
 
           </ul>
@@ -596,29 +618,32 @@
             </h3>
 
             <span class="status-badge status-badge--live">
-              Working Demo &middot; GitHub
+              Local Demo &middot; Source on GitHub
             </span>
 
           </div>
 
           <p class="project-card__summary">
-            AI-powered weather intelligence dashboard and early-warning
-            assistant grounded in live meteorological forecasts.
+            AI-powered weather intelligence assistant with live Open-Meteo
+            forecasts, post-generation numeric grounding validation, and an
+            evaluated 6-hour rainfall ML experiment.
           </p>
 
           <p class="project-card__problem">
             <strong>Problem.</strong>
-            Raw forecast metrics are hard to translate into outdoor
-            planning decisions, while ungrounded LLMs hallucinate weather
-            readings and alerts.
+            Raw weather metrics lack planning context, while ungrounded LLMs
+            hallucinate temperatures, wind speeds, and forecast dates.
           </p>
 
           <p class="project-card__contribution">
             <strong>Technical contribution.</strong>
-            Built a FastAPI backend integrating Open-Meteo geocoding and
-            forecasts, an SVG 24-hour temperature/rain chart, 5-day cards,
-            forecast-derived heuristic heads-up signals, and Groq tool
-            calling with deterministic zero-key fallback.
+            Built a FastAPI backend with TTL caching, exponential-backoff
+            retries, in-memory rate limiting, city-selection precedence, numeric
+            grounding verification, Groq tool calling, and a leak-free
+            <code>HistGradientBoosting</code> rainfall experiment
+            (<code>0.8720</code> PR-AUC vs. <code>0.5921</code> persistence
+            on the tabular experiment). A separate sequence-aligned LSTM reached
+            <code>0.7982</code> F1; calibration limitations are documented.
           </p>
 
           <ul class="project-card__tech">
@@ -626,7 +651,7 @@
             <li>FastAPI</li>
             <li>Open-Meteo API</li>
             <li>Groq Tool Calling</li>
-            <li>HTML / CSS / JS</li>
+            <li>Scikit-learn</li>
           </ul>
 
           <p class="project-card__link">
@@ -635,7 +660,23 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              View WeatherGPT on GitHub &rarr;
+              View on GitHub &rarr;
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/main/projects/WeatherGPT/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Architecture
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/main/projects/WeatherGPT/ml/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ML Evaluation
             </a>
           </p>
 
@@ -652,37 +693,41 @@
             </h3>
 
             <span class="status-badge status-badge--live">
-              Working Demo &middot; GitHub
+              Local Demo &middot; Source on GitHub
             </span>
 
           </div>
 
           <p class="project-card__summary">
-            RAG-powered Ayurveda intellectual property and regulatory
-            research assistant with page-level provenance and PDF ingestion.
+            Flagship RAG research assistant for Ayurveda IP with Hybrid RRF
+            retrieval, calibrated cosine-distance refusal, and programmatic
+            citation verification.
           </p>
 
           <p class="project-card__problem">
             <strong>Problem.</strong>
-            Navigating Ayurveda patents, TKDL prior-art checks, and ABS
-            rules is error-prone when generic chatbots fabricate legal
-            citations or statutory guidance.
+            Generic LLMs hallucinate patent/TKDL citations and answer
+            out-of-scope regulatory queries instead of refusing safely.
           </p>
 
           <p class="project-card__contribution">
             <strong>Technical contribution.</strong>
-            Implemented a FastAPI RAG pipeline with <code>all-MiniLM-L6-v2</code>
-            embeddings, persistent ChromaDB cosine search, PDF upload and
-            page chunking via <code>pypdf</code>, retrieved source cards,
-            sample-data labeling, and Groq/retrieval-only modes.
+            Indexed <strong>9 official Indian statutes and rules</strong>
+            (<code>1,069</code> chunks) and evaluated 78 leak-checked queries.
+            Hybrid RRF reached <code>0.8810</code> document MRR; CrossEncoder
+            reranking raised page Recall@1 from <code>0.3333</code> to
+            <code>0.4643</code> at <code>3.57 s/query</code> on the test host.
+            Citation integrity checks are paired with a separate 32-claim manual
+            audit: <code>20 supported</code>, <code>9 partially supported</code>,
+            and <code>3 unsupported</code> claims.
           </p>
 
           <ul class="project-card__tech">
             <li>Python</li>
             <li>FastAPI</li>
             <li>ChromaDB</li>
-            <li>Sentence Transformers</li>
-            <li>pypdf / Groq</li>
+            <li>MiniLM + BM25 RRF</li>
+            <li>Groq RAG</li>
           </ul>
 
           <p class="project-card__link">
@@ -691,7 +736,23 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              View IP-SAKTI Sahayak on GitHub &rarr;
+              View on GitHub &rarr;
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/main/projects/IP-SAKTI-Sahayak/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Architecture
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/main/projects/IP-SAKTI-Sahayak/backend/evaluation/reports/official_retrieval_report.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              RAG Evaluation
             </a>
           </p>
 
@@ -742,11 +803,19 @@
 
           <p class="project-card__link">
             <a
-              href="https://github.com/Venkat-Manoj/zepto-capstone"
+              href="https://github.com/Venkat-Manoj/zepto-capstone/tree/main"
               target="_blank"
               rel="noopener noreferrer"
             >
-              View zepto-capstone on GitHub &rarr;
+              View on GitHub &rarr;
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/zepto-capstone/blob/main/analytics/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Analytics and results
             </a>
           </p>
 
@@ -759,7 +828,7 @@
           <div class="project-card__top">
 
             <h3 class="project-card__title">
-              NOVA
+              JARVIS
             </h3>
 
             <span class="status-badge status-badge--progress">
@@ -769,8 +838,8 @@
           </div>
 
           <p class="project-card__summary">
-            Local-first AI assistant uniting CLI and PySide6 desktop GUI
-            with model routing, approval gates, and 86 registered tools.
+            Private local-first desktop assistant with model routing,
+            risk-tiered approvals, and guarded computer-operation tools.
           </p>
 
           <p class="project-card__problem">
@@ -799,6 +868,39 @@
             Local desktop repository (private) &mdash; <a href="https://github.com/Venkat-Manoj" target="_blank" rel="noopener noreferrer">GitHub profile &rarr;</a>
           </p>
 
+        </article>
+
+
+        <!-- MODELGATE -->
+        <article class="project-card">
+          <div class="project-card__top">
+            <h3 class="project-card__title">ModelGate</h3>
+            <span class="status-badge status-badge--live">Public Engineering MVP</span>
+          </div>
+          <p class="project-card__summary">
+            FastAPI AI gateway exposing an OpenAI-style chat API with provider routing,
+            bounded retries, circuit breaking, authentication, and observability.
+          </p>
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Local model integrations need predictable failure handling and a narrow,
+            testable service boundary.
+          </p>
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Implemented async provider adapters, timeouts, one-hop fallback, per-key
+            rate limits, Prometheus metrics, and privacy-conscious SQLite audit metadata.
+            This is a local MVP; streaming is explicitly unsupported and deployment is
+            not verified.
+          </p>
+          <ul class="project-card__tech">
+            <li>Python</li><li>FastAPI</li><li>Async HTTP</li><li>SQLite</li><li>Prometheus</li>
+          </ul>
+          <p class="project-card__link">
+            <a href="https://github.com/Venkat-Manoj/ModelGate" target="_blank" rel="noopener noreferrer">
+              View ModelGate on GitHub &rarr;
+            </a>
+          </p>
         </article>
 
 
@@ -908,18 +1010,17 @@
       <ul class="achievement-list">
 
 
-        <!-- IEEE 2ND PRIZE -->
+        <!-- IEEE YESIST NODEGRID AI RUNNER-UP -->
         <li class="achievement-item">
 
           <div>
 
             <h3 class="achievement-item__title">
-              2nd Prize — IEEE
+              Runner-up — NodeGrid AI, IEEE YESIST 2026
             </h3>
 
             <p class="achievement-item__desc">
-              Secured 2nd prize in an IEEE event/competition and received
-              a certificate recognizing the achievement.
+              Recognized in the IC Track at CIENCIA 2K26.
             </p>
 
           </div>

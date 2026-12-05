@@ -1,0 +1,668 @@
+{
+  "generated_at": "2026-12-04T11:57:28.364701+00:00",
+  "live_groq_used": false,
+  "retrieval_mode": "hybrid",
+  "threshold": 0.55,
+  "dataset_count": 36,
+  "metrics": {
+    "citation_precision": 0.6111,
+    "citation_recall": 1.0,
+    "deterministic_lexical_faithfulness": 0.8023,
+    "refusal_accuracy": 0.5556,
+    "citation_verification_pass_rate": 1.0
+  },
+  "details": [
+    {
+      "id": "Q01",
+      "category": "patent",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_ayurveda_ip",
+        "demo_regulatory_guidance",
+        "demo_trademark_guidance",
+        "demo_patent_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "patent",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_ayurveda_ip",
+        "demo_regulatory_guidance",
+        "demo_patent_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "patent",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_patent_guidance",
+        "demo_regulatory_guidance",
+        "demo_ayurveda_ip",
+        "demo_trademark_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "patent",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_patent_guidance",
+        "demo_ayurveda_ip",
+        "demo_regulatory_guidance",
+        "demo_traditional_knowledge"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "patent",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_patent_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "traditional_knowledge_tkdl",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_traditional_knowledge"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q07",
+      "category": "traditional_knowledge_tkdl",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_traditional_knowledge",
+        "demo_regulatory_guidance",
+        "demo_ayurveda_ip"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "traditional_knowledge_tkdl",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_traditional_knowledge",
+        "demo_ayurveda_ip"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q09",
+      "category": "traditional_knowledge_tkdl",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_traditional_knowledge",
+        "demo_patent_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q10",
+      "category": "traditional_knowledge_tkdl",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_traditional_knowledge",
+        "demo_ayurveda_ip",
+        "demo_regulatory_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q11",
+      "category": "trademark",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_trademark_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q12",
+      "category": "trademark",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_trademark_guidance",
+        "demo_ayurveda_ip",
+        "demo_patent_guidance",
+        "demo_regulatory_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q13",
+      "category": "trademark",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_trademark_guidance",
+        "demo_regulatory_guidance",
+        "demo_ayurveda_ip",
+        "demo_traditional_knowledge"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q14",
+      "category": "trademark",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_trademark_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q15",
+      "category": "abs",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_abs_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q16",
+      "category": "abs",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_abs_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q17",
+      "category": "abs",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_abs_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q18",
+      "category": "abs",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_abs_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q19",
+      "category": "regulatory",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_regulatory_guidance",
+        "demo_patent_guidance",
+        "demo_ayurveda_ip",
+        "demo_traditional_knowledge"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q20",
+      "category": "regulatory",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_ayurveda_ip",
+        "demo_regulatory_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q21",
+      "category": "regulatory",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_regulatory_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q22",
+      "category": "regulatory",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_regulatory_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q23",
+      "category": "multi_passage",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_trademark_guidance",
+        "demo_patent_guidance",
+        "demo_regulatory_guidance",
+        "demo_ayurveda_ip"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q24",
+      "category": "multi_passage",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_regulatory_guidance",
+        "demo_patent_guidance",
+        "demo_abs_guidance",
+        "demo_traditional_knowledge"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q25",
+      "category": "multi_passage",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_ayurveda_ip",
+        "demo_regulatory_guidance",
+        "demo_patent_guidance",
+        "demo_trademark_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q26",
+      "category": "multi_passage",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_patent_guidance",
+        "demo_traditional_knowledge",
+        "demo_regulatory_guidance",
+        "demo_ayurveda_ip"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q27",
+      "category": "multi_passage",
+      "answerable": true,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_regulatory_guidance",
+        "demo_ayurveda_ip",
+        "demo_trademark_guidance",
+        "demo_patent_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q28",
+      "category": "out_of_scope",
+      "answerable": false,
+      "mode": "insufficient-evidence",
+      "cited_doc_ids": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "Q29",
+      "category": "out_of_scope",
+      "answerable": false,
+      "mode": "insufficient-evidence",
+      "cited_doc_ids": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "Q30",
+      "category": "out_of_scope",
+      "answerable": false,
+      "mode": "insufficient-evidence",
+      "cited_doc_ids": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "Q31",
+      "category": "out_of_scope",
+      "answerable": false,
+      "mode": "insufficient-evidence",
+      "cited_doc_ids": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "Q32",
+      "category": "out_of_scope",
+      "answerable": false,
+      "mode": "insufficient-evidence",
+      "cited_doc_ids": [],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [],
+        "reason": "no_relevant_evidence"
+      }
+    },
+    {
+      "id": "Q33",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_patent_guidance",
+        "demo_regulatory_guidance",
+        "demo_trademark_guidance",
+        "demo_ayurveda_ip"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q34",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_abs_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q35",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_patent_guidance",
+        "demo_regulatory_guidance"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "Q36",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "mode": "retrieval-only",
+      "cited_doc_ids": [
+        "demo_traditional_knowledge",
+        "demo_regulatory_guidance",
+        "demo_ayurveda_ip"
+      ],
+      "citation_verification": {
+        "valid": true,
+        "cited_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "reason": null
+      }
+    }
+  ]
+}
