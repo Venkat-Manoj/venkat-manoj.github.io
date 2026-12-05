@@ -214,6 +214,8 @@ Evaluated on real **Open-Meteo Historical Weather Archive** hourly observations 
 | Logistic Regression | 0.350 | 0.7067 | 0.8748 | 0.7818 | 0.8588 | 0.1105 | 0.0552 |
 | HistGradientBoostingClassifier | 0.300 | 0.7089 | 0.8932 | 0.7905 | 0.8720 | 0.1002 | 0.0257 |
 
+A separate **sequence-aligned** comparison uses the 3,913 examples for which both the 24-hour LSTM windows and tabular baselines have valid inputs. On this same held-out set, HistGradientBoosting scored F1 `0.7901`, ROC-AUC `0.9339`, PR-AUC `0.8730`, Brier `0.0993`, and ECE `0.0259`; the PyTorch LSTM scored F1 `0.7982`, ROC-AUC `0.9362`, PR-AUC `0.8739`, Brier `0.1184`, and ECE `0.1705`. The LSTM improves F1 slightly but its raw probabilities are less calibrated; it is an offline experiment and does not drive live forecasts. See [`ml/README.md`](ml/README.md).
+
 ---
 
 ## 14. Design Decisions and Trade-offs

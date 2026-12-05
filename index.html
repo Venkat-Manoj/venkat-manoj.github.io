@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Venkat Manoj — AI/ML &amp; Generative AI Engineer (in training)</title>
+  <title>Venkat Manoj — Applied AI/ML &amp; Backend Engineering</title>
 
   <meta
     name="description"
-    content="Portfolio of Venkat Manoj, a B.Tech CSE student at CVR College of Engineering building toward AI/ML and Generative AI engineering. Projects in predictive modeling and thermal-aware AI infrastructure."
+    content="Portfolio of Venkat Manoj, a B.Tech CSE student building applied ML, deep learning, retrieval systems, and reliable backend software."
   />
 
   <meta name="author" content="Venkat Manoj" />
@@ -23,7 +23,7 @@
 
   <meta
     property="og:description"
-    content="B.Tech CSE student at CVR College of Engineering, building toward AI/ML and Generative AI engineering. See projects, skills, and coursework."
+    content="B.Tech CSE student at CVR College of Engineering building applied ML, deep learning, retrieval systems, and backend applications."
   />
 
   <!-- Correct GitHub Pages URL -->
@@ -163,16 +163,15 @@
 
 
         <p class="hero__title">
-          Aspiring AI/ML Engineer, building toward Generative AI
+          Applied AI/ML & Backend Engineering
         </p>
 
 
         <p class="hero__intro">
-          I train models, not just run notebooks. Right now that means
-          grinding data-science fundamentals, shipping small end-to-end
-          ML projects, and figuring out how generative systems actually
-          work under the hood — with the goal of doing this professionally
-          at a company that builds real AI infrastructure.
+          I build and evaluate end-to-end software across applied machine learning,
+          time-series deep learning, retrieval-augmented generation, and local
+          AI infrastructure. My projects emphasize reproducible experiments,
+          tested APIs, and clear reporting of limitations.
         </p>
 
 
@@ -480,6 +479,18 @@
             </li>
 
             <li class="skill-chip skill-chip--used">
+              Scikit-learn
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              PyTorch
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              MLflow
+            </li>
+
+            <li class="skill-chip skill-chip--used">
               Matplotlib
             </li>
 
@@ -506,12 +517,16 @@
 
           <ul class="skill-list">
 
-            <li class="skill-chip skill-chip--learning">
-              LLM concepts
+            <li class="skill-chip skill-chip--used">
+              Retrieval-Augmented Generation
             </li>
 
-            <li class="skill-chip skill-chip--learning">
-              Generative AI systems
+            <li class="skill-chip skill-chip--used">
+              Dense + lexical retrieval
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              Evaluation and citation checks
             </li>
 
           </ul>
@@ -552,8 +567,16 @@
 
           <ul class="skill-list">
 
-            <li class="skill-chip skill-chip--learning">
+            <li class="skill-chip skill-chip--used">
               Git / GitHub
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              Pytest / automated testing
+            </li>
+
+            <li class="skill-chip skill-chip--used">
+              FastAPI
             </li>
 
           </ul>
@@ -619,8 +642,9 @@
             retries, in-memory rate limiting, city-selection precedence, numeric
             grounding verification, Groq tool calling, and a leak-free
             <code>HistGradientBoosting</code> rainfall experiment
-            (<code>0.8720</code> PR-AUC, <code>0.1002</code> Brier vs.
-            <code>0.5921</code> persistence baseline).
+            (<code>0.8720</code> PR-AUC vs. <code>0.5921</code> persistence
+            on the tabular experiment). A separate sequence-aligned LSTM reached
+            <code>0.7982</code> F1; calibration limitations are documented.
           </p>
 
           <ul class="project-card__tech">
@@ -633,7 +657,7 @@
 
           <p class="project-card__link">
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/main/projects/WeatherGPT"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/integration/resume-portfolio-2026-12/projects/WeatherGPT"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -641,7 +665,7 @@
             </a>
             &nbsp;&middot;&nbsp;
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/WeatherGPT/README.md"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/integration/resume-portfolio-2026-12/projects/WeatherGPT/README.md"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -649,7 +673,7 @@
             </a>
             &nbsp;&middot;&nbsp;
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/WeatherGPT/ml/reports/experiment_report.md"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/integration/resume-portfolio-2026-12/projects/WeatherGPT/ml/README.md"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -689,15 +713,14 @@
 
           <p class="project-card__contribution">
             <strong>Technical contribution.</strong>
-            Indexed <strong>9 authoritative Indian statutes &amp; rules</strong>
-            (<code>1,069</code> chunks) with SHA-256 deduplication and anti-leakage
-            <code>dev/val/test</code> splits (78 queries). Benchmarked Hybrid RRF
-            (<code>0.8810</code> Doc MRR, <code>0.9643</code> Doc Recall@5 vs.
-            <code>0.7976</code> dense MRR), real <code>CrossEncoder</code> reranking
-            (<code>Page R@1: 0.3333 &rarr; 0.4643</code>, <code>Page R@5: 0.7976</code>),
-            val-calibrated refusal (<code>0.8988</code> test balanced accuracy),
-            claim-level <code>[E#]</code> citation verification (<code>0.9750</code>
-            integrity), and a 32-claim human audit.
+            Indexed <strong>9 official Indian statutes and rules</strong>
+            (<code>1,069</code> chunks) and evaluated 78 leak-checked queries.
+            Hybrid RRF reached <code>0.8810</code> document MRR; CrossEncoder
+            reranking raised page Recall@1 from <code>0.3333</code> to
+            <code>0.4643</code> at <code>3.57 s/query</code> on the test host.
+            Citation integrity checks are paired with a separate 32-claim manual
+            audit: <code>20 supported</code>, <code>9 partially supported</code>,
+            and <code>3 unsupported</code> claims.
           </p>
 
           <ul class="project-card__tech">
@@ -710,7 +733,7 @@
 
           <p class="project-card__link">
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/integration/resume-portfolio-2026-12/projects/IP-SAKTI-Sahayak"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -718,7 +741,7 @@
             </a>
             &nbsp;&middot;&nbsp;
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak/README.md"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/integration/resume-portfolio-2026-12/projects/IP-SAKTI-Sahayak/README.md"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -726,7 +749,7 @@
             </a>
             &nbsp;&middot;&nbsp;
             <a
-              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/major-project-quality-upgrade/projects/IP-SAKTI-Sahayak/backend/evaluation/reports/official_retrieval_report.md"
+              href="https://github.com/Venkat-Manoj/venkat-manoj.github.io/blob/integration/resume-portfolio-2026-12/projects/IP-SAKTI-Sahayak/backend/evaluation/reports/official_retrieval_report.md"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -781,11 +804,19 @@
 
           <p class="project-card__link">
             <a
-              href="https://github.com/Venkat-Manoj/zepto-capstone"
+              href="https://github.com/Venkat-Manoj/zepto-capstone/tree/integration/resume-zepto-2026-12"
               target="_blank"
               rel="noopener noreferrer"
             >
-              View zepto-capstone on GitHub &rarr;
+              View Zepto integration branch &rarr;
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a
+              href="https://github.com/Venkat-Manoj/zepto-capstone/blob/integration/resume-zepto-2026-12/analytics/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Analytics and results
             </a>
           </p>
 
@@ -798,7 +829,7 @@
           <div class="project-card__top">
 
             <h3 class="project-card__title">
-              NOVA
+              JARVIS
             </h3>
 
             <span class="status-badge status-badge--progress">
@@ -808,8 +839,8 @@
           </div>
 
           <p class="project-card__summary">
-            Local-first AI assistant uniting CLI and PySide6 desktop GUI
-            with model routing, approval gates, and 86 registered tools.
+            Private local-first desktop assistant with model routing,
+            risk-tiered approvals, and guarded computer-operation tools.
           </p>
 
           <p class="project-card__problem">
@@ -838,6 +869,39 @@
             Local desktop repository (private) &mdash; <a href="https://github.com/Venkat-Manoj" target="_blank" rel="noopener noreferrer">GitHub profile &rarr;</a>
           </p>
 
+        </article>
+
+
+        <!-- MODELGATE -->
+        <article class="project-card">
+          <div class="project-card__top">
+            <h3 class="project-card__title">ModelGate</h3>
+            <span class="status-badge status-badge--live">Public Engineering MVP</span>
+          </div>
+          <p class="project-card__summary">
+            FastAPI AI gateway exposing an OpenAI-style chat API with provider routing,
+            bounded retries, circuit breaking, authentication, and observability.
+          </p>
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Local model integrations need predictable failure handling and a narrow,
+            testable service boundary.
+          </p>
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Implemented async provider adapters, timeouts, one-hop fallback, per-key
+            rate limits, Prometheus metrics, and privacy-conscious SQLite audit metadata.
+            This is a local MVP; streaming is explicitly unsupported and deployment is
+            not verified.
+          </p>
+          <ul class="project-card__tech">
+            <li>Python</li><li>FastAPI</li><li>Async HTTP</li><li>SQLite</li><li>Prometheus</li>
+          </ul>
+          <p class="project-card__link">
+            <a href="https://github.com/Venkat-Manoj/ModelGate" target="_blank" rel="noopener noreferrer">
+              View ModelGate on GitHub &rarr;
+            </a>
+          </p>
         </article>
 
 
@@ -947,18 +1011,17 @@
       <ul class="achievement-list">
 
 
-        <!-- IEEE 2ND PRIZE -->
+        <!-- IEEE YESIST NODEGRID AI RUNNER-UP -->
         <li class="achievement-item">
 
           <div>
 
             <h3 class="achievement-item__title">
-              2nd Prize — IEEE
+              Runner-up — NodeGrid AI, IEEE YESIST 2026
             </h3>
 
             <p class="achievement-item__desc">
-              Secured 2nd prize in an IEEE event/competition and received
-              a certificate recognizing the achievement.
+              Recognized in the IC Track at CIENCIA 2K26.
             </p>
 
           </div>

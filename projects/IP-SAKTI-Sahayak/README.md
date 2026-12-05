@@ -234,9 +234,9 @@ Evaluated on [`dataset_official.json`](backend/evaluation/dataset_official.json)
 | Baseline B — BM25 Lexical (1100/160) | 1069 | 0.7857 | 0.9643 | 0.8601 | 0.5357 | 0.7857 | 0.6560 | 0.6886 | No | 115.00 |
 | Improved C — Hybrid RRF (Dense + BM25, 1100/160) | 1069 | 0.8214 | 0.9643 | 0.8810 | 0.3333 | 0.7619 | 0.5327 | 0.5788 | No | 118.30 |
 | Chunk Variant D — Hybrid RRF (600/100) | 1898 | 0.7857 | 0.9286 | 0.8512 | 0.3571 | 0.7857 | 0.5071 | 0.5751 | No | 139.47 |
-| Reranked E — Hybrid RRF + CrossEncoder (`ms-marco-MiniLM-L-6-v2`, 1100/160) | 1069 | 0.7857 | 0.9286 | 0.8452 | 0.4643 | 0.7976 | 0.6161 | 0.6430 | **Yes** | 1747.08* |
+| Reranked E — Hybrid RRF + CrossEncoder (`ms-marco-MiniLM-L-6-v2`, 1100/160) | 1069 | 0.7857 | 0.9286 | 0.8452 | 0.4643 | 0.7976 | 0.6161 | 0.6430 | **Yes** | 142.717 |
 
-*\*End-to-end test loop timing on CPU across 40 queries including cold model warm-up overhead inside the Cross-Encoder pass (`val=84.17s`, `test=142.717s`; batched `encoder.predict` alone is ~4.5s/query-pool on CPU).*
+*\*End-to-end test loop timing on CPU across 40 queries including cold model warm-up overhead inside the Cross-Encoder pass (`val=84.17s`, `test=142.717s` (mean `3,567.93 ms/query`); batched `encoder.predict` alone was ~4.5s for the query pool on CPU).*
 
 ### Val-Calibrated Refusal Calibration & Held-Out Test Confusion Matrix
 
@@ -267,7 +267,7 @@ On `val` (`Hybrid RRF 1100/160`), answerable best distances ranged `[0.2015, 0.3
 
 ## 14. Design Decisions, Latency Trade-offs & Known Limitations
 
-- **Hybrid RRF vs. BM25 vs. Cross-Encoder Trade-off:** Pure `all-MiniLM-L6-v2` dense retrieval achieved only `0.2500` Page R@1 (`0.3554` Page MRR) on 50–150 page statutes. Adding BM25 via RRF raised Doc MRR to `0.8810` (`0.9643` Doc R@5) at `118 ms/q`. Adding `cross-encoder/ms-marco-MiniLM-L-6-v2` pushed Page R@1 from `0.3333 -> 0.4643` (+13.1 pts) and Page R@5 to `0.7976`, at an expected CPU reranking latency cost (`~1.75 s/q`), so `ENABLE_RERANKER` defaults to `false` for instant interactive local startup and turns on via config for precision-critical runs.
+- **Hybrid RRF vs. BM25 vs. Cross-Encoder Trade-off:** Pure `all-MiniLM-L6-v2` dense retrieval achieved only `0.2500` Page R@1 (`0.3554` Page MRR) on 50–150 page statutes. Adding BM25 via RRF raised Doc MRR to `0.8810` (`0.9643` Doc R@5) at `118 ms/q`. Adding `cross-encoder/ms-marco-MiniLM-L-6-v2` pushed Page R@1 from `0.3333 -> 0.4643` (+13.1 pts) and Page R@5 to `0.7976`, at a measured CPU test-loop mean of `3.57 s/query` (40 held-out queries, with model warm-up included), so `ENABLE_RERANKER` defaults to `false` for instant interactive local startup and turns on via config for precision-critical runs.
 - **Known Failure Modes Documented in Reports:**
   1. Domain-adjacent `insufficient_evidence` queries (e.g., Form 27 / Rule 29A or Class 5 rupee fee tables absent from the 9 indexed PDFs) produce lower cosine distances (`[0.3255, 0.4767]`) than pure out-of-scope queries (`[0.5506, 0.7493]`), accounting for `FP=2` at the retriever gate alone (`0.6667` specificity on those negatives vs. `1.0000` end-to-end when paired with grounded LLM abstention).
   2. LLM keyword-compressed `search_knowledge` queries can raise MiniLM cosine distance above `0.42`; `agent.py` now retries with the original natural-language question when the rewritten search returns `[]`.
