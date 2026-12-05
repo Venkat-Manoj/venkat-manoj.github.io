@@ -1,6 +1,6 @@
 # Resume Evidence — Verified Project Work
 
-**Verification date:** 2026-12-05. Counts below are from offline test runs against the integrated branch checkouts. Optional live Groq tests were disabled; no cloud requests were made for these test runs.
+**Verification date:** 2026-12-05. Counts below are from offline test runs against the listed feature branches or merged revisions. Optional live Groq tests were disabled; no cloud requests were made for these test runs.
 
 ## WeatherGPT
 
@@ -16,8 +16,8 @@
 - **Repository / path:** [Portfolio repository](https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/integration/resume-portfolio-2026-12/projects/IP-SAKTI-Sahayak), `projects/IP-SAKTI-Sahayak/`.
 - **Integration branch:** `integration/resume-portfolio-2026-12`; official-corpus integration merge `648dc47`; portfolio/documentation commit `35ebf2934af0ab91dee90a5c61a9de065ee07c37`.
 - **Contribution:** Document-grounded research assistant over nine official statutory/regulatory PDFs and 1,069 chunks; hybrid dense/BM25 RRF, optional CrossEncoder reranking, split-aware refusal evaluation and claim-level citation integrity checks.
-- **Verified evaluation:** Official benchmark has 78 queries (`dev=14`, `val=24`, held-out `test=40`) with a leak-free check. Hybrid RRF test Doc MRR `0.8810`; CrossEncoder run Page Recall@1 `0.4643` (baseline hybrid `0.3333`), Page Recall@5 `0.7976`, at `142.717 s` for 40 test queries (`3,567.93 ms/query`, including warm-up). Manual audit: **20/32 supported, 9/32 partially supported, 3/32 unsupported**. Citation integrity is not factual correctness.
-- **Checks run:** Offline pytest: **25 passed, 2 skipped**; Python compilation passed; frontend JavaScript syntax passed. The skips were optional live Groq coverage.
+- **Verified evaluation:** Official benchmark has 78 queries (`dev=14`, `val=24`, held-out `test=40`) with a leak-free check. Hybrid RRF test Doc MRR `0.8810`; CrossEncoder Page Recall@1 `0.4643`, Page Recall@5 `0.7976`, at `142.717 s` for 40 test queries (`3,567.93 ms/query`, including warm-up). Manual audit: **20/32 supported, 9/32 partially supported, 3/32 unsupported**. Citation integrity is not factual correctness.
+- **Checks run:** Offline pytest: **27 passed, 1 skipped**; evaluation-specific tests: **16 passed, 1 skipped**; Python compilation passed. Optional live Groq coverage was disabled.
 - **Limits:** Educational research tool, not legal advice or a legal-accuracy guarantee. CrossEncoder latency is high on the measured CPU host. The manual audit found unsupported and partially supported generated claims.
 
 ## Zepto Data & AI Platform
@@ -31,11 +31,33 @@
 
 ## ModelGate
 
-- **Repository:** [ModelGate](https://github.com/Venkat-Manoj/ModelGate), public `main` at `750b6ef936ab6057d4c1a8e8a3ab70c8316a3e7d` when inspected. This repository was not modified.
+- **Repository / branch:** [ModelGate feature branch](https://github.com/Venkat-Manoj/ModelGate/tree/feature/modelgate-production-readiness), commit `eae99512ec4324b186cd96695e01b9b56aaf5040`.
 - **Contribution:** FastAPI OpenAI-style gateway with provider routing, bounded retries, timeouts, circuit breaking, one-hop fallback, authentication, rate limiting, Prometheus metrics and metadata-only SQLite audit logging.
-- **Checks run:** Offline pytest: **25 passed**.
+- **Checks run:** Offline pytest: **33 passed**; compilation and configuration checks passed.
 - **Limits:** Local MVP. Streaming is unsupported; Docker runtime and production deployment are unverified.
+
+## LedgerForge
+
+- **Source status:** Local repository, branch `feature/ledgerforge-initial`, commit `1cc87e282b81690c15c0a9fabd39c132a3417456`. Public GitHub repository is not yet available.
+- **Contribution:** Educational Spring Boot ledger service with PostgreSQL transactions, sorted account row locks, idempotency keys, database-enforced nonnegative balances, append-only ledger entries, transactional outbox, and idempotent event consumer.
+- **Checks run:** `mvn -B verify` completed with `BUILD SUCCESS`; API safety tests **3 passed**. All **6** Testcontainers PostgreSQL integration tests were skipped because Docker is unavailable.
+- **Limits:** Full database correctness, Kafka recovery, Docker Compose and k6 performance have not been verified locally. No performance numbers are claimed; this is not a payment processor.
+
+## MiniServe
+
+- **Source status:** Local repository, branch `feature/miniserve-initial`, final commit `49376ba2a91c0e6c0292afca0fc40192236a02db`. Public GitHub repository is not yet available.
+- **Contribution:** Experimental local FastAPI/PyTorch inference service with bounded asynchronous scheduling, serial and static micro-batch modes, Prometheus metrics and a deterministic fake backend for tests.
+- **Verified model run:** `Qwen/Qwen3-0.6B` pinned at `c1899de289a04d12100db370d81485cdf75e47ca`; PyTorch `2.15.0+cu132`, Transformers `4.57.6`, CUDA on an NVIDIA RTX 5050. The actual ASGI readiness and generation routes returned HTTP 200; one 24-token request took **20.55 seconds**.
+- **Smoke study:** Two requests per mode/concurrency, 12-token cap; 4/4 sweeps succeeded with no errors. Static concurrency 2 observed batch size 2. First decoded text chunk was `537 ms` (not token-level TTFT); peak allocated CUDA memory `1,236,872,704 bytes`. The sample is too small for performance conclusions.
+- **Checks run:** **7 passed**; `compileall` and `pip check` passed.
+- **Limits:** Continuous batching, streaming HTTP, vLLM comparison and quality comparison are not implemented. A longer benchmark was stopped before producing results; do not present the smoke values as a representative benchmark.
+
+## JARVIS
+
+- **Status:** Private, ongoing local project; no source changes were made in this portfolio batch.
+- **Checks run:** Isolated full suite **351 passed, 0 failed, 0 errors, 2 skipped**; focused security suite **115 passed, 2 skipped**.
+- **Limits:** These test results are not a security certification. Python cannot safely terminate a synchronous tool-handler thread that never returns.
 
 ## Portfolio status
 
-The portfolio website adds ModelGate, points WeatherGPT/IP-SAKTI links at their intended post-merge `main` paths, updates evidence-backed skills and descriptions, and records the verified NodeGrid AI runner-up achievement. Zepto is merged into `main` through PR #2. The Portfolio integration remains under open PR #1 at head `a35e5c780ce266753de14d9ff0430043354cff4c`; it has not been merged or deployed. JARVIS remains private and ongoing; ThermoGrid AI remains a concept/prototype.
+Portfolio PR #1 is merged into `main` at `8a311dbb2c626d18622b9898b83e7e3798916822`; its latest checked workflow run #47518036828 succeeded with one Node.js deprecation warning. Zepto PR #2 is merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. The current local portfolio additions are on `feature/portfolio-ledgerforge-miniserve` and are not published. The public site responded HTTP 200, but the new cards/resume are not yet in its served content. JARVIS remains private and ongoing; ThermoGrid AI remains a concept/prototype.

@@ -1,34 +1,28 @@
-# Final GitHub Review and Merge Report
+# Final GitHub and Portfolio Release Report
 
 **Updated:** 2026-12-05
 
 ## Current release state
 
 - Zepto PR #2 is merged into `main` at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`.
-- Portfolio PR #1 remains open and not merged. Its head before this documentation-only update was `a35e5c780ce266753de14d9ff0430043354cff4c` on `integration/resume-portfolio-2026-12`.
-- The updated portfolio has not been deployed. No publication is claimed.
+- Portfolio PR #1 is merged into `main` at `8a311dbb2c626d18622b9898b83e7e3798916822`; its merged head was `0f2f3047c0b9906ad345ea816180930cac9307ff`.
+- Workflow run [#47518036828](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/runs/47518036828) completed successfully. It reported one Node.js 20 deprecation warning for actions that were forced to run on Node.js 24.
+- The public Pages URL responded with HTTP 200 when checked. This confirms the existing site is served; it does not mean the later local LedgerForge/MiniServe edits are published.
 
 ## Portfolio — `Venkat-Manoj/venkat-manoj.github.io`
 
-- **Pull request:** [#1](https://github.com/Venkat-Manoj/venkat-manoj.github.io/pull/1), base `main`, integration branch `integration/resume-portfolio-2026-12`.
-- **PR head before this update:** `a35e5c780ce266753de14d9ff0430043354cff4c`.
-- **Status:** Open; not merged.
-- **GitHub Actions:** Both checks passed on this prior head: WeatherGPT CI (run #3) and IP-SAKTI CI (run #4). The documentation update changes the PR head and may trigger fresh checks.
-- **Latest known `main`:** `bcc9ed33c96f5c4a14c7fb2f0a584ddd91e60544`.
-- **Deployment:** The new portfolio deployment has not happened yet.
-- **Local verification:** WeatherGPT `25 passed, 1 skipped`; IP-SAKTI `25 passed, 2 skipped`. Optional live Groq tests were disabled. Python compilation, JavaScript syntax, local HTML and Markdown link checks passed.
+- **Pull request:** [#1](https://github.com/Venkat-Manoj/venkat-manoj.github.io/pull/1), merged into `main`.
+- **Merge commit:** `8a311dbb2c626d18622b9898b83e7e3798916822`.
+- **Merged head:** `0f2f3047c0b9906ad345ea816180930cac9307ff`.
+- **Actions:** [Run #47518036828](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/runs/47518036828), test job succeeded in 2m07s; one Node.js deprecation warning.
+- **Deployment:** Existing site responds at `https://venkat-manoj.github.io/`. The new local LedgerForge/MiniServe cards and resume update have not been published.
 
 ## Zepto — `Venkat-Manoj/zepto-capstone`
 
 - **Pull request:** [#2](https://github.com/Venkat-Manoj/zepto-capstone/pull/2), merged into `main`.
-- **Merge commit / current `main`:** `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`.
-- **Integration branch:** `integration/resume-zepto-2026-12`; latest checked branch commit `d78d3820a503c62d49f692b3cd7c995076d427db`.
-- **Local verification:** Analytics suite `4 passed`; Python compilation passed. No GitHub Actions workflow is configured for this repository.
+- **Merge commit / current `main` at last verification:** `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`.
+- **Local verification:** Analytics suite `6 passed`; project verification and Python compilation passed.
 
-## ModelGate
+## Current local portfolio branch
 
-`Venkat-Manoj/ModelGate` was not modified. The previously checked local `main` checkout was clean; its offline test suite had **25 passed**.
-
-## Remaining action
-
-Portfolio PR #1 is awaiting review and merge. The site should only be described as published after the PR is merged and a new Pages deployment is verified.
+The new Phase C changes are on `feature/portfolio-ledgerforge-miniserve`; no merge was made by this work. The site additions identify LedgerForge and MiniServe as local/unpublished. The full phase status, evidence and blockers are in `MASTER_VERIFICATION_REPORT.md`.

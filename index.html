@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Venkat Manoj — Applied AI/ML &amp; Backend Engineering</title>
+  <title>Venkat Manoj — Backend and Systems Engineering, Applied AI/ML</title>
 
   <meta
     name="description"
@@ -18,7 +18,7 @@
 
   <meta
     property="og:title"
-    content="Venkat Manoj — AI/ML &amp; Generative AI Engineer (in training)"
+    content="Venkat Manoj — Backend and Systems Engineering, Applied AI/ML"
   />
 
   <meta
@@ -162,7 +162,7 @@
 
 
         <p class="hero__title">
-          Applied AI/ML & Backend Engineering
+          Backend and Systems Engineering, Applied AI/ML
         </p>
 
 
@@ -191,6 +191,13 @@
             rel="noopener noreferrer"
           >
             GitHub ↗
+          </a>
+
+          <a
+            href="resume/Venkat_Manoj_Resume.pdf"
+            class="btn btn--ghost"
+          >
+            Resume PDF
           </a>
 
         </div>
@@ -363,22 +370,17 @@
 
         <p class="about__text">
           I'm a B.Tech Computer Science student at CVR College of
-          Engineering (affiliated with JNTU Hyderabad), working toward
-          a career in AI/ML and Generative AI engineering. My day-to-day
-          right now is fundamentals-first: data structures and algorithms,
-          the Python data stack, and enough classical ML to actually
-          understand what a model is doing before I reach for a library
-          that does it for me.
+          Engineering (affiliated with JNTU Hyderabad), building toward
+          backend and systems engineering with applied AI/ML as a deep
+          specialization. My projects emphasize tested APIs, transactional
+          correctness, evaluation design, and reproducible software.
         </p>
 
 
         <p class="about__text">
-          I'm particularly drawn to problems where AI meets physical
-          systems — my current side project looks at predictive thermal
-          management for AI data centers. Generative AI and LLMs are the
-          direction I'm actively building toward next: I understand the
-          concepts and I'm working through the engineering side, not
-          claiming production experience I don't have yet.
+          I also work on retrieval systems and local AI infrastructure.
+          These are student and independent projects; I do not claim
+          professional employment or deployed production systems.
         </p>
 
       </div>
@@ -904,6 +906,68 @@
         </article>
 
 
+        <!-- LEDGERFORGE -->
+        <article class="project-card">
+          <div class="project-card__top">
+            <h3 class="project-card__title">LedgerForge</h3>
+            <span class="status-badge status-badge--progress">Local Build &middot; Publication Pending</span>
+          </div>
+          <p class="project-card__summary">
+            Educational transactional ledger service exploring idempotent transfers,
+            PostgreSQL concurrency, and reliable event publication.
+          </p>
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Financial-style state changes need atomic balance updates, duplicate-request
+            protection, and recoverable downstream events.
+          </p>
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Built a Spring Boot API with sorted row locks, database-enforced nonnegative
+            balances, an append-only ledger, transactional outbox, and idempotent consumer.
+            Local tests: 3 passed; 6 PostgreSQL container tests were skipped because Docker
+            is unavailable in this environment.
+          </p>
+          <ul class="project-card__tech">
+            <li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Kafka</li><li>Redis</li>
+          </ul>
+          <p class="project-card__link project-card__link--muted">
+            Source is in a local feature branch; public repository publication is pending.
+          </p>
+        </article>
+
+
+        <!-- MINISERVE -->
+        <article class="project-card">
+          <div class="project-card__top">
+            <h3 class="project-card__title">MiniServe</h3>
+            <span class="status-badge status-badge--progress">Local Experiment &middot; Publication Pending</span>
+          </div>
+          <p class="project-card__summary">
+            Experimental local LLM inference API comparing serial generation with bounded
+            static micro-batching on an RTX 5050 laptop GPU.
+          </p>
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Small inference deployments need explicit queue limits, measurable resource use,
+            and honest distinctions between batching strategies.
+          </p>
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Built a FastAPI/PyTorch service with an asynchronous bounded queue, fake-backend
+            tests, and a pinned local Qwen3-0.6B model. A small offline smoke study completed;
+            it is not a production benchmark. Continuous batching and vLLM comparison remain
+            unimplemented.
+          </p>
+          <ul class="project-card__tech">
+            <li>Python 3.13</li><li>PyTorch CUDA</li><li>Transformers</li><li>FastAPI</li><li>Prometheus</li>
+          </ul>
+          <p class="project-card__link project-card__link--muted">
+            Source is in a local feature branch; public repository publication is pending.
+          </p>
+        </article>
+
+
         <!-- THERMOGRID AI -->
         <article class="project-card">
 
@@ -1064,7 +1128,8 @@
         </h2>
 
         <p class="section__sub">
-          Open to internship and early-career opportunities in AI/ML and GenAI.
+          Open to internship and early-career opportunities in backend,
+          systems, and applied AI/ML engineering.
         </p>
 
       </div>
