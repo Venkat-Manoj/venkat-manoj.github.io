@@ -12,7 +12,7 @@ Educational Spring Boot/PostgreSQL ledger prototype using transactional balance 
 
 [Portfolio main](https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/main/projects/IP-SAKTI-Sahayak)
 
-Educational legal-document research assistant indexing **9 official documents** into **1,069 chunks**, evaluated on **78 queries**. Reported page Recall@5 is **0.7976**. Retrieval quality does not establish answer quality or citation correctness; the manual citation audit found unsupported and partially supported claims. Not legal advice.
+Educational legal-document research assistant indexing **9 official documents** into **1,069 chunks**, evaluated on **78 queries**. Reported Page Recall@5 is **0.7976**, macro-averaged across the **28 answerable held-out queries**; queries can have multiple relevant pages. Retrieval quality does not establish answer quality or citation correctness; the manual citation audit found unsupported and partially supported claims. Not legal advice.
 
 ## ModelGate
 
@@ -28,9 +28,9 @@ Experimental FastAPI/PyTorch local inference service with bounded scheduling, st
 
 ## Zepto Data & AI Capstone (Masai × IIT Patna)
 
-[Repository](https://github.com/Venkat-Manoj/zepto-capstone) · follow-up branch [feature/zepto-ci-validation](https://github.com/Venkat-Manoj/zepto-capstone/tree/feature/zepto-ci-validation)
+[Repository main](https://github.com/Venkat-Manoj/zepto-capstone/tree/main) · [PR #3](https://github.com/Venkat-Manoj/zepto-capstone/pull/3)
 
-Academic course capstone covering a data pipeline, Titanic analytics, exploratory catalogue clustering, and document retrieval. The default assistant combines retrieval with deterministic mock generation, not a fully LLM-generated answer. Analytics suite: **6 passed** locally; Python compilation and project verification passed. Actions [run #47619801735](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47619801735) succeeded on the follow-up branch. Books to Scrape prices and ratings are randomized demo values, not real retail data.
+Academic course capstone covering a data pipeline, Titanic analytics, exploratory catalogue clustering, and document retrieval. The default assistant combines retrieval with deterministic mock generation, not a fully LLM-generated answer. Analytics suite: **6 passed** locally; Python compilation and project verification passed. PR #3 merged at `1ec299cc131bb1d2f6570bf991b2d725a28cdec4`; its Actions [run #47620853051](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47620853051) succeeded. Books to Scrape prices and ratings are randomized demo values, not real retail data.
 
 ## Portfolio-only project: WeatherGPT
 

@@ -103,6 +103,8 @@ python -m mlflow ui --backend-store-uri ./mlruns --port 5000
 - **LSTM Training Runtime:** `24.16s` (`10` epochs run, best validation loss at epoch `3`) on CPU (`seed=42`).
 - **MLflow Verification (`reports/mlflow_verification.json`):** Experiment `WeatherGPT-Rainfall-Prediction` (`id=223511762440683053`), `3` verified `FINISHED` runs (`Logistic_Regression`, `HistGradientBoosting`, `PyTorch_LSTM_24h`).
 
+These three verified MLflow records are one per listed model family. The five-seed robustness study below is a separate experiment summary; its seed-level results are reported in `reports/multiseed_robustness.json` and `.md`. Do not interpret the three MLflow records as ten individually logged seed fits.
+
 ### Five-Seed Temporal Robustness Study
 
 We ran seeds `7, 21, 42, 87, 133` on the same fixed chronological split. Each

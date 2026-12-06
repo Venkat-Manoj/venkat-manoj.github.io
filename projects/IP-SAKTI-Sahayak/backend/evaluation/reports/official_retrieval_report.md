@@ -18,6 +18,8 @@
 | Chunk Variant D — Hybrid RRF (600/100) | 1898 | 0.7857 | 0.9286 | 0.8512 | 0.3571 | 0.7857 | 0.5071 | 0.5751 | No | 4.995 | 124.88 |
 | Reranked E — Hybrid RRF + CrossEncoder (1100/160) | 1069 | 0.7857 | 0.9286 | 0.8452 | 0.4643 | 0.7976 | 0.6161 | 0.6430 | Yes (`cross-encoder/ms-marco-MiniLM-L-6-v2`) | 142.717 | 3567.93 |
 
+Page Recall@5 is macro-averaged across the 28 answerable held-out test queries. Per query, it is the fraction of relevant document-page pairs retrieved in the top five; multiple pages can be relevant to one query.
+
 ## Val-Calibrated Thresholds & Held-Out Test Refusal Performance
 
 Thresholds were tuned strictly on `val` (24 queries) and **frozen** before evaluating `test` (40 queries).

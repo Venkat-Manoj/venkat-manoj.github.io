@@ -16,8 +16,8 @@ Portfolio source and evidence for backend engineering, applied AI/ML, retrieval,
 
 - **MiniServe:** PR #1 is merged. Default branch is `main`; merge commit `30c5064f24fa48cbf5ac1858efbc9887904e7100`. Post-merge Actions [run #47620089238](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47620089238) succeeded.
 - **ModelGate:** PR #1 is merged at `0bbee02c55388c9759d5ebb2c42eefcea7b859b0`. Post-merge Actions [run #47620372201](https://github.com/Venkat-Manoj/ModelGate/actions/runs/47620372201) succeeded.
-- **Zepto:** PR #2 merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. Follow-up documentation and license updates are on `feature/zepto-ci-validation` at `a2ecd2970c89d38bbd4ef8cef70f3a1df9588104`; Actions [run #47619801735](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47619801735) succeeded.
-- **Portfolio:** PR #1 merged at `8a311dbb2c626d18622b9898b83e7e3798916822`. PR #2, containing the new cards, WeatherGPT ML work and evidence updates, remains under review until checks are complete.
+- **Zepto:** PR #2 merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. Follow-up README, license, and tracking-path cleanup merged through [PR #3](https://github.com/Venkat-Manoj/zepto-capstone/pull/3) at `1ec299cc131bb1d2f6570bf991b2d725a28cdec4`; its pull-request Actions [run #47620853051](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47620853051) succeeded.
+- **Portfolio:** PR #1 merged at `8a311dbb2c626d18622b9898b83e7e3798916822`. PR #2 merged at `df73011cc6759b685d72757d795a4e2e33f54443`; the live site now returns HTTP 200 and includes the LedgerForge and MiniServe cards.
 
 ## Evidence and resume
 

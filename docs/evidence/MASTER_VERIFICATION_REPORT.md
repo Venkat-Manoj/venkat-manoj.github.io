@@ -10,11 +10,11 @@ Updated 2026-12-06. This summary records verified repository and CI state withou
 | IP-SAKTI Sahayak | Source and evaluation available in Portfolio `main`. | Local backend suite: 25 passed, 2 skipped (optional live-provider checks). | Retrieval scores do not certify answer quality; manual citation audit found support errors. Educational research tool, not legal advice. |
 | ModelGate | PR #1 merged at `0bbee02c55388c9759d5ebb2c42eefcea7b859b0`. | 33 offline tests; PR Actions [run #47619728764](https://github.com/Venkat-Manoj/ModelGate/actions/runs/47619728764), Python 3.11 and 3.13; post-merge [run #47620372201](https://github.com/Venkat-Manoj/ModelGate/actions/runs/47620372201): success. | No live upstream provider, Docker runtime, or production deployment verification. |
 | MiniServe | PR #1 merged; `main` default branch at `30c5064f24fa48cbf5ac1858efbc9887904e7100`. | 9 local fake-backend tests; post-merge Actions [run #47620089238](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47620089238): success. | Real Qwen3-0.6B test was a small local smoke test, not a benchmark. No throughput claims. |
-| Zepto Data & AI Capstone | PR #2 merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`; documentation/license follow-up is on `feature/zepto-ci-validation` at `a2ecd2970c89d38bbd4ef8cef70f3a1df9588104`. | 6 analytics tests passed locally; compile and structure checks passed; follow-up Actions [run #47619801735](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47619801735): success. | The coursework catalogue contains randomized demo prices/ratings. Assistant answer generation defaults to deterministic mock text. |
+| Zepto Data & AI Capstone | PR #2 merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`; PR #3 follow-up merged at `1ec299cc131bb1d2f6570bf991b2d725a28cdec4`. | 6 analytics tests passed locally; compile and structure checks passed; PR Actions [run #47620853051](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47620853051): success. | The coursework catalogue contains randomized demo prices/ratings. Assistant answer generation defaults to deterministic mock text. |
 
 ## Portfolio state
 
-Portfolio PR #1 merged at `8a311dbb2c626d18622b9898b83e7e3798916822`. Portfolio PR #2 contains the reordered LedgerForge/MiniServe cards, WeatherGPT model-search code/tests, evidence cleanup, and local tracking-path redaction. It must be merged and Pages deployment verified before claiming these changes are live.
+Portfolio PR #1 merged at `8a311dbb2c626d18622b9898b83e7e3798916822`. PR #2 merged at `df73011cc6759b685d72757d795a4e2e33f54443`; the live site returned HTTP 200 and contains the LedgerForge and MiniServe cards.
 
 ## WeatherGPT checks
 

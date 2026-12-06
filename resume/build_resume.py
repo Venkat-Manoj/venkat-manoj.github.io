@@ -18,12 +18,11 @@ CONTACT=[('+91 83176 46662','tel:+918317646662'),('venkatmanoj2007@gmail.com','m
 POSITION='Backend and Systems Engineering, Applied AI/ML, ML Systems'
 SUMMARY='B.Tech Computer Science student building tested backend services, evaluated ML systems, and retrieval applications. Focused on transactional correctness, reproducible experiments, and measurable service behavior.'
 PROJECTS=[
- ('ModelGate','Python, FastAPI, HTTPX, SQLite, Prometheus','https://github.com/Venkat-Manoj/ModelGate/tree/feature/modelgate-production-readiness','Built an OpenAI-style gateway with validation, bounded retries, circuit breaking, per-key limits and metadata-only logs; 33 offline tests passed. Deployment is unverified.'),
- ('LedgerForge','Java, Spring Boot, PostgreSQL, Kafka','https://github.com/Venkat-Manoj/LedgerForge/tree/feature/ledgerforge-initial','Built a transactional ledger prototype with idempotency, database invariants and an outbox; 3 API tests passed, while 6 Docker-backed integration tests were skipped.'),
- ('MiniServe','Python, FastAPI, PyTorch, Transformers','https://github.com/Venkat-Manoj/MiniServe/tree/feature/miniserve-initial','Built a local inference service with bounded batching and SSE output; 9 tests passed. One offline CUDA stream returned its first text event in 5.94 s.'),
- ('WeatherGPT','Python, PyTorch, scikit-learn, MLflow','https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/feature/weathergpt-multiseed-robustness/projects/WeatherGPT','Ran a five-seed rainfall study with temporal block-bootstrap intervals; HGB and LSTM F1 intervals overlap. Live forecasting and historical modeling remain separate.'),
- ('IP-SAKTI Sahayak','Python, hybrid retrieval, ChromaDB, FastAPI','https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/feature/ip-sakti-evaluation-ablation/projects/IP-SAKTI-Sahayak','Evaluated retrieval across nine official sources and 78 split-aware queries; held-out page Recall@5 was 0.7976. Educational research tool, not legal advice.'),
- ('Zepto Data & AI Capstone','Python, pandas, scikit-learn, MLflow','https://github.com/Venkat-Manoj/zepto-capstone/tree/main','Merged through PR #2. Added PCA/K-Means on 69 demo books and retained the separate Titanic coursework; catalogue data is not real retail data.'),
+ ('LedgerForge','Java, Spring Boot, PostgreSQL, Kafka','https://github.com/Venkat-Manoj/LedgerForge/tree/main','Built a transactional ledger prototype with idempotency, append-only entries and an outbox; 9 GitHub Actions tests passed, including 6 PostgreSQL Testcontainers integration tests.'),
+ ('IP-SAKTI Sahayak','Python, hybrid retrieval, ChromaDB, FastAPI','https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/main/projects/IP-SAKTI-Sahayak','Indexed 9 official documents into 1,069 chunks; Page Recall@5 was 0.7976 macro-averaged across 28 answerable held-out queries. Educational research tool, not legal advice.'),
+ ('ModelGate','Python, FastAPI, HTTPX, SQLite, Prometheus','https://github.com/Venkat-Manoj/ModelGate/tree/main','Built an OpenAI-style gateway with retries, circuit breaking, per-key limits and metadata-only logs; 33 offline tests passed. One local mock run: 200 requests at concurrency 20, 211.73 req/s, p95 111.77 ms, 0 errors; not upstream or production performance.'),
+ ('MiniServe','Python, FastAPI, PyTorch, Transformers','https://github.com/Venkat-Manoj/MiniServe/tree/main','Built a local inference service with bounded batching and SSE output; 9 tests passed. Smoke-tested locally with Qwen3-0.6B; no throughput benchmark is claimed.'),
+ ('Zepto Data & AI Capstone (Masai × IIT Patna)','Python, pandas, scikit-learn, MLflow','https://github.com/Venkat-Manoj/zepto-capstone/tree/main','Completed an academic course capstone spanning data pipelines, analytics and document retrieval with deterministic mock generation. Catalogue prices and ratings are randomized demonstration data.'),
 ]
 SKILLS='Languages: Python, Java, SQL; Backend: FastAPI, Spring Boot, REST, PostgreSQL, Redis, Kafka; AI/ML: PyTorch, scikit-learn, Transformers, MLflow, ChromaDB; Quality: pytest, JUnit, Git, Prometheus'
 
@@ -61,7 +60,7 @@ doc.add_heading('Selected Projects',level=1)
 for title,tech,url,desc in PROJECTS:
  p=doc.add_paragraph(); p.paragraph_format.keep_with_next=True; p.paragraph_format.space_after=Pt(0)
  r=p.add_run(title+'  '); r.bold=True; r.font.size=Pt(9.6)
- r=p.add_run('- '+tech+'  '); r.italic=True; r.font.size=Pt(9); r.font.color.rgb=RGBColor(70,78,86)
+ r=p.add_run('- '+tech+'  '); r.italic=True; r.font.size=Pt(9.5); r.font.color.rgb=RGBColor(70,78,86)
  add_hyperlink(p,'GitHub',url)
  p=doc.add_paragraph(); p.paragraph_format.left_indent=Inches(.13); p.paragraph_format.first_line_indent=Inches(-.13); p.paragraph_format.space_after=Pt(2)
  p.add_run('• '+desc)
@@ -77,7 +76,7 @@ name_style=ParagraphStyle('ResumeName',parent=base,fontName='Helvetica-Bold',fon
 contact_style=ParagraphStyle('ResumeContact',parent=base,fontSize=9,leading=10,alignment=TA_CENTER,spaceAfter=3)
 position_style=ParagraphStyle('ResumePosition',parent=base,fontName='Helvetica-Bold',fontSize=9.5,leading=11,alignment=TA_CENTER,textColor=colors.HexColor('#143d58'),spaceAfter=4)
 section_style=ParagraphStyle('ResumeSection',parent=base,fontName='Helvetica-Bold',fontSize=10.7,leading=12,textColor=colors.HexColor('#143d58'),spaceBefore=4,spaceAfter=2,keepWithNext=True)
-project_style=ParagraphStyle('ResumeProject',parent=base,fontSize=9.15,leading=10.7,leftIndent=9,firstLineIndent=-9,spaceAfter=2)
+project_style=ParagraphStyle('ResumeProject',parent=base,fontSize=9.5,leading=11.2,leftIndent=9,firstLineIndent=-9,spaceAfter=2)
 link=lambda label,url:f'<link href="{escape(url)}" color="#145A86"><u>{escape(label)}</u></link>'
 story=[Paragraph(escape(NAME),name_style),Paragraph('   ,   '.join(link(label,url) for label,url in CONTACT),contact_style),Paragraph(escape(POSITION),position_style),Paragraph(escape(SUMMARY),base),Paragraph('EDUCATION',section_style)]
 education=Table([[Paragraph('<b>B.Tech, Computer Science and Engineering</b><br/>CVR College of Engineering; First-year CGPA: 9.22/10',base),Paragraph('2025-2029 expected',ParagraphStyle('Date',parent=base,alignment=2))]],colWidths=[5.8*inch,1.64*inch])

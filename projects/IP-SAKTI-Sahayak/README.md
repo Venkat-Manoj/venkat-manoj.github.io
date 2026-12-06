@@ -236,6 +236,8 @@ Evaluated on [`dataset_official.json`](backend/evaluation/dataset_official.json)
 | Chunk Variant D — Hybrid RRF (600/100) | 1898 | 0.7857 | 0.9286 | 0.8512 | 0.3571 | 0.7857 | 0.5071 | 0.5751 | No | 124.88 |
 | Reranked E — Hybrid RRF + CrossEncoder (`ms-marco-MiniLM-L-6-v2`, 1100/160) | 1069 | 0.7857 | 0.9286 | 0.8452 | 0.4643 | 0.7976 | 0.6161 | 0.6430 | **Yes** | 3,567.93 |
 
+Page Recall@5 is macro-averaged across the 28 answerable held-out test queries. For each query it measures the fraction of relevant document-page pairs retrieved in the top five; a query may have multiple relevant pages.
+
 *\*End-to-end test loop timing on CPU across 40 queries including cold model warm-up overhead inside the Cross-Encoder pass (`val=84.17s`, `test=142.717s` (mean `3,567.93 ms/query`); batched `encoder.predict` alone was ~4.5s for the query pool on CPU).*
 
 ### Val-Calibrated Refusal Calibration & Held-Out Test Confusion Matrix
