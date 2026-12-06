@@ -610,6 +610,68 @@
 
       <div class="projects__grid">
 
+        <!-- LEDGERFORGE -->
+        <article class="project-card">
+          <div class="project-card__top">
+            <h3 class="project-card__title">LedgerForge</h3>
+            <span class="status-badge status-badge--progress">Public Prototype</span>
+          </div>
+          <p class="project-card__summary">
+            Educational transactional ledger service exploring idempotent transfers,
+            PostgreSQL concurrency, and reliable event publication.
+          </p>
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Financial-style state changes need atomic balance updates, duplicate-request
+            protection, and recoverable downstream events.
+          </p>
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Built a Spring Boot API with sorted row locks, database-enforced nonnegative
+            balances, an append-only ledger, transactional outbox, and idempotent consumer.
+            GitHub Actions run #7 passed all 9 tests, including 6 PostgreSQL Testcontainers
+            integration tests. The full local Docker Compose stack remains unverified.
+          </p>
+          <ul class="project-card__tech">
+            <li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Kafka</li><li>Redis</li>
+          </ul>
+          <p class="project-card__link project-card__link--muted">
+            <a href="https://github.com/Venkat-Manoj/LedgerForge" target="_blank" rel="noopener noreferrer">View source on GitHub</a>.
+          </p>
+        </article>
+
+
+        <!-- MINISERVE -->
+        <article class="project-card">
+          <div class="project-card__top">
+            <h3 class="project-card__title">MiniServe</h3>
+            <span class="status-badge status-badge--progress">Public Experiment</span>
+          </div>
+          <p class="project-card__summary">
+            Experimental local LLM inference API comparing serial generation with bounded
+            static micro-batching on an RTX 5050 laptop GPU.
+          </p>
+          <p class="project-card__problem">
+            <strong>Problem.</strong>
+            Small inference deployments need explicit queue limits, measurable resource use,
+            and honest distinctions between batching strategies.
+          </p>
+          <p class="project-card__contribution">
+            <strong>Technical contribution.</strong>
+            Built a FastAPI/PyTorch service with an asynchronous bounded queue, fake-backend
+            tests, and a pinned local Qwen3-0.6B model. A small offline smoke study completed;
+            it is not a production benchmark. Continuous batching and vLLM comparison remain
+            unimplemented.
+          </p>
+          <ul class="project-card__tech">
+            <li>Python 3.13</li><li>PyTorch CUDA</li><li>Transformers</li><li>FastAPI</li><li>Prometheus</li>
+          </ul>
+          <p class="project-card__link project-card__link--muted">
+            <a href="https://github.com/Venkat-Manoj/MiniServe/tree/main" target="_blank" rel="noopener noreferrer">View source on GitHub</a>.
+          </p>
+        </article>
+
+
         <!-- WEATHERGPT -->
         <article class="project-card project-card--featured">
 
@@ -902,68 +964,6 @@
             <a href="https://github.com/Venkat-Manoj/ModelGate" target="_blank" rel="noopener noreferrer">
               View ModelGate on GitHub &rarr;
             </a>
-          </p>
-        </article>
-
-
-        <!-- LEDGERFORGE -->
-        <article class="project-card">
-          <div class="project-card__top">
-            <h3 class="project-card__title">LedgerForge</h3>
-            <span class="status-badge status-badge--progress">Public Prototype</span>
-          </div>
-          <p class="project-card__summary">
-            Educational transactional ledger service exploring idempotent transfers,
-            PostgreSQL concurrency, and reliable event publication.
-          </p>
-          <p class="project-card__problem">
-            <strong>Problem.</strong>
-            Financial-style state changes need atomic balance updates, duplicate-request
-            protection, and recoverable downstream events.
-          </p>
-          <p class="project-card__contribution">
-            <strong>Technical contribution.</strong>
-            Built a Spring Boot API with sorted row locks, database-enforced nonnegative
-            balances, an append-only ledger, transactional outbox, and idempotent consumer.
-            Local tests: 3 passed; 6 PostgreSQL container tests were skipped because Docker
-            is unavailable in this environment.
-          </p>
-          <ul class="project-card__tech">
-            <li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Kafka</li><li>Redis</li>
-          </ul>
-          <p class="project-card__link project-card__link--muted">
-            <a href="https://github.com/Venkat-Manoj/LedgerForge" target="_blank" rel="noopener noreferrer">View source on GitHub</a>.
-          </p>
-        </article>
-
-
-        <!-- MINISERVE -->
-        <article class="project-card">
-          <div class="project-card__top">
-            <h3 class="project-card__title">MiniServe</h3>
-            <span class="status-badge status-badge--progress">Public Experiment</span>
-          </div>
-          <p class="project-card__summary">
-            Experimental local LLM inference API comparing serial generation with bounded
-            static micro-batching on an RTX 5050 laptop GPU.
-          </p>
-          <p class="project-card__problem">
-            <strong>Problem.</strong>
-            Small inference deployments need explicit queue limits, measurable resource use,
-            and honest distinctions between batching strategies.
-          </p>
-          <p class="project-card__contribution">
-            <strong>Technical contribution.</strong>
-            Built a FastAPI/PyTorch service with an asynchronous bounded queue, fake-backend
-            tests, and a pinned local Qwen3-0.6B model. A small offline smoke study completed;
-            it is not a production benchmark. Continuous batching and vLLM comparison remain
-            unimplemented.
-          </p>
-          <ul class="project-card__tech">
-            <li>Python 3.13</li><li>PyTorch CUDA</li><li>Transformers</li><li>FastAPI</li><li>Prometheus</li>
-          </ul>
-          <p class="project-card__link project-card__link--muted">
-            <a href="https://github.com/Venkat-Manoj/MiniServe" target="_blank" rel="noopener noreferrer">View source on GitHub</a>.
           </p>
         </article>
 

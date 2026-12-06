@@ -1,27 +1,28 @@
 # Venkat Manoj — Portfolio
 
-Portfolio source and project evidence for applied AI/ML, backend engineering, time-series modelling, retrieval systems, and API reliability.
+Portfolio source and evidence for backend engineering, applied AI/ML, retrieval, and model-serving work.
 
 ## Featured work
 
-- **WeatherGPT** — a live-data weather application alongside a separately evaluated historical rainfall ML experiment. The integrated release branch contains the causal tabular pipeline, 24-hour PyTorch LSTM experiment, MLflow tracking, reports, and tests.
-- **IP-SAKTI Sahayak** — an educational RAG research assistant grounded in nine official Indian statutes and regulations, with hybrid retrieval, optional CrossEncoder reranking, refusal evaluation, and citation checks. A manual claim audit documents remaining answer-support errors. It is not legal advice.
-- **Zepto Data & AI Platform** — ETL, Titanic supervised analytics, and exploratory PCA/K-Means on a small demonstration catalogue; merged into `main` through PR #2.
-- **ModelGate** — public local engineering MVP for an OpenAI-style API gateway; Docker and production deployment are not verified.
-- **[LedgerForge](https://github.com/Venkat-Manoj/LedgerForge)** — public educational Spring Boot ledger with transactional outbox and container-backed integration tests; Docker-backed tests remain unverified locally.
-- **[MiniServe](https://github.com/Venkat-Manoj/MiniServe)** — public experimental inference service with bounded static batching and an SSE generation endpoint; nine tests and a small offline Qwen3-0.6B smoke study passed. Results are not a production benchmark.
-- **JARVIS** and **ThermoGrid AI** remain private ongoing work and a concept/prototype respectively.
+- **[LedgerForge](https://github.com/Venkat-Manoj/LedgerForge)** — educational Spring Boot ledger prototype. GitHub Actions run #7 passed 9 tests, including 6 PostgreSQL Testcontainers integration tests. The full local Docker Compose stack has not been verified.
+- **[MiniServe](https://github.com/Venkat-Manoj/MiniServe/tree/main)** — experimental local inference service with bounded static batching and per-request SSE. Its 9 deterministic fake-backend tests pass; a small Qwen3-0.6B local smoke study is not a production benchmark.
+- **WeatherGPT** — live-data weather application plus a separate historical rainfall ML experiment. The historical test period was reused in earlier analyses and is not a fresh independent holdout.
+- **IP-SAKTI Sahayak** — educational research assistant over official legal documents. Retrieval and citation evaluations have documented limitations; it is not legal advice.
+- **Zepto Data & AI Capstone** — Masai × IIT Patna course project. The assistant uses document retrieval and deterministic mock generation; catalogue prices and ratings are randomized demo data.
+- **ModelGate** — local OpenAI-style API gateway MVP. It is not deployed; live-provider and Docker runtime verification remain outstanding.
+- **JARVIS** and **ThermoGrid AI** remain private ongoing work and a concept/prototype.
 
 ## Release status
 
-- **Zepto:** merged into `Venkat-Manoj/zepto-capstone` `main` through [PR #2](https://github.com/Venkat-Manoj/zepto-capstone/pull/2), merge commit `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`.
-- **Portfolio:** [PR #1](https://github.com/Venkat-Manoj/venkat-manoj.github.io/pull/1) is merged into `main` at `8a311dbb2c626d18622b9898b83e7e3798916822`. Latest supplied workflow run [#47518036828](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/runs/47518036828) succeeded with a Node.js 20 deprecation warning. [PR #2](https://github.com/Venkat-Manoj/venkat-manoj.github.io/pull/2) with the updated project cards and resume is open for review; it is not merged.
-- **ModelGate:** [public repository](https://github.com/Venkat-Manoj/ModelGate).
+- **MiniServe:** PR #1 is merged. Default branch is `main`; merge commit `30c5064f24fa48cbf5ac1858efbc9887904e7100`. Post-merge Actions [run #47620089238](https://github.com/Venkat-Manoj/MiniServe/actions/runs/47620089238) succeeded.
+- **ModelGate:** PR #1 is merged at `0bbee02c55388c9759d5ebb2c42eefcea7b859b0`. Post-merge Actions [run #47620372201](https://github.com/Venkat-Manoj/ModelGate/actions/runs/47620372201) succeeded.
+- **Zepto:** PR #2 merged at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. Follow-up documentation and license updates are on `feature/zepto-ci-validation` at `a2ecd2970c89d38bbd4ef8cef70f3a1df9588104`; Actions [run #47619801735](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47619801735) succeeded.
+- **Portfolio:** PR #1 merged at `8a311dbb2c626d18622b9898b83e7e3798916822`. PR #2, containing the new cards, WeatherGPT ML work and evidence updates, remains under review until checks are complete.
 
-See [`RESUME_EVIDENCE.md`](RESUME_EVIDENCE.md) for bounded results, test evidence, and limitations.
-## Resume
+## Evidence and resume
 
-- [Download the one-page resume (PDF)](resume/Venkat_Manoj_Resume.pdf).
-- [Download the editable resume (DOCX)](resume/Venkat_Manoj_Resume.docx).
-- Verified project evidence and publication state: [`RESUME_EVIDENCE.md`](RESUME_EVIDENCE.md).
-- Full project/test status and limitations: [`MASTER_VERIFICATION_REPORT.md`](MASTER_VERIFICATION_REPORT.md).
+- [Resume evidence](docs/evidence/RESUME_EVIDENCE.md)
+- [Verification summary](docs/evidence/MASTER_VERIFICATION_REPORT.md)
+- [Release record](docs/evidence/FINAL_MERGE_REPORT.md)
+- [One-page resume PDF](resume/Venkat_Manoj_Resume.pdf)
+- [Editable resume DOCX](resume/Venkat_Manoj_Resume.docx)
