@@ -11,7 +11,7 @@ Given hourly surface weather measurements observed up to timestamp `t`, predict 
 ## 2. Dataset Description and Source
 
 - **Source:** Open-Meteo Historical Weather Archive API (CC BY 4.0) for Hyderabad (`17.3850°N, 78.4867°E`), downloaded via `collect_data.py`.
-- **File:** `data/hyderabad_hourly_2023_2025.csv` (SHA-256: `12c50ebb951a54175fd411216a847df595645b613695461b5b92072909eb0086`).
+- **File:** `data/hyderabad_hourly_2023_2025.csv` (SHA-256: `12c50ebb951a54171f1e476e130b5422a6690574889bfba7e91a2e9dc10b7feb`).
 - **Raw / Cleaned Rows:** `26,304` raw hourly rows (`2023-01-01` to `2025-12-31`) -> `26,298` after target horizon trimming (`0` missing cells before causal fill) -> `26,275` rows after 24h rolling/lag feature warm-up (`0` non-1h gaps).
 - **Target:** `rain_next_6h` (`1` if sum of precipitation over `t+1..t+6` > `0.1 mm`, else `0`).
 
@@ -53,7 +53,17 @@ python collect_data.py
 python train.py
 python lstm_train.py
 python mlflow_tracking.py
+python evaluate_multiseed.py --seeds 7 21 42 87 133
+python search_lstm_hyperparameters.py
+# Run only after reviewing and freezing the validation-selected configuration:
+python evaluate_selected_config_once.py
 ```
+
+The six-candidate LSTM search varies hidden size, layer count, dropout, learning rate and batch size. It selects by validation F1, with ties resolved by higher validation PR-AUC, fewer trainable parameters, then canonical configuration JSON. Thresholds and scaling are fitted from training/validation only. The script does not score or report held-out test samples. See `reports/lstm_hyperparameter_search.md` for all candidates and `reports/lstm_hyperparameter_search.json` for full provenance.
+
+After the configuration was frozen, the separate held-out evaluator ran once with the validation-selected threshold. The selected configuration was hidden size 96, two layers, dropout 0.2, learning rate 0.001, batch size 64; validation F1 was 0.6925. The single held-out run returned F1 0.8018, PR-AUC 0.8625, Brier 0.1173, ECE 0.1377 over 3,913 sequences (1,342 positives). A lock file prevents accidental second scoring from the same output path. This period was already used in earlier baseline and multi-seed experiments, so this is a post-tuning pilot result, not a fresh independent holdout or a generalization guarantee. Results and confusion matrix are in `reports/lstm_selected_config_test_once.md` and `.json`.
+
+Run the focused search/one-time guard checks with `python -m pytest tests -v` from the `ml` directory. The study data was fetched from the [Open-Meteo Historical Weather Archive](https://open-meteo.com/en/docs/historical-weather-api), whose API data is available under [CC BY 4.0](https://open-meteo.com/en/license); the raw CSV used for this run was kept in a temporary directory and removed after evaluation.
 
 ### Run Automated Tests
 
@@ -92,6 +102,30 @@ python -m mlflow ui --backend-store-uri ./mlruns --port 5000
 - **LSTM Confusion Matrix (held-out test):** `TN=2070, FP=501, FN=118, TP=1224`.
 - **LSTM Training Runtime:** `24.16s` (`10` epochs run, best validation loss at epoch `3`) on CPU (`seed=42`).
 - **MLflow Verification (`reports/mlflow_verification.json`):** Experiment `WeatherGPT-Rainfall-Prediction` (`id=223511762440683053`), `3` verified `FINISHED` runs (`Logistic_Regression`, `HistGradientBoosting`, `PyTorch_LSTM_24h`).
+
+### Five-Seed Temporal Robustness Study
+
+We ran seeds `7, 21, 42, 87, 133` on the same fixed chronological split. Each
+model's F1 threshold was selected from validation predictions only. Held-out test
+metrics were summarized after all runs finished. The reported 95% intervals use
+nested resampling over seeds and circular moving blocks of 168 consecutive test
+hours (`1,000` iterations; bootstrap seed `20261205`). They are conditional on
+this single Hyderabad test window and do not establish generalization across years
+or locations.
+
+| Model | F1 mean ± seed SD | F1 95% block CI | PR-AUC mean ± seed SD | PR-AUC 95% block CI | Brier mean ± seed SD | Brier 95% block CI |
+|---|---:|---:|---:|---:|---:|---:|
+| Persistence baseline | 0.7001 ± 0.0000 | [0.6083, 0.7675] | 0.5924 ± 0.0000 | [0.4741, 0.6794] | 0.1607 ± 0.0000 | [0.1166, 0.2056] |
+| Logistic Regression | 0.7826 ± 0.0000 | [0.7555, 0.8034] | 0.8595 ± 0.0000 | [0.8299, 0.8793] | 0.1097 ± 0.0000 | [0.0961, 0.1233] |
+| HistGradientBoosting | 0.7928 ± 0.0045 | [0.7682, 0.8141] | 0.8721 ± 0.0022 | [0.8468, 0.8894] | 0.0993 ± 0.0004 | [0.0870, 0.1113] |
+| PyTorch LSTM (24h sequence) | 0.7966 ± 0.0066 | [0.7705, 0.8177] | 0.8603 ± 0.0089 | [0.8317, 0.8811] | 0.1173 ± 0.0059 | [0.1017, 0.1332] |
+
+LSTM has the highest mean F1; HistGradientBoosting has higher mean PR-AUC and
+lower Brier score. The F1 intervals overlap, so these results do not establish a
+clear winner. Full per-seed results and intervals are in
+`reports/multiseed_robustness.json` and `reports/multiseed_robustness.md`.
+The raw archive CSV was downloaded into a temporary directory for this experiment
+and deleted afterward. Its checksum matched the stored baseline report.
 
 ## 9. Limitations
 

@@ -8,6 +8,7 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 *.sqlite3
+resume/rendered/
 projects/IP-SAKTI-Sahayak/data/
 .DS_Store
 Thumbs.db

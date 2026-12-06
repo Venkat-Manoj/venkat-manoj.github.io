@@ -1,6 +1,6 @@
 {
   "generated_at_utc": "2026-12-05T08:16:29.986375+00:00",
-  "tracking_uri": "file:///C:/Users/venka/.gemini/antigravity/scratch/venkat-manoj.github.io/projects/WeatherGPT/ml/mlruns",
+  "tracking_uri": "local FileStore (machine-specific path omitted)",
   "experiment_name": "WeatherGPT-Rainfall-Prediction",
   "experiment_id": "223511762440683053",
   "verified_run_count": 3,

@@ -1,0 +1,13 @@
+{
+  "locked_at_utc": "2026-12-05T17:56:23.534968+00:00",
+  "dataset_sha256": "12c50ebb951a54171f1e476e130b5422a6690574889bfba7e91a2e9dc10b7feb",
+  "selected_config": {
+    "hidden_size": 96,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "batch_size": 64
+  },
+  "validation_threshold": 0.6,
+  "held_out_scoring_started": true
+}
