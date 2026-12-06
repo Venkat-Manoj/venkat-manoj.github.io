@@ -1,25 +1,23 @@
 # Resume Evidence — Verified Project Work
 
-**Verification date:** 2026-12-05. Counts below are from offline test runs against the listed feature branches or merged revisions. Optional live Groq tests were disabled; no cloud requests were made for these test runs.
+**Verification date:** 2026-12-06 for WeatherGPT and IP-SAKTI. Their offline test runs used no live Groq requests. Other project entries retain their previously recorded verification dates.
 
 ## WeatherGPT
 
-- **Repository / path:** [Portfolio repository](https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/integration/resume-portfolio-2026-12/projects/WeatherGPT), `projects/WeatherGPT/`.
-- **Integration branch:** `integration/resume-portfolio-2026-12`; WeatherGPT source integration merge `42fece5`; portfolio documentation commit `35ebf2934af0ab91dee90a5c61a9de065ee07c37`.
+- **Repository / path:** [Portfolio PR #2 branch](https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/feature/portfolio-ledgerforge-miniserve/projects/WeatherGPT), `projects/WeatherGPT/`. PR #2 is open and unmerged.
 - **Contribution:** FastAPI weather application with Open-Meteo forecast integration, TTL caching, retries, rate limiting and response-grounding validation; separate historical rainfall modeling pipeline with causal tabular features, a 24-hour PyTorch LSTM and MLflow tracking.
 - **Verified held-out results:** Sequence-aligned comparison (`n=3,913`, positives `1,342`): HistGradientBoosting F1 `0.7901`, ROC-AUC `0.9339`, PR-AUC `0.8730`, Brier `0.0993`, ECE `0.0259`; LSTM F1 `0.7982`, ROC-AUC `0.9362`, PR-AUC `0.8739`, Brier `0.1184`, ECE `0.1705`. Three MLflow runs are recorded as `FINISHED` in the committed verification report.
-- **Checks run:** Backend offline pytest: **25 passed, 1 skipped**; Python compilation passed; frontend JavaScript syntax passed. The skip was the disabled optional live Groq test.
+- **Checks run:** Current PR-head GitHub Actions run [#47552537764](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/runs/47552537764) passed: backend offline pytest **28 passed, 1 skipped** (optional live Groq), ML search/evaluation-lock tests **3 passed**, compileall and frontend JavaScript syntax passed. Local offline checks: **28 passed** in the backend suite and **3 passed** in the ML suite; the optional live test was deliberately deselected.
 - **Additional model-selection study:** A six-candidate LSTM parameter search used training/validation data only. It selected hidden size 96, two layers, dropout 0.2, learning rate 0.001 and batch size 64; validation F1 was 0.6925. A separate one-time evaluation reported F1 0.8018, PR-AUC 0.8625, Brier 0.1173 and ECE 0.1377 on 3,913 sequences (1,342 positives), at threshold 0.60. Three focused selection and one-time-lock tests passed. Full candidate results: [`search report`](projects/WeatherGPT/ml/reports/lstm_hyperparameter_search.md); post-tuning test details: [`one-time evaluation`](projects/WeatherGPT/ml/reports/lstm_selected_config_test_once.md).
-- **Limits:** The test period was already used in prior baseline and multi-seed reports, so it is not a fresh independent holdout. This single-city period does not establish generalization. The raw archive data was removed after the study; reports record its checksum and source.
+- **Limits:** The exact chronological test period was reused in prior baseline and multi-seed reports, so it is not a fresh independent holdout. This single-city period does not establish generalization. The raw archive data was removed after the study; reports record its checksum and source.
 - **Limits:** LSTM raw probabilities are less calibrated than HGB; this historical single-city experiment does not power live forecasts. The live app and historical ML experiment are separate.
 
 ## IP-SAKTI Sahayak
 
-- **Repository / path:** [Portfolio repository](https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/integration/resume-portfolio-2026-12/projects/IP-SAKTI-Sahayak), `projects/IP-SAKTI-Sahayak/`.
-- **Integration branch:** `integration/resume-portfolio-2026-12`; official-corpus integration merge `648dc47`; portfolio/documentation commit `35ebf2934af0ab91dee90a5c61a9de065ee07c37`.
+- **Repository / path:** [Portfolio main branch](https://github.com/Venkat-Manoj/venkat-manoj.github.io/tree/main/projects/IP-SAKTI-Sahayak), `projects/IP-SAKTI-Sahayak/`. The project was merged through Portfolio PR #1; PR #2 does not change its source.
 - **Contribution:** Document-grounded research assistant over nine official statutory/regulatory PDFs and 1,069 chunks; hybrid dense/BM25 RRF, optional CrossEncoder reranking, split-aware refusal evaluation and claim-level citation integrity checks.
-- **Verified evaluation:** Official benchmark has 78 queries (`dev=14`, `val=24`, held-out `test=40`) with a leak-free check. Hybrid RRF test Doc MRR `0.8810`; CrossEncoder Page Recall@1 `0.4643`, Page Recall@5 `0.7976`, at `142.717 s` for 40 test queries (`3,567.93 ms/query`, including warm-up). Manual audit: **20/32 supported, 9/32 partially supported, 3/32 unsupported**. Citation integrity is not factual correctness.
-- **Checks run:** Offline pytest: **27 passed, 1 skipped**; evaluation-specific tests: **16 passed, 1 skipped**; Python compilation passed. Optional live Groq coverage was disabled.
+- **Verified evaluation:** Official benchmark has 78 queries (`dev=14`, `val=24`, held-out `test=40`) with a leak-free check. In the official report, Hybrid RRF had the strongest document MRR (`0.8810`), while BM25 had the strongest page MRR (`0.6560`). CrossEncoder Page Recall@1 was `0.4643` and Page Recall@5 `0.7976`, at `142.717 s` total (`3,567.93 ms/query`, including warm-up). Manual audit: **20/32 supported, 9/32 partially supported, 3/32 unsupported**. Citation integrity is not factual correctness.
+- **Checks run:** GitHub Actions run [#47518036732](https://github.com/Venkat-Manoj/venkat-manoj.github.io/actions/runs/47518036732) passed at the merged PR #1 project revision: **25 passed, 2 skipped**; both skips were optional live Groq tests. Python compilation and frontend JavaScript syntax passed. A local offline run yielded 25 passed, 1 skipped, 1 live test deliberately deselected.
 - **Limits:** Educational research tool, not legal advice or a legal-accuracy guarantee. CrossEncoder latency is high on the measured CPU host. The manual audit found unsupported and partially supported generated claims.
 
 ## Zepto Data & AI Platform

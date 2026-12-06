@@ -216,6 +216,8 @@ Evaluated on real **Open-Meteo Historical Weather Archive** hourly observations 
 
 A separate **sequence-aligned** comparison uses the 3,913 examples for which both the 24-hour LSTM windows and tabular baselines have valid inputs. On this same held-out set, HistGradientBoosting scored F1 `0.7901`, ROC-AUC `0.9339`, PR-AUC `0.8730`, Brier `0.0993`, and ECE `0.0259`; the PyTorch LSTM scored F1 `0.7982`, ROC-AUC `0.9362`, PR-AUC `0.8739`, Brier `0.1184`, and ECE `0.1705`. A separate five-seed study found mean F1 `0.7928 ± 0.0045` for HistGradientBoosting and `0.7966 ± 0.0066` for LSTM; their temporal block-bootstrap F1 intervals overlap. This pilot does not establish a clear winner or cross-year reliability. Raw probabilities from the LSTM remain less calibrated; this is an offline experiment and does not drive live forecasts. See [`ml/README.md`](ml/README.md) and [the detailed multi-seed report](ml/reports/multiseed_robustness.md).
 
+**Evaluation limitation:** This chronological test period was reused in earlier baseline and multi-seed experiments. These results are not from a fresh independent holdout and do not establish generalization to other locations or future years.
+
 ---
 
 ## 14. Design Decisions and Trade-offs
